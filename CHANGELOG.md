@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add the Core 1 Lessons 01–05 learner catalog, practice studio and learner resources.
+
 - Verify the original source archive and record any differences from the recovered public build.
 - Verify learner progress continuity, assessment controls and rollback.
 

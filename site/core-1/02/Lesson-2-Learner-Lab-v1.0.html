@@ -1,0 +1,99 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lesson 2 Hardware Fundamentals</title><style>:root{color-scheme:light;--ink:#163145;--dim:#39586a;--navy:#102c40;--teal:#086961;--border:#bad0d6;--page:#f4f8fa;--white:#fff;font:100%/1.55 system-ui,sans-serif}*,*::before,*::after{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--page);color:var(--ink);overflow-wrap:anywhere}.wrap{max-width:55rem;padding-inline:clamp(1rem,4vw,2.5rem);margin-inline:auto}header{background:var(--navy);color:white;padding:clamp(2rem,6vw,4rem) 0}h1{font-size:clamp(2rem,6vw,3.45rem);line-height:1.1;margin:.28em 0}.lead{max-width:42rem;color:#ddf4f2}.eyebrow{font-size:.82rem;font-weight:750;color:var(--teal);margin:0}header .eyebrow{color:#9ce2d7}h2{font-size:clamp(1.4rem,4vw,2rem);line-height:1.18;margin:.25rem 0 1rem}h3{margin:1.4rem 0 .65rem}p{margin:.55rem 0 1rem}main{padding-block:1rem 3rem}section{padding-block:1.5rem;border-bottom:1px solid var(--border)}nav,.actions{display:flex;flex-wrap:wrap;gap:.65rem;align-items:center;padding-block:.8rem}a{color:var(--teal)}nav a{padding:.6rem .55rem}figure{margin:0 0 1rem}figure img{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:.5rem}figcaption,.hint{font-size:.92rem;color:var(--dim);margin:.28rem 0 .65rem}.board-legend{display:grid;gap:.6rem 1.9rem;padding-left:1.6rem}.board-legend span{display:block}details{padding:.62rem .9rem;border:1px solid var(--border);border-radius:.5rem;margin:.65rem 0;background:var(--white)}summary{cursor:pointer;font-weight:700;padding-block:.22rem}fieldset{min-inline-size:0;border:1px solid var(--border);border-radius:.55rem;padding:.7rem .9rem;margin:1.15rem 0;background:var(--white)}legend,label:not(.choice),dt{font-weight:700}label:not(.choice){display:block;margin-top:.75rem}label.choice{display:flex;align-items:flex-start;gap:.64rem;min-height:44px;padding:.48rem .6rem;border:1px solid var(--border);border-radius:.35rem;margin:.45rem 0;cursor:pointer}label.choice:has(input:checked){background:#e2f3ef;border-color:var(--teal)}input[type=radio],input[type=checkbox]{accent-color:var(--teal);margin-top:.26rem}input[type=text],textarea,select{font:inherit;display:block;width:100%;padding:.6rem;border:1px solid #6c8b99;border-radius:.35rem;background:var(--white);color:var(--ink);margin-bottom:.65rem}button{min-height:44px;margin-top:.35rem;padding:.5rem .95rem;font:inherit;font-weight:720;background:var(--teal);color:#fff;border:2px solid var(--teal);border-radius:.4rem;cursor:pointer}.secondary{background:transparent;color:var(--teal)}button:disabled{opacity:.55;cursor:default}:focus-visible{outline:3px solid #ae5900;outline-offset:3px}.skip{position:absolute;left:-9999px}.skip:focus{left:.7rem;top:.5rem;background:white;padding:.65rem;z-index:2}.bands{display:grid;grid-template-columns:auto 1fr;column-gap:1rem}.bands dd{margin-left:0}.review-row{padding:.65rem 0;border-top:1px solid var(--border)}footer{padding:1.1rem 0;color:var(--dim);border-top:1px solid var(--border)}@media(min-width:43rem){.board-legend{grid-template-columns:1fr 1fr}}@media print{nav,button,#quiz-reset,footer{display:none!important}body{background:white}header{background:white;color:black;padding:0}.lead{color:black}details{border:0}}
+</style></head><body><a class="skip" href="#main">Skip to content</a><header><div class="wrap"><p class="eyebrow">From first principles</p><h1>Lesson 2 Hardware Fundamentals</h1><p class="lead">Trace the clue, choose a safe check and show what changed.</p></div></header><main class="wrap" id="main"><nav aria-label="Lesson sections"><a href="#unit-1">Power</a><a href="#unit-2">Cooling</a><a href="#unit-3">Storage</a><a href="#unit-4">RAID and recovery</a><a href="#unit-5">RAM</a><a href="#practical">Practical</a><a href="Lesson-2-Mini-Assessment-v1.0.html">Mini assessment</a></nav><section><h2>Start here</h2><p>You can work through this lesson without opening a computer. Start with a device that turns on, runs an app, and saves a file. We will split that experience into power, heat, temporary workspace and long-term storage. Move to the mixed case after practising each block.</p><p>Optional reflection: predict a result, identify one observation that could change your mind, and revisit your prediction. Confidence is a reflection tool. Marks come from evidence.</p></section><section id="unit-1"><h2>1. Power</h2><p>A power supply unit (PSU) converts wall power into the direct-current power the computer uses. The main motherboard plug feeds the board. A separate CPU power plug feeds the processor circuit. Some graphics cards and SATA drives need their own power connections. Wattage is the power rating. Fit, connectors, input compatibility and manufacturer-approved cables also matter.</p><h3>Worked example</h3><p>A moved desktop is silent. First confirm a known-working outlet, the external cable and the PSU switch. Then shut down if applicable, unplug AC and follow approved electrostatic-discharge (ESD) precautions before an authorised internal inspection. Keep the PSU enclosure closed.</p><h3>Try it</h3><p>A fan spinning proves that some power reached the system. It does not prove the CPU can start. Draw the path from wall outlet to PSU, board and processor.</p><h3>Apply it to a different case</h3><p>Give a second desktop with fans spinning and ask which earlier checks can be retained and what evidence is still missing.</p></section><section id="unit-2"><h2>2. Cooling</h2><p>A heat sink spreads heat from the processor. Thermal interface material fills tiny gaps between the chip and cooler. Airflow moves heat out of the enclosure. A working fan is one part of this path. Some computers slow down to protect themselves when they get too hot. This is thermal throttling.</p><h3>Worked example</h3><p>Two jobs are identical. One runs normally at first and slows as the temperature rises. The other is slow immediately at an ordinary temperature. Compare trends and recent changes before choosing a cause.</p><h3>Try it</h3><p>Explain how a fan can spin while the processor still overheats. Use historical readings or a simulation. Stop a real test if temperature rises abnormally.</p><h3>Apply it to a different case</h3><p>Present rising temperature after transport and require one non-invasive check before any authorised internal inspection.</p></section><section id="unit-3"><h2>3. Storage</h2><p>A hard disk drive (HDD) stores data on rotating disks. A solid-state drive (SSD) uses electronic storage. SATA is a connection standard. NVMe is a storage protocol commonly used over PCI Express (PCIe). M.2 describes a physical module format. A board can support a specific interface and size even when another drive appears to fit.</p><h3>Worked example</h3><p>A vendor card lists a SATA-only M.2 socket and a supported module length. Choose a SATA M.2 drive meeting those limits. Check the manufacturer’s specification and distinguish detection in firmware from visibility in the operating system.</p><h3>Try it</h3><p>A secondary disk containing files appears in firmware but is missing in the file browser. Compare device identification and read-only disk status before proposing any changes. Avoid initialising a disk with unknown or existing data.</p><h3>Apply it to a different case</h3><p>Use a different case where the disk is absent from firmware. Ask which connection or compatibility evidence now matters.</p></section><section id="unit-4"><h2>4. RAID and recovery</h2><p>A RAID array lets multiple drives work as a group. Striping distributes data across drives. Mirroring keeps the same current data on more than one drive. Parity adds information that can help reconstruct lost data. A backup is a separate copy that can preserve an earlier version.</p><h3>Worked example</h3><p>Use paper cards. Stripe four pieces across two cards for RAID 0, mirror the same set on two cards for RAID 1, then remove a drive card. Delete a file from both mirrors. Retrieve it from a separate dated backup card.</p><h3>Try it</h3><p>Choose the level by the required fault tolerance, drive count and workload. Common minimums are 2 for RAID 0 and 1, 3 for RAID 5, and 4 for RAID 6 and the standard two-pair RAID 10 example. Check the controller rules. RAID 10 survival depends on which drives fail.</p><h3>Apply it to a different case</h3><p>Ask for the narrowest evidence proving a recovered file is usable while the live copy stays protected.</p></section><section id="unit-5"><h2>5. RAM</h2><p>Random access memory (RAM) is temporary workspace for active programs. Storage retains files when power is off. DIMM and SO-DIMM describe module sizes. DDR generations have different electrical and physical requirements. Channel configuration affects memory bandwidth. ECC can correct certain memory errors on a compatible platform.</p><h3>Worked example</h3><p>A laptop manual lists one usable DDR4 SO-DIMM slot, a 16 GB limit and a specified supported speed. Choose a compatible part. Check for soldered memory or an occupied slot before purchase. Use the manual for population order and platform support.</p><h3>Try it</h3><p>Slow startup and freezing with many apps can come from different causes. Predict which reading you would compare before recommending a memory upgrade. For physical work, isolate power and use approved ESD controls.</p><h3>Apply it to a different case</h3><p>Give a desktop that reports half its expected capacity. Require one safe first check and a verification of detected capacity after each change.</p></section><section id="practical"><h2>The missing catalogue</h2><p>At a training library, the catalogue spreadsheet was accidentally deleted at 14:00. Other files on the computer open. Its two-drive mirror shows both drives healthy. The file owner has approved a restore to a separate review folder. Record your initial decisions before opening the simulated evidence.</p><p>All evidence is simulated. Use an anonymous attempt label such as L02-014. Download the evidence for private submission.</p><form id="case-form">
+<label for="attempt">Synthetic attempt label</label><input type="text" id="attempt" required maxlength="24" autocomplete="off"><p id="saved" class="hint" role="status"></p>
+<fieldset data-check="scope"><legend>Identify the likely problem</legend><p>Which category best fits the current evidence?</p><label class="choice"><input type="radio" name="scope" value="array" required><span>A failed drive requiring a rebuild</span></label><label class="choice"><input type="radio" name="scope" value="delete" required><span>Loss of a file from the current volume</span></label><label class="choice"><input type="radio" name="scope" value="memory" required><span>Insufficient RAM for the catalogue</span></label></fieldset><fieldset data-check="safety"><legend>Protect the current volume</legend><p>Which action preserves the existing system and current files?</p><label class="choice"><input type="radio" name="safety" value="overwrite" required><span>Restore over the live catalogue location before checking</span></label><label class="choice"><input type="radio" name="safety" value="init" required><span>Reinitialise both healthy disks</span></label><label class="choice"><input type="radio" name="safety" value="isolate" required><span>Leave the live mirror intact and restore only to the approved review folder</span></label></fieldset><fieldset data-check="header"><legend>Choose a recovery point</legend><p>Which recorded copy could contain the deleted spreadsheet?</p><label class="choice"><input type="radio" name="header" value="earlier" required><span>13:00 independent backup with the file listed</span></label><label class="choice"><input type="radio" name="header" value="later" required><span>15:00 independent backup after the deletion with the file absent</span></label><label class="choice"><input type="radio" name="header" value="mirror" required><span>The second mirrored drive at 15:00</span></label></fieldset>
+<button type="button" id="reveal">Record decisions and reveal evidence</button><div id="observed" hidden tabindex="-1"><h3>Recorded outcome</h3><p>The 13:00 copy lists 214 data rows. After the approved simulated restore into the review folder, the spreadsheet opens and displays 214 rows. The original volume remains untouched. The file owner is waiting for an update.</p><fieldset data-check="retest"><legend>Verify completion</legend><p>What evidence supports the handover?</p><label class="choice"><input type="radio" name="retest" value="copied" required><span>A new item appears in the folder</span></label><label class="choice"><input type="radio" name="retest" value="both" required><span>The restored copy opens, the expected rows match the receipt, and the live volume was left intact</span></label><label class="choice"><input type="radio" name="retest" value="healthy" required><span>Both array members still say healthy</span></label></fieldset><label for="reason">Diagnosis and reason</label><p class="hint">Use the healthy mirror and deletion time to explain the fault.</p><textarea id="reason" rows="3" maxlength="2000" required></textarea><label for="action">Recovery plan</label><p class="hint">Identify the correct copy, destination and one action you would avoid.</p><textarea id="action" rows="3" maxlength="2000" required></textarea><label for="ticket">Handover note</label><p class="hint">State the file restored, evidence of verification, destination and next owner action.</p><textarea id="ticket" rows="3" maxlength="2000" required></textarea><button type="submit">Download evidence</button></div>
+<div class="actions"><button type="button" class="secondary" id="restart">Clear this draft</button></div><p id="case-status" role="status"></p></form></section></main><footer><div class="wrap">Sankofa Digital Learning Lab · Lesson 2 v1.0 · Independent practice</div></footer><script type="application/json" id="case-data">{"id": "L02-P01", "version": "1.0", "rubric": "L02-P01-R1.0", "fields": ["reason", "action", "ticket"], "checks": ["scope", "safety", "header", "retest"]}</script><script>'use strict';
+const $ = id => document.getElementById(id);
+const spec = JSON.parse($('case-data').textContent);
+const draftKey = 'sankofa-lesson2-l02-p01-v1.0-draft';
+const form = $('case-form');
+const firstChecks = spec.checks.slice(0, 3);
+let revealed = false;
+
+function selected(id) {
+  return form.querySelector('input[name="' + id + '"]:checked')?.value || '';
+}
+function snapshot() {
+  return {
+    attempt: $('attempt').value.trim(),
+    revealed,
+    choices: Object.fromEntries(spec.checks.map(id => [id, selected(id)])),
+    responses: Object.fromEntries(spec.fields.map(id => [id, $(id).value.trim()]))
+  };
+}
+function save() {
+  try {
+    localStorage.setItem(draftKey, JSON.stringify(snapshot()));
+    $('saved').textContent = 'Draft saved on this browser.';
+  } catch {
+    $('saved').textContent = 'Browser storage is unavailable. Keep this tab open until you download your evidence.';
+  }
+}
+function validAttempt() {
+  const valid = /^[A-Za-z0-9_-]{3,24}$/.test($('attempt').value.trim());
+  $('attempt').setCustomValidity(valid ? '' : 'Enter 3–24 letters, digits, underscores or hyphens.');
+  return $('attempt').reportValidity();
+}
+function showObservation(focus) {
+  revealed = true;
+  for (const id of firstChecks) form.querySelector('[data-check="' + id + '"]').disabled = true;
+  $('reveal').disabled = true;
+  $('observed').hidden = false;
+  if (focus) $('observed').focus();
+}
+function restore() {
+  try {
+    const draft = JSON.parse(localStorage.getItem(draftKey) || 'null');
+    if (!draft || typeof draft !== 'object') return;
+    $('attempt').value = typeof draft.attempt === 'string' ? draft.attempt : '';
+    for (const id of spec.checks) {
+      for (const radio of form.querySelectorAll('input[name="' + id + '"]')) {
+        radio.checked = radio.value === draft.choices?.[id];
+      }
+    }
+    for (const id of spec.fields) $(id).value = typeof draft.responses?.[id] === 'string' ? draft.responses[id] : '';
+    if (draft.revealed === true && firstChecks.every(selected)) showObservation(false);
+    $('saved').textContent = 'Saved draft restored from this browser.';
+  } catch {
+    $('saved').textContent = 'A saved draft could not be restored.';
+  }
+}
+$('attempt').addEventListener('input', () => $('attempt').setCustomValidity(''));
+form.addEventListener('input', save);
+$('reveal').addEventListener('click', () => {
+  if (!validAttempt()) return;
+  const missing = firstChecks.find(id => !selected(id));
+  if (missing) {
+    form.querySelector('input[name="' + missing + '"]').reportValidity();
+    return;
+  }
+  showObservation(true);
+  save();
+});
+$('restart').addEventListener('click', () => {
+  if (!confirm('Clear the saved draft for this practical case?')) return;
+  try { localStorage.removeItem(draftKey); } catch {}
+  location.reload();
+});
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  if (!revealed || !validAttempt()) return;
+  const {attempt, choices, responses} = snapshot();
+  if (spec.checks.some(id => !choices[id]) || spec.fields.some(id => !responses[id])) {
+    $('case-status').textContent = 'Complete all decisions and written evidence before downloading.';
+    return;
+  }
+  const evidence = {caseId:spec.id, caseVersion:spec.version, rubricVersion:spec.rubric, attempt, choices, responses};
+  const url = URL.createObjectURL(new Blob([JSON.stringify(evidence,null,2)],{type:'application/json'}));
+  const link = Object.assign(document.createElement('a'),{href:url,download:spec.id+'-'+attempt+'.json'});
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  $('case-status').textContent = 'Evidence exported. Submit it through the agreed private route.';
+  save();
+});
+restore();
+
+</script></body></html>

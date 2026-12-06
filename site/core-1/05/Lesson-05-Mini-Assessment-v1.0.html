@@ -1,0 +1,127 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lesson 05 Mini Assessment</title><style>:root{color-scheme:light;--ink:#163145;--dim:#39586a;--navy:#102c40;--teal:#086961;--border:#bad0d6;--page:#f4f8fa;--white:#fff;font:100%/1.55 system-ui,sans-serif}*,*::before,*::after{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--page);color:var(--ink);overflow-wrap:anywhere}.wrap{max-width:55rem;padding-inline:clamp(1rem,4vw,2.5rem);margin-inline:auto}header{background:var(--navy);color:white;padding:clamp(2rem,6vw,4rem) 0}h1{font-size:clamp(2rem,6vw,3.45rem);line-height:1.1;margin:.28em 0}.lead{max-width:42rem;color:#ddf4f2}.eyebrow{font-size:.82rem;font-weight:750;color:var(--teal);margin:0}header .eyebrow{color:#9ce2d7}h2{font-size:clamp(1.4rem,4vw,2rem);line-height:1.18;margin:.25rem 0 1rem}h3{margin:1.4rem 0 .65rem}p{margin:.55rem 0 1rem}main{padding-block:1rem 3rem}section{padding-block:1.5rem;border-bottom:1px solid var(--border)}nav,.actions{display:flex;flex-wrap:wrap;gap:.65rem;align-items:center;padding-block:.8rem}a{color:var(--teal)}nav a{padding:.6rem .55rem}figure{margin:0 0 1rem}figure img{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:.5rem}figcaption,.hint{font-size:.92rem;color:var(--dim);margin:.28rem 0 .65rem}.board-legend{display:grid;gap:.6rem 1.9rem;padding-left:1.6rem}.board-legend span{display:block}details{padding:.62rem .9rem;border:1px solid var(--border);border-radius:.5rem;margin:.65rem 0;background:var(--white)}summary{cursor:pointer;font-weight:700;padding-block:.22rem}fieldset{min-inline-size:0;border:1px solid var(--border);border-radius:.55rem;padding:.7rem .9rem;margin:1.15rem 0;background:var(--white)}legend,label:not(.choice),dt{font-weight:700}label:not(.choice){display:block;margin-top:.75rem}label.choice{display:flex;align-items:flex-start;gap:.64rem;min-height:44px;padding:.48rem .6rem;border:1px solid var(--border);border-radius:.35rem;margin:.45rem 0;cursor:pointer}label.choice:has(input:checked){background:#e2f3ef;border-color:var(--teal)}input[type=radio],input[type=checkbox]{accent-color:var(--teal);margin-top:.26rem}input[type=text],textarea,select{font:inherit;display:block;width:100%;padding:.6rem;border:1px solid #6c8b99;border-radius:.35rem;background:var(--white);color:var(--ink);margin-bottom:.65rem}button{min-height:44px;margin-top:.35rem;padding:.5rem .95rem;font:inherit;font-weight:720;background:var(--teal);color:#fff;border:2px solid var(--teal);border-radius:.4rem;cursor:pointer}.secondary{background:transparent;color:var(--teal)}button:disabled{opacity:.55;cursor:default}:focus-visible{outline:3px solid #ae5900;outline-offset:3px}.skip{position:absolute;left:-9999px}.skip:focus{left:.7rem;top:.5rem;background:white;padding:.65rem;z-index:2}.bands{display:grid;grid-template-columns:auto 1fr;column-gap:1rem}.bands dd{margin-left:0}.review-row{padding:.65rem 0;border-top:1px solid var(--border)}footer{padding:1.1rem 0;color:var(--dim);border-top:1px solid var(--border)}@media(min-width:43rem){.board-legend{grid-template-columns:1fr 1fr}}@media print{nav,button,#quiz-reset,footer{display:none!important}body{background:white}header{background:white;color:black;padding:0}.lead{color:black}details{border:0}}
+</style></head><body><a class="skip" href="#main">Skip to content</a><header><div class="wrap"><p class="eyebrow">Formative practice</p><h1>Lesson 05 Mini Assessment</h1><p class="lead">Explain the evidence that led to your choice.</p></div></header><main class="wrap" id="main">
+<section aria-labelledby="practice-rule"><h2 id="practice-rule">Formative assessment</h2><p>10 questions, one mark each. The target is 8/10 for this practice. This copy gives feedback after each question.</p>
+<details><summary>Score bands</summary><dl class="bands"><dt>9–10</dt><dd>Secure practice</dd><dt>8</dt><dd>Ready with correction</dd><dt>6–7</dt><dd>Guided revision</dd><dt>0–5</dt><dd>Rebuild the foundation</dd></dl></details>
+<button id="begin" type="button">Start assessment</button><p id="quiz-save" class="hint" role="status"></p></section>
+<section id="question-view" hidden><p id="quiz-count" class="eyebrow"></p><h2 id="quiz-title" tabindex="-1"></h2>
+<form id="quiz-form"><fieldset><legend>Choose one answer</legend><div id="quiz-options"></div></fieldset>
+<label for="confidence">How did you reach your choice?</label><select id="confidence" required><option value="">Choose one</option><option>Knew</option><option>Inferred</option><option>Guessed</option><option>Prefer not to say</option></select>
+<label for="quiz-reason">Decisive clue or reason (optional)</label><textarea id="quiz-reason" maxlength="500" rows="2"></textarea>
+<div class="actions"><button id="quiz-check" type="submit">Check answer</button><button id="quiz-next" type="button" hidden>Next question</button></div>
+<p id="quiz-feedback" role="status"></p></form></section>
+<section id="quiz-result" hidden><h2 id="quiz-score" tabindex="-1"></h2><p id="quiz-next-step"></p><h3>Review and correction</h3><div id="quiz-review"></div>
+<button type="button" id="print" class="secondary">Print result</button></section>
+<div class="actions"><button id="quiz-reset" class="secondary" type="button">Clear this practice attempt</button></div></main><footer><div class="wrap">Sankofa Digital Learning Lab · Lesson 05 v1.0 · Independent practice</div></footer><script type="application/json" id="quiz-data">{"questions": [{"id": "L05-Q01", "q": "Who decides whether a laptop part is field-replaceable?", "o": ["The exact model service information", "The size of the enclosure", "The operating system version", "The connector colour"], "a": 0, "why": "The model guide describes supported parts and service access.", "focus": "SERVICE"}, {"id": "L05-Q02", "q": "A laptop casing is bowed next to the battery. Which response fits this lesson?", "o": ["Press it flat", "Leave it out of use and escalate", "Charge it while collecting more evidence", "Remove the pack in class"], "a": 1, "why": "Suspected battery swelling requires the site safety procedure.", "focus": "SERVICE"}, {"id": "L05-Q03", "q": "An image is normal but touch does not register. Which function is affected?", "o": ["Power delivery", "Backlight", "Digitizer", "Dock data"], "a": 2, "why": "The digitizer detects touch independently of the displayed image.", "focus": "DISPLAY"}, {"id": "L05-Q04", "q": "An external monitor works. What is a valid conclusion?", "o": ["The internal panel must be ordered", "The OS is definitely healthy in all uses", "The display cable is now ruled out", "The internal display path needs further isolation"], "a": 3, "why": "The comparison narrows the path without identifying a single failed part.", "focus": "DISPLAY"}, {"id": "L05-Q05", "q": "A host has two USB-C ports. Where can you establish which supports native display output?", "o": ["The exact model port specifications", "The plug shape", "The port nearest the hinge", "The colour of the keyboard"], "a": 0, "why": "The port capabilities vary with the model; shape alone is insufficient.", "focus": "DOCK"}, {"id": "L05-Q06", "q": "The dock’s keyboard works, but its display does not. What is the best next comparison?", "o": ["Pair the keyboard with Bluetooth", "Check documented video support across the host port, cable and dock", "Swap the laptop and monitor together", "Reset the user’s account"], "a": 1, "why": "The keyboard verifies data, while the video path still needs checking.", "focus": "DOCK"}, {"id": "L05-Q07", "q": "A work calendar is stale while browsing works. What is the next read-only check?", "o": ["Wipe the mobile device", "Replace the SIM immediately", "Check the configured work account and calendar sync state", "Change the Wi-Fi password"], "a": 2, "why": "Working internet makes a general outage less likely; inspect the relevant account and app.", "focus": "SYNC"}, {"id": "L05-Q08", "q": "Which record can retain a version independently of a propagated deletion?", "o": ["A current sync badge", "A second device on the same live account", "A push notification", "A separately retained backup"], "a": 3, "why": "A backup can preserve a point-in-time copy where synchronisation may mirror deletion.", "focus": "SYNC"}, {"id": "L05-Q09", "q": "The screen works immediately but drops every time the user wakes the laptop. How should the ticket read?", "o": ["Resolved because video was seen", "Monitor model only", "Open, with both the working state and failed wake test recorded", "Waiting on a storage upgrade"], "a": 2, "why": "The failed repeat matches ordinary use and belongs in the open ticket.", "focus": "VERIFY"}, {"id": "L05-Q10", "q": "Which repeat checks the reported dock display problem without adding a variable?", "o": ["Use the same approved setup and repeat the original workflow", "Replace the dock and cable together", "Check Bluetooth on a second device", "Launch a different laptop and close the ticket"], "a": 0, "why": "An equivalent repeat produces comparable evidence.", "focus": "VERIFY"}], "bands": [[9, "Secure practice", "Explain one choice in a new case. Recheck any guessed answer."], [8, "Ready with correction", "Correct the missed or guessed items, then try the practical."], [6, "Guided revision", "Redo worked examples for the flagged areas and try a fresh set."], [0, "Rebuild the foundation", "Revisit the first explanation in the flagged blocks and work alongside a lecturer."]]}</script><script>'use strict';
+const $ = id => document.getElementById(id);
+const {questions,bands} = JSON.parse($('quiz-data').textContent);
+const key = 'sankofa-lesson2-quiz-v1.0';
+const confidenceLabels = ['Knew','Inferred','Guessed','Prefer not to say'];
+let entries = [];
+let started = false;
+let index = 0;
+
+function save() {
+  try {
+    localStorage.setItem(key, JSON.stringify({entries,started,index}));
+    $('quiz-save').textContent = 'Checked responses saved on this browser.';
+  } catch {
+    $('quiz-save').textContent = 'Browser storage is unavailable for this attempt.';
+  }
+}
+function showQuestion() {
+  const question = questions[index];
+  const checked = entries[index];
+  $('question-view').hidden = false;
+  $('quiz-count').textContent = 'Question '+(index+1)+' of '+questions.length+' · '+question.id;
+  $('quiz-title').textContent = question.q;
+  $('quiz-options').replaceChildren();
+  for (const [number, option] of question.o.entries()) {
+    const label = document.createElement('label');
+    label.className = 'choice';
+    const radio = Object.assign(document.createElement('input'), {
+      type:'radio', name:'answer', value:String(number), required:true,
+      checked:checked?.choice===number, disabled:Boolean(checked)
+    });
+    const text = document.createElement('span');
+    text.textContent = 'ABCD'[number]+'. '+option;
+    label.append(radio,text);
+    $('quiz-options').append(label);
+  }
+  $('confidence').disabled = $('quiz-reason').disabled = Boolean(checked);
+  $('confidence').value = checked?.confidence ?? '';
+  $('quiz-reason').value = checked?.reason ?? '';
+  $('quiz-feedback').textContent = checked ? (checked.choice===question.a?'Correct. ':'Review this choice. ')+question.why : '';
+  $('quiz-check').hidden = Boolean(checked);
+  $('quiz-next').hidden = !checked;
+  $('quiz-next').textContent = index===questions.length-1?'See result':'Next question';
+  $('quiz-title').focus();
+}
+function finish() {
+  const score = entries.filter((entry,i) => entry.choice===questions[i].a).length;
+  const [,band,action] = bands.find(([minimum]) => score>=minimum);
+  $('question-view').hidden = true;
+  $('quiz-result').hidden = false;
+  $('quiz-score').textContent = score+'/'+questions.length+' · '+band;
+  $('quiz-next-step').textContent = action;
+  const review = $('quiz-review');
+  review.replaceChildren();
+  const flagged=[];
+  entries.forEach((entry,i) => {
+    const q=questions[i];
+    const missed = entry.choice!==q.a;
+    if (missed || entry.confidence==='Guessed') flagged.push({q,missed,entry});
+  });
+  if (!flagged.length) review.textContent='No missed or guessed answers were recorded in this attempt.';
+  for (const {q,missed,entry} of flagged) {
+    const row=document.createElement('div');
+    row.className='review-row';
+    const title=document.createElement('strong');
+    title.textContent=q.id+' · '+q.focus+(missed?' · missed':' · correct guess');
+    const rationale=document.createElement('p');
+    rationale.textContent=q.why+(entry.reason?' Your note: '+entry.reason:'');
+    row.append(title,rationale);
+    review.append(row);
+  }
+  $('quiz-score').focus();
+}
+function begin() {
+  started = true;
+  if (index===questions.length) finish();
+  else showQuestion();
+  save();
+}
+try {
+  const draft=JSON.parse(localStorage.getItem(key)||'null');
+  if (draft?.started && Array.isArray(draft.entries) && draft.entries.length<=questions.length &&
+      draft.entries.every(item => Number.isInteger(item.choice) && item.choice>=0 && item.choice<=3 && confidenceLabels.includes(item.confidence) && typeof item.reason==='string') &&
+      Number.isInteger(draft.index) && draft.index >= 0 && draft.index <= draft.entries.length &&
+      draft.index >= draft.entries.length-1) {
+    entries=draft.entries;
+    index=draft.index;
+    $('begin').textContent=index===questions.length?'Show saved result':'Resume assessment';
+    $('quiz-save').textContent='A saved practice attempt is available.';
+  }
+} catch {}
+$('begin').addEventListener('click', begin);
+$('quiz-form').addEventListener('submit', event => {
+  event.preventDefault();
+  if (!started || entries[index]) return;
+  const selected=document.querySelector('input[name="answer"]:checked');
+  if (!selected || !confidenceLabels.includes($('confidence').value)) return;
+  entries.push({choice:Number(selected.value),confidence:$('confidence').value,reason:$('quiz-reason').value.trim()});
+  showQuestion();
+  save();
+  $('quiz-next').focus();
+});
+$('quiz-next').addEventListener('click', () => {
+  if (!entries[index]) return;
+  index+=1;
+  begin();
+});
+$('print').addEventListener('click',()=>window.print());
+$('quiz-reset').addEventListener('click',()=> {
+  if (!confirm('Clear the saved Lesson 05 v1.0 practice attempt?')) return;
+  try { localStorage.removeItem(key); } catch {}
+  location.reload();
+});
+</script></body></html>
