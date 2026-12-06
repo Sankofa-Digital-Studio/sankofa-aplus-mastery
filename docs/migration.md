@@ -2,13 +2,13 @@
 
 ## Scope and baseline
 
-The Sankofa A+ Mastery Study Site has one published saved version. The publicly accessible GitHub repository uses an all-rights-reserved notice for original Sankofa material. GitHub’s Terms continue to permit viewing and forking on the service. Retain the original restricted Site during migration.
+The Sankofa A+ Mastery Study Site has one published saved version. The publicly accessible GitHub repository uses an all-rights-reserved notice for original Sankofa material. GitHub’s Terms continue to permit viewing and forking on the service. Keep the original public Study Site available during migration.
 
 The three unpublished A+ variants have no saved Site versions. Compare their available source trees before deciding whether to retain any unique content. ComputeLab and Computer Master have independent repositories and release histories.
 
 ## Source and access
 
-Start from the published revision 2714ba20ad61fca0d81d9d846562f75c8ccf3469. Review the exact snapshot and asset rights before importing. Check for learner records, answers, credentials, third-party course material, and platform-specific dependencies. Use a clean import to avoid carrying private history into public Git. Keep restricted materials in access-controlled storage.
+The published Site metadata points to revision 2714ba20ad61fca0d81d9d846562f75c8ccf3469. The portable copy uses the public browser assets and an HTML shell rebuilt from the live page. Review the exact snapshot and asset rights before importing. Check for learner records, answers, credentials, third-party course material, and platform-specific dependencies. Use a clean import to avoid carrying private history into public Git. Keep restricted materials in access-controlled storage.
 
 Use the designated Sankofa Vercel team. Check browser-origin storage and export/import behavior before switching learner URLs. Use synthetic records and confirm progress on refresh, return visits and mobile browsers. Supabase access and configuration are pending owner confirmation.
 

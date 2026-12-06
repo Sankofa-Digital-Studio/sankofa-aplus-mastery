@@ -2,8 +2,13 @@
 
 ## Unreleased
 
-- Migrate the reviewed A+ Study Site source and verify a Vercel preview.
+- Verify the original source archive and record any differences from the recovered public build.
 - Verify learner progress continuity, assessment controls and rollback.
+
+## v0.1.1 (2026-12-06)
+
+- Correct the hosted Study Site access record to public and link the live Site.
+- Package the public browser assets as a portable static site and document learner backup and restore.
 
 ## v0.1.0 (2026-12-06)
 
