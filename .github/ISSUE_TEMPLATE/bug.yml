@@ -1,0 +1,21 @@
+name: Report a problem
+description: Report a reproducible application or documentation problem
+labels: [bug]
+body:
+  - type: textarea
+    id: impact
+    attributes:
+      label: What happened?
+      description: Use synthetic examples and omit learner records, secrets and assessment answers.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour and reproduction steps
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Site version and browser or device
