@@ -1,0 +1,70 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Lesson 06 formative quiz</title><style>:root{font:100%/1.55 system-ui,sans-serif;color:#142936;background:#f1f6f6}*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;overflow-wrap:anywhere}header{background:#143940;color:white;padding:2rem 0}.wrap{max-width:55rem;margin:auto;padding:0 1rem}main{padding-bottom:3rem}h1{font-size:clamp(1.85rem,5vw,3rem);line-height:1.08}h2{line-height:1.24}section{margin:1rem 0;padding:1rem;background:white;border:1px solid #a9bec0;border-radius:.6rem}a{color:#005c57}header a{color:#d0fff4;display:inline-block;min-height:44px;padding-block:.5rem}label{display:block}button,select,textarea,input{font:inherit}textarea,select{width:100%;background:white;color:#142936;border:1px solid #55787d;padding:.55rem;margin:.35rem 0 .8rem}button,.action{display:inline-flex;align-items:center;min-height:44px;padding:.45rem .8rem;margin:.25rem .35rem .25rem 0;border:1px solid #075d54;border-radius:.3rem;background:#075d54;color:white;cursor:pointer}button:disabled{opacity:.66;cursor:default}:focus-visible{outline:3px solid #aa4500;outline-offset:3px}fieldset{min-width:0;margin:.8rem 0;border:1px solid #a9bec0;border-radius:.35rem}legend{font-weight:700}.option{padding:.35rem 0;min-height:44px}.option input{margin-right:.5rem}.note{background:#e3f3ef;padding:.7rem;border-left:.3rem solid #087568}.flow{border:1px solid #a9bec0;padding:.7rem;background:#f5faf9}dl{margin:.5rem 0}dt{font-weight:700}dd{margin:0 0 .5rem 0}summary{cursor:pointer;padding:.55rem 0;font-weight:700}.skip{position:absolute;left:-100vw}.skip:focus{left:1rem;top:.5rem;background:white;padding:.6rem;z-index:2}li{margin:.3rem 0}</style></head><body><a class="skip" href="#main">Skip to content</a><header><div class="wrap"><p>CompTIA A+ V15 Core 1 · Sankofa Lesson 06</p><h1>Lesson 06 formative quiz</h1><a href="index.html">Return to the Lesson 06 lab</a></div></header><main id="main" class="wrap"><section><h2>Directions</h2><p>There are 10 questions worth one mark each. Choose exactly two answers where asked. The practice target is 8/10. In timed mode, the quiz submits automatically at 12 minutes and incomplete answers score zero. Refreshing starts a fresh attempt.</p><label for="mode">Timing</label><select id="mode"><option value="untimed">Untimed practice</option><option value="timed">12 minutes</option></select><button id="start" type="button">Start quiz</button><p id="time" aria-live="off" role="timer"></p><p id="warning" role="status"></p></section>
+<form id="quiz-form" hidden><section><h2 tabindex="-1" id="q-title">Questions</h2><div id="questions"></div><p id="progress">0 of 10 questions ready to mark</p><button type="submit">Review submission</button><div id="confirm" hidden><p id="confirm-text"></p><button type="button" id="confirm-submit" aria-describedby="confirm-text">Submit for marking</button><button type="button" id="back">Return to questions</button></div></section></form>
+<section id="results" hidden><h2 id="score" tabindex="-1"></h2><p id="status" role="status"></p><h3>Review and next practice</h3><ol id="review"></ol><button id="retry" type="button">Start a new attempt</button> <a class="action" href="index.html#case-06a">Open practical case 06A</a></section></main><script>const items=[{"topic":"Path and devices","q":"Which device connects wired clients within the same small office LAN?","options":["Switch","DSL modem","Optical network terminal","Internet provider"],"key":[0],"why":"A switch connects wired devices on the LAN. The modem and ONT terminate provider media."},{"topic":"Address and DHCP","q":"A connected Windows client expects automatic IPv4 configuration. It has 169.254.33.41 and no gateway. What should you investigate first?","options":["The monitor cable","Whether it received a DHCP lease","The browser home page","Whether the domain expired"],"key":[1],"why":"The fallback address and missing gateway make lease delivery the first area to investigate."},{"topic":"Address and DHCP","q":"Which two statements describe a DHCP reservation? Choose two.","options":["It can keep a particular client on a consistent lease address","It removes the need for a DHCP server","It still relies on DHCP","It translates a hostname to an IP address"],"key":[0,2],"why":"A reservation offers a consistent leased address and still relies on DHCP."},{"topic":"Route and DNS","q":"Two classroom laptops have leases and reach their gateway. Their assigned DNS server returns the expected address for a class site. The approved probe to the same external service fails from both laptops but succeeds from the classroom on an independent approved internet connection. Which check best narrows the remaining fault?","options":["Compare local lease lengths on the two laptops","Repeat the name lookup with a different hostname","Compare access to another approved external service from the affected LAN","Repeat the gateway check from the second laptop"],"key":[2],"why":"The correct name lookup and successful gateway checks make DNS and the local path less likely. Comparing another approved external service helps distinguish a broader upstream issue from a path or service-specific issue."},{"topic":"Internet access","q":"A training site has an active coax outlet and the provider confirms cable service. Which device terminates that service?","options":["DSL modem","Cable modem","Wi-Fi access point","Fiber ONT"],"key":[1],"why":"A cable modem terminates coax-based cable internet."},{"topic":"Internet access","q":"A remote classroom has no cable or fiber. It has a suitable sky view and confirmed satellite coverage. Which comparison helps decide between two satellite offers for live classes?","options":["Number of local switch ports","Type of internal NIC connector","Whether DHCP is available on the laptop","Expected latency and measured service quality"],"key":[3],"why":"Live conversation can be sensitive to delay, and a suitable site still needs a service-quality check."},{"topic":"Scope and safe action","q":"One wired laptop fails after a desk move, while a neighbour on the same expected LAN opens the service. Which starting point has the smallest supported scope?","options":["Check the affected endpoint and its patch lead","Restart the entire office","Replace DNS settings for all clients","Ask the ISP to replace the ONT"],"key":[0],"why":"A working comparison client supports starting with the affected endpoint and its path."},{"topic":"Route and DNS","q":"A gateway check succeeds after a repair. What evidence best supports closing a ticket about an internal class site?","options":["The device has its Wi-Fi icon","The link light is steady","The original class site opens by name on the affected device","A different device loads a public page"],"key":[2],"why":"Retest the original workflow on the affected client before closing."},{"topic":"Path and devices","q":"Which two statements are correct? Choose two.","options":["A default gateway forwards traffic to other networks","A link light confirms a valid DHCP lease","An ONT terminates DSL copper","An access point connects wireless clients to a LAN"],"key":[0,3],"why":"A gateway routes beyond the local network. An access point connects wireless clients to the LAN."},{"topic":"Internet access","q":"Mobile internet is available at a site, but the building weakens the signal. What evidence would help select it as backup?","options":["Indoor signal and the plan’s data limits","Whether a neighbour has a printer","The model number of the wired switch","The number of lights on the DSL modem"],"key":[0],"why":"Measure performance where the client will connect and check whether the plan fits expected use."}];
+const practice={'Path and devices':'Trace the wired and wireless paths in the lab.','Address and DHCP':'Revisit address, route and name, then explain a lease versus a reservation.','Route and DNS':'Compare the IP probe and the lookup in the worked example.','Internet access':'Compare media and site evidence in the internet services section.','Scope and safe action':'Compare the two laptops in Case 06A and choose one endpoint action.'};
+const get=id=>document.getElementById(id);
+const form=get('quiz-form');
+let deadline,interval,active=false,warned=false;
+function selection(i){return [...form.querySelectorAll('input[name="q'+i+'"]:checked')].map(input=>Number(input.value));}
+function updateProgress(){
+ const ready=items.filter((item,i)=>selection(i).length===item.key.length).length;
+ get('progress').textContent=ready+' of '+items.length+' questions ready to mark';
+ return ready;
+}
+items.forEach((item,i)=>{
+ const field=document.createElement('fieldset'), legend=document.createElement('legend');
+ legend.textContent=(i+1)+'. '+item.q;field.append(legend);
+ item.options.forEach((option,j)=>{
+  const label=document.createElement('label'), input=document.createElement('input');
+  label.className='option';input.type=item.key.length===1?'radio':'checkbox';
+  input.name='q'+i;input.value=String(j);label.append(input,option);field.append(label);
+ });
+ get('questions').append(field);
+});
+function submit(expired=false){
+ if(!active)return;
+ active=false;clearInterval(interval);form.hidden=true;get('results').hidden=false;
+ let score=0; const gaps=new Set(); get('review').replaceChildren();
+ items.forEach((item,i)=>{
+  const selected=selection(i);
+  const correct=selected.length===item.key.length&&selected.every((value,j)=>value===item.key[j]);
+  if(correct)score++;else gaps.add(item.topic);
+  const li=document.createElement('li');
+  const state=correct?'Correct':!selected.length?'Unanswered':selected.length!==item.key.length?'Selection count mismatch':'Review';
+  li.textContent=state+'. '+item.q+' Your answer: '+(selected.map(n=>item.options[n]).join(', ')||'None')+'. Correct answer: '+item.key.map(n=>item.options[n]).join(', ')+'. '+item.why;
+  if(!correct)li.append(' Practice: '+practice[item.topic]);get('review').append(li);
+ });
+ get('score').textContent=score+'/10 · '+(score>=8?'Practice target met':'Practice target pending');
+ get('status').textContent=(expired?'Time expired. ': 'Attempt submitted. ')+(gaps.size?'Next topics: '+[...gaps].join(', ')+'.':'Try the independent practical next.');
+ get('time').textContent=expired?'Time ended':'Quiz ended';
+ get('warning').textContent='';
+ get('mode').disabled=false;
+ get('score').focus();
+}
+function update(){
+ if(deadline===null)return;
+ const seconds=Math.max(0,Math.ceil((deadline-Date.now())/1000));
+ get('time').textContent='Time remaining '+Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');
+ if(!seconds)submit(true);
+ else if(seconds<=60&&!warned){warned=true;get('warning').textContent='One minute remains. The quiz will submit automatically at zero.';}
+}
+function start(){
+ form.reset();get('confirm').hidden=true;get('results').hidden=true;get('start').hidden=true;form.hidden=false;
+ active=true;warned=false;get('mode').disabled=true;
+ deadline=get('mode').value==='timed'?Date.now()+12*60*1000:null;
+ get('time').textContent=deadline===null?'Untimed practice':'';
+ if(deadline!==null)interval=setInterval(update,250);
+ update();updateProgress();get('q-title').focus();
+}
+get('start').addEventListener('click',start);get('retry').addEventListener('click',start);
+form.addEventListener('submit',event=>{
+ event.preventDefault();
+ if(deadline!==null&&Date.now()>=deadline){submit(true);return;}
+ const ready=updateProgress();
+ get('confirm-text').textContent=ready===items.length?'All answers are ready. Submit for marking?':(items.length-ready)+' question(s) have missing or extra choices and will score zero. You can return or submit for marking.';
+ get('confirm').hidden=false;get('confirm-submit').focus();
+});
+form.addEventListener('change',()=>{updateProgress();get('confirm').hidden=true;});
+get('confirm-submit').addEventListener('click',()=>submit(deadline!==null&&Date.now()>=deadline));
+get('back').addEventListener('click',()=>{get('confirm').hidden=true;get('q-title').focus();});
+document.addEventListener('visibilitychange',()=>{if(active)update();});</script></body></html>

@@ -27,4 +27,6 @@ This is an independent learning project. CompTIA and A+ are marks of their respe
 
 The [learner catalog](site/core-1/index.html) includes the combined mock exam and flashcards, Lesson 01 formative assessment, and Lessons 02–05 labs, formative assessments and Word workbooks. Serve the repository locally and open `/core-1/` to use the HTML pages.
 
+Lesson 06 adds the [networking lab](site/core-1/06/index.html) and [formative quiz](site/core-1/06/quiz.html). Learners diagnose a fictional small-office service ticket. The Lessons 01–05 cumulative mock retains its original scope.
+
 Lesson 01's motherboard lab and visual addendum are pending confirmation of the embedded image's publication rights. The authoring library, lecturer scripts, marking tools and memoranda are restricted materials.
