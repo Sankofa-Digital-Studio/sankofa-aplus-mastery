@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Add the Lesson 06 networking lab and formative quiz to the Core 1 catalog.
+
+- Add the Core 1 Lessons 01–05 learner catalog, practice studio and learner resources.
+
 - Verify the original source archive and record any differences from the recovered public build.
 - Verify learner progress continuity, assessment controls and rollback.
 

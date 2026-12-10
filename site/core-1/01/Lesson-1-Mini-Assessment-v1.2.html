@@ -1,0 +1,127 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lesson 1 Mini Assessment</title><style>:root{color-scheme:light;--ink:#163145;--dim:#39586a;--navy:#102c40;--teal:#086961;--border:#bad0d6;--page:#f4f8fa;--white:#fff;font:100%/1.55 system-ui,sans-serif}*,*::before,*::after{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--page);color:var(--ink);overflow-wrap:anywhere}.wrap{max-width:55rem;padding-inline:clamp(1rem,4vw,2.5rem);margin-inline:auto}header{background:var(--navy);color:white;padding:clamp(2rem,6vw,4rem) 0}h1{font-size:clamp(2rem,6vw,3.45rem);line-height:1.1;margin:.28em 0}.lead{max-width:42rem;color:#ddf4f2}.eyebrow{font-size:.82rem;font-weight:750;color:var(--teal);margin:0}header .eyebrow{color:#9ce2d7}h2{font-size:clamp(1.4rem,4vw,2rem);line-height:1.18;margin:.25rem 0 1rem}h3{margin:1.4rem 0 .65rem}p{margin:.55rem 0 1rem}main{padding-block:1rem 3rem}section{padding-block:1.5rem;border-bottom:1px solid var(--border)}nav,.actions{display:flex;flex-wrap:wrap;gap:.65rem;align-items:center;padding-block:.8rem}a{color:var(--teal)}nav a{padding:.6rem .55rem}figure{margin:0 0 1rem}figure img{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:.5rem}figcaption,.hint{font-size:.92rem;color:var(--dim);margin:.28rem 0 .65rem}.board-legend{display:grid;gap:.6rem 1.9rem;padding-left:1.6rem}.board-legend span{display:block}details{padding:.62rem .9rem;border:1px solid var(--border);border-radius:.5rem;margin:.65rem 0;background:var(--white)}summary{cursor:pointer;font-weight:700;padding-block:.22rem}fieldset{min-inline-size:0;border:1px solid var(--border);border-radius:.55rem;padding:.7rem .9rem;margin:1.15rem 0;background:var(--white)}legend,label:not(.choice),dt{font-weight:700}label:not(.choice){display:block;margin-top:.75rem}label.choice{display:flex;align-items:flex-start;gap:.64rem;min-height:44px;padding:.48rem .6rem;border:1px solid var(--border);border-radius:.35rem;margin:.45rem 0;cursor:pointer}label.choice:has(input:checked){background:#e2f3ef;border-color:var(--teal)}input[type=radio],input[type=checkbox]{accent-color:var(--teal);margin-top:.26rem}input[type=text],textarea,select{font:inherit;display:block;width:100%;padding:.6rem;border:1px solid #6c8b99;border-radius:.35rem;background:var(--white);color:var(--ink);margin-bottom:.65rem}button{min-height:44px;margin-top:.35rem;padding:.5rem .95rem;font:inherit;font-weight:720;background:var(--teal);color:#fff;border:2px solid var(--teal);border-radius:.4rem;cursor:pointer}.secondary{background:transparent;color:var(--teal)}button:disabled{opacity:.55;cursor:default}:focus-visible{outline:3px solid #ae5900;outline-offset:3px}.skip{position:absolute;left:-9999px}.skip:focus{left:.7rem;top:.5rem;background:white;padding:.65rem;z-index:2}.bands{display:grid;grid-template-columns:auto 1fr;column-gap:1rem}.bands dd{margin-left:0}.review-row{padding:.65rem 0;border-top:1px solid var(--border)}footer{padding:1.1rem 0;color:var(--dim);border-top:1px solid var(--border)}@media(min-width:43rem){.board-legend{grid-template-columns:1fr 1fr}}@media print{nav,button,#quiz-reset,footer{display:none!important}body{background:white}header{background:white;color:black;padding:0}.lead{color:black}details{border:0}}
+</style></head><body><a class="skip" href="#main">Skip to content</a><header><div class="wrap"><p class="eyebrow">Core 1 foundation</p><h1>Lesson 1 Mini Assessment</h1><p class="lead">Practise reading the task, choosing the safest supported action and explaining your evidence.</p></div></header><main class="wrap" id="main">
+<section aria-labelledby="practice-rule"><h2 id="practice-rule">Formative assessment</h2><p>20 questions, one mark each. The target is 15/20 for this practice. This copy gives feedback after each question.</p>
+<details><summary>Score bands</summary><dl class="bands"><dt>18–20</dt><dd>Strong</dd><dt>15–17</dt><dd>Ready with correction</dd><dt>12–14</dt><dd>Fragile reasoning</dd><dt>0–11</dt><dd>Foundation gap</dd></dl></details>
+<button id="begin" type="button">Start assessment</button><p id="quiz-save" class="hint" role="status"></p></section>
+<section id="question-view" hidden><p id="quiz-count" class="eyebrow"></p><h2 id="quiz-title" tabindex="-1"></h2>
+<form id="quiz-form"><fieldset><legend>Choose one answer</legend><div id="quiz-options"></div></fieldset>
+<label for="confidence">How did you reach your choice?</label><select id="confidence" required><option value="">Choose one</option><option>Knew</option><option>Inferred</option><option>Guessed</option><option>Prefer not to say</option></select>
+<label for="quiz-reason">Decisive clue or reason (optional)</label><textarea id="quiz-reason" maxlength="500" rows="2"></textarea>
+<div class="actions"><button id="quiz-check" type="submit">Check answer</button><button id="quiz-next" type="button" hidden>Next question</button></div>
+<p id="quiz-feedback" role="status"></p></form></section>
+<section id="quiz-result" hidden><h2 id="quiz-score" tabindex="-1"></h2><p id="quiz-next-step"></p><h3>Review and correction</h3><div id="quiz-review"></div>
+<button type="button" id="print" class="secondary">Print result</button></section>
+<div class="actions"><button id="quiz-reset" class="secondary" type="button">Clear this practice attempt</button></div></main><footer><div class="wrap">Sankofa Digital Learning Lab · Lesson 1 v1.2 · Independent learning material</div></footer><script type="application/json" id="quiz-data">{"questions":[{"id":"L01-Q01","q":"Which two examinations must be passed to earn CompTIA A+ V15?","o":["220-1101 and 220-1102","220-1001 and 220-1002","220-1201 and 220-1202","220-1201 only"],"a":2,"why":"A+ V15 pairs 220-1201 (Core 1) with 220-1202 (Core 2).","focus":"Exam scope"},{"id":"L01-Q02","q":"Which Core 1 domain carries the largest percentage in the official 220-1201 objectives?","o":["Hardware and Network Troubleshooting","Mobile Devices","Networking","Hardware"],"a":0,"why":"Hardware and Network Troubleshooting carries 28%, the largest Core 1 weighting.","focus":"Exam scope"},{"id":"L01-Q03","q":"What does the command word FIRST mainly test?","o":["The most expensive permanent repair","The deepest technical explanation","Every action that could eventually help","The correct sequence and safest immediate action"],"a":3,"why":"FIRST constrains the answer to the correct immediate step, not merely an action that might work later.","focus":"Command words"},{"id":"L01-Q04","q":"A question asks for the MOST LIKELY cause. What should control your answer?","o":["The cause that best explains the stated evidence","The rarest possible failure","The option with the most technical words","The component you personally dislike"],"a":0,"why":"MOST LIKELY requires the strongest evidence-to-cause fit, not a remote possibility.","focus":"Command words"},{"id":"L01-Q05","q":"Which statement best describes a BEST-answer question?","o":["Only one option is technically possible","Several options may be possible, but one fits the constraints better","The longest option is usually correct","The first familiar term should be selected"],"a":1,"why":"CompTIA often gives several plausible actions. The best answer fits safety, sequence, scope and evidence most closely.","focus":"Command words"},{"id":"L01-Q06","q":"A technician sees “No network.” What should happen before replacing hardware?","o":["Replace the NIC immediately","Reinstall the operating system","Clarify the symptom and gather evidence","Reset every network device"],"a":2,"why":"A vague report must be converted into a precise problem statement before a theory or repair is chosen.","focus":"Evidence and clarification"},{"id":"L01-Q07","q":"Which is an observation rather than an assumption?","o":["The NIC is definitely faulty","The Ethernet link light is off","The switch must be broken","The user caused the problem"],"a":1,"why":"A visible link-light state is evidence. The other options are untested conclusions.","focus":"Evidence and clarification"},{"id":"L01-Q08","q":"A user says, “The internet is broken.” Which question is most useful first?","o":["Why did you break it?","Should I replace the router?","Do you want a new computer?","What exactly happens when you try to open a website?"],"a":3,"why":"The question converts a vague complaint into observable symptoms without leading the user.","focus":"Evidence and clarification"},{"id":"L01-Q09","q":"Why should a technician change one variable at a time during testing?","o":["To make the repair take longer","To know which change confirmed or denied the theory","Because two changes are prohibited by Windows","To avoid writing documentation"],"a":1,"why":"Changing one variable preserves cause-and-effect. Multiple simultaneous changes hide what actually solved the problem.","focus":"Safe diagnostic sequence"},{"id":"L01-Q10","q":"Which test should normally come before reinstalling an operating system?","o":["Use relevant non-destructive checks and diagnostics","Destroy the user data","Replace every component","Ignore the error and continue"],"a":0,"why":"Destructive actions should follow evidence and backups, not replace simpler diagnostic steps.","focus":"Safe diagnostic sequence"},{"id":"L01-Q11","q":"A desktop stops passing POST after a RAM upgrade. With AC power disconnected and approved ESD protection in use, what is the best first internal check?","o":["Replace the motherboard","Format the SSD","Verify memory compatibility and check that the new module is seated correctly","Change the Windows edition"],"a":2,"why":"The fault started after a RAM change. Compatibility and seating are direct checks once the system is safely isolated.","focus":"Safe diagnostic sequence"},{"id":"L01-Q12","q":"Which answer should usually be eliminated first in a troubleshooting question?","o":["A reversible diagnostic check","A step that matches the symptom","A check of a recent change","A destructive action unsupported by evidence"],"a":3,"why":"Unsupported destructive actions create risk and violate disciplined troubleshooting order.","focus":"Safe diagnostic sequence"},{"id":"L01-Q13","q":"How should you treat a correct choice made by guessing?","o":["Keep the mark and check your reasoning on a fresh question","Mastered knowledge","Proof that revision is unnecessary","An invalid question"],"a":0,"why":"The choice earns its mark. A new example can show whether the learner can reproduce the reasoning.","focus":"Confidence and evidence"},{"id":"L01-Q14","q":"Which statement about the troubleshooting methodology is accurate for 220-1201?","o":["It is the highest-weighted formal objective","It appears only in Core 2","It is a recommended reasoning framework, but not itself a formal scored objective","It should never be taught"],"a":2,"why":"CompTIA includes it as competency guidance and encourages its use, while stating it is not a formal objective.","focus":"Exam scope"},{"id":"L01-Q15","q":"A theory has been formed from the evidence. What should happen before implementing a repair?","o":["Document the final outcome","Close the ticket","Assume the theory is correct","Test the theory"],"a":3,"why":"A probable cause becomes a determined cause only after a suitable test confirms it.","focus":"Safe diagnostic sequence"},{"id":"L01-Q16","q":"Which option best demonstrates “question the obvious”?","o":["Start with a motherboard replacement","Check power, cables and recent changes first","Search for the most exotic failure","Skip directly to escalation"],"a":1,"why":"Questioning the obvious means testing simple, likely and low-cost causes before complex ones.","focus":"Safe diagnostic sequence"},{"id":"L01-Q17","q":"After a repair appears successful, what must happen next?","o":["Immediately leave","Delete all records","Change another setting just in case","Verify full functionality and consider preventive measures"],"a":3,"why":"A symptom disappearing is not enough. The technician verifies the whole system and checks whether recurrence can be prevented.","focus":"Verification and documentation"},{"id":"L01-Q18","q":"What is the strongest reason to document findings, actions and outcomes?","o":["To make the ticket longer","To preserve traceability and organisational learning","To avoid speaking to the user","To prove the technician used difficult words"],"a":1,"why":"Good documentation records what happened, what was changed, what worked and what future technicians should know.","focus":"Verification and documentation"},{"id":"L01-Q19","q":"Which reasoning statement is strongest?","o":["The link light is off, so I will test the cable and switch port before changing IP settings","The internet is down, so DNS must be broken","The PC is slow, so it needs more RAM","The screen is blank, so the motherboard is dead"],"a":0,"why":"The first statement connects observable evidence to a low-risk test without claiming certainty too early.","focus":"Evidence and clarification"},{"id":"L01-Q20","q":"What should you do when two answers both seem technically possible?","o":["Pick the longer answer","Choose randomly","Re-read the command word and scenario constraints","Assume the question is wrong"],"a":2,"why":"The command word, timing, safety, scope and stated evidence usually separate the merely possible answer from the best one.","focus":"Command words"}],"bands":[[18,"Strong","Review every missed or guessed item. Explain two decisions before independent work."],[15,"Ready with correction","Correct every missed or guessed item before the next module."],[12,"Fragile reasoning","Revisit the weak skill clusters and complete a fresh practice set."],[0,"Foundation gap","Rebuild with worked examples and guided elimination, then reassess."]]}</script><script>'use strict';
+const $ = id => document.getElementById(id);
+const {questions,bands} = JSON.parse($('quiz-data').textContent);
+const key = 'sankofa-lesson1-quiz-v1.2';
+const confidenceLabels = ['Knew','Inferred','Guessed','Prefer not to say'];
+let entries = [];
+let started = false;
+let index = 0;
+
+function save() {
+  try {
+    localStorage.setItem(key, JSON.stringify({entries,started,index}));
+    $('quiz-save').textContent = 'Checked responses saved on this browser.';
+  } catch {
+    $('quiz-save').textContent = 'Browser storage is unavailable for this attempt.';
+  }
+}
+function showQuestion() {
+  const question = questions[index];
+  const checked = entries[index];
+  $('question-view').hidden = false;
+  $('quiz-count').textContent = 'Question '+(index+1)+' of '+questions.length+' · '+question.id;
+  $('quiz-title').textContent = question.q;
+  $('quiz-options').replaceChildren();
+  for (const [number, option] of question.o.entries()) {
+    const label = document.createElement('label');
+    label.className = 'choice';
+    const radio = Object.assign(document.createElement('input'), {
+      type:'radio', name:'answer', value:String(number), required:true,
+      checked:checked?.choice===number, disabled:Boolean(checked)
+    });
+    const text = document.createElement('span');
+    text.textContent = 'ABCD'[number]+'. '+option;
+    label.append(radio,text);
+    $('quiz-options').append(label);
+  }
+  $('confidence').disabled = $('quiz-reason').disabled = Boolean(checked);
+  $('confidence').value = checked?.confidence ?? '';
+  $('quiz-reason').value = checked?.reason ?? '';
+  $('quiz-feedback').textContent = checked ? (checked.choice===question.a?'Correct. ':'Review this choice. ')+question.why : '';
+  $('quiz-check').hidden = Boolean(checked);
+  $('quiz-next').hidden = !checked;
+  $('quiz-next').textContent = index===questions.length-1?'See result':'Next question';
+  $('quiz-title').focus();
+}
+function finish() {
+  const score = entries.filter((entry,i) => entry.choice===questions[i].a).length;
+  const [,band,action] = bands.find(([minimum]) => score>=minimum);
+  $('question-view').hidden = true;
+  $('quiz-result').hidden = false;
+  $('quiz-score').textContent = score+'/20 · '+band;
+  $('quiz-next-step').textContent = action;
+  const review = $('quiz-review');
+  review.replaceChildren();
+  const flagged=[];
+  entries.forEach((entry,i) => {
+    const q=questions[i];
+    const missed = entry.choice!==q.a;
+    if (missed || entry.confidence==='Guessed') flagged.push({q,missed,entry});
+  });
+  if (!flagged.length) review.textContent='No missed or guessed answers were recorded in this attempt.';
+  for (const {q,missed,entry} of flagged) {
+    const row=document.createElement('div');
+    row.className='review-row';
+    const title=document.createElement('strong');
+    title.textContent=q.id+' · '+q.focus+(missed?' · missed':' · correct guess');
+    const rationale=document.createElement('p');
+    rationale.textContent=q.why+(entry.reason?' Your note: '+entry.reason:'');
+    row.append(title,rationale);
+    review.append(row);
+  }
+  $('quiz-score').focus();
+}
+function begin() {
+  started = true;
+  if (index===questions.length) finish();
+  else showQuestion();
+  save();
+}
+try {
+  const draft=JSON.parse(localStorage.getItem(key)||'null');
+  if (draft?.started && Array.isArray(draft.entries) && draft.entries.length<=questions.length &&
+      draft.entries.every(item => Number.isInteger(item.choice) && item.choice>=0 && item.choice<=3 && confidenceLabels.includes(item.confidence) && typeof item.reason==='string') &&
+      Number.isInteger(draft.index) && draft.index >= 0 && draft.index <= draft.entries.length &&
+      draft.index >= draft.entries.length-1) {
+    entries=draft.entries;
+    index=draft.index;
+    $('begin').textContent=index===questions.length?'Show saved result':'Resume assessment';
+    $('quiz-save').textContent='A saved practice attempt is available.';
+  }
+} catch {}
+$('begin').addEventListener('click', begin);
+$('quiz-form').addEventListener('submit', event => {
+  event.preventDefault();
+  if (!started || entries[index]) return;
+  const selected=document.querySelector('input[name="answer"]:checked');
+  if (!selected || !confidenceLabels.includes($('confidence').value)) return;
+  entries.push({choice:Number(selected.value),confidence:$('confidence').value,reason:$('quiz-reason').value.trim()});
+  showQuestion();
+  save();
+  $('quiz-next').focus();
+});
+$('quiz-next').addEventListener('click', () => {
+  if (!entries[index]) return;
+  index+=1;
+  begin();
+});
+$('print').addEventListener('click',()=>window.print());
+$('quiz-reset').addEventListener('click',()=> {
+  if (!confirm('Clear the saved Lesson 1 v1.2 practice attempt?')) return;
+  try { localStorage.removeItem(key); } catch {}
+  location.reload();
+});
+</script></body></html>
