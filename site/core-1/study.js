@@ -2,7 +2,7 @@
 const fields=[...document.querySelectorAll('textarea')], banner=document.getElementById('save');
 const key='sankofa-workbook-v1-'+location.pathname.replace(/index.html$/,'');
 function report(){
- if(banner)banner.textContent=fields.filter(f=>f.value.trim()).length+' of '+fields.length+' responses filled · saved on this device · ungraded';
+ if(banner)banner.textContent=fields.filter(f=>f.value.trim()).length+' of '+fields.length+' responses filled Â· saved on this device Â· ungraded';
 }
 if(fields.length){
  try{const notes=JSON.parse(localStorage.getItem(key)||'[]');fields.forEach((f,i)=>{f.value=notes[i]||''});report()}
@@ -34,4 +34,30 @@ if(decision){
   });
   result.textContent=score+'/3 decisions correct. '+(score===3?'Explain the evidence in your written answer and continue to the assessment.':'Review the explanations, revise your plan and retry.');
  };
+}
+
+const topic=document.querySelector('#topic');
+if(topic){
+ const filter=document.querySelector('#type');
+ const articles=[...document.querySelectorAll('article')];
+ const tags=['usb motherboard sata audio connector','ram cooling psu storage raid drives','diagnosis ram cpu display board','startup bios uefi boot','laptop display mobile usb switching cabling ethernet network wireless dock','network internet modem router'];
+ function findResources(){
+  const query=topic.value.toLowerCase().trim();
+  let count=0;
+  articles.forEach((el,i)=>{
+   const matches=(el.textContent.toLowerCase()+' '+tags[i]).includes(query);
+   const actions=[...el.querySelectorAll('nav a')];
+   for(const a of actions){
+    const target=a.getAttribute('href');
+    const type=/[.](docx|png)$/i.test(target)?'word|diagram':target.includes('?cards=')?'cards':/assessment|quiz/i.test(target)?'assessment|quiz':/lab/i.test(target)||target==='06/index.html'?'lab':'study';
+    a.hidden=!!filter.value&&filter.value!==type;
+   }
+   el.hidden=!matches||!actions.some(a=>!a.hidden);
+   if(!el.hidden)count++;
+  });
+  document.querySelector('#matches').textContent=count?count+' of 6 lessons':'No matches. Change the activity or try another topic.';
+ }
+ topic.addEventListener('input',findResources);
+ filter.addEventListener('change',findResources);
+ findResources();
 }

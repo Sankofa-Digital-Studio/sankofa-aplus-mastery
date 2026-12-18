@@ -1,3 +1,4 @@
+import {hub} from './course.mjs';
 import {cores,domains} from './content.mjs';
 import {browserRepository,newState,parseState,mergeBackup,addEvent,evidence,percent,questions,makeDraft,grade} from './model.mjs';
 
@@ -84,8 +85,7 @@ function overview(m) {
   const mastered=m.summaries.reduce((a,d)=>a+d.mastered,0);
   const open=m.corrections.filter(c=>!c.verified).length;
   const next=revisionOrder(m)[0];
-  return '<section class="hero"><div class="hero-copy"><p class="kicker">CompTIA A+ V15 · '+cores[core].name+' / 220-'+core+'</p><h1>Sankofa A+ Mastery</h1><p>Work through each exam domain, practise with scored questions, and revisit the mistakes that cost you marks.</p>'+link(state.drafts[core]?'practice':done<n?'lessons':'revision',state.drafts[core]?'Resume attempt':done<n?'Continue studying':'Review priorities',true)+'</div><div class="readiness"><div class="ring" style="--arc:'+(m.readiness??0)+'%">'+(m.readiness===null?'—':m.readiness+'%')+'</div><strong>Study readiness</strong><span>'+(m.readiness===null?'Awaiting activity':m.coverage+'% evidence coverage')+'</span></div></section>'+
-    catalogue('overview')+'<section class="metrics" aria-label="Progress summary">'+[
+  return (core==='1201'?hub('overview',!!state.drafts[core])+'<h2>Exam domain activity</h2>':'<section class="hero"><div class="hero-copy"><p class="kicker">CompTIA A+ V15 · '+cores[core].name+' / 220-'+core+'</p><h1>Sankofa A+ Mastery</h1><p>Work through each exam domain, practise with scored questions, and revisit the mistakes that cost you marks.</p>'+link(state.drafts[core]?'practice':done<n?'lessons':'revision',state.drafts[core]?'Resume attempt':done<n?'Continue studying':'Review priorities',true)+'</div><div class="readiness"><div class="ring" style="--arc:'+(m.readiness??0)+'%">'+(m.readiness===null?'—':m.readiness+'%')+'</div><strong>Study readiness</strong><span>'+(m.readiness===null?'Awaiting activity':m.coverage+'% evidence coverage')+'</span></div></section>')+'<section class="metrics" aria-label="Progress summary">'+[
       ['lessons',done+' / '+n,'Summaries reviewed'],['flashcards',mastered+' / '+deck,'Cards mastered'],
       ['practice',m.attempts.length,'Scored attempts'],['corrections',open,'Open corrections']
     ].map(([key,value,label])=>'<div class="metric">'+icon(key)+'<strong>'+value+'</strong><span>'+label+'</span></div>').join('')+'</section>'+
@@ -94,15 +94,7 @@ function overview(m) {
     '</section><div class="stack"><section class="card pad stack"><h2>Next revision priority</h2><div><h3>'+next.name+'</h3><p class="muted">'+(next.open?next.open+' open correction'+(next.open===1?'':'s'):next.accuracy===null?'Build a baseline with a quiz or a PBQ.':'Latest practice accuracy '+next.accuracy+'%.')+'</p></div><div>'+link('revision','Review priorities')+'</div></section>'+
     '<section class="card pad stack"><h2>Recent attempts</h2>'+(m.attempts.length?m.attempts.slice(-3).reverse().map(a=>'<div class="row"><span>'+modes[a.mode]+'</span>'+status(score(a.items)+'%')+'</div>').join(''):empty('Your scored practice will appear here.'))+'<div>'+link('history','Study history')+'</div></section></div></div>';
 }
-function catalogue(view){
- if(core!=='1201')return '';
- const titles=['Ports, headers and safe installation', 'Power, cooling, storage, RAID and RAM', 'Components and fault isolation', 'Firmware, POST and the boot chain', 'Mobile devices, docking and field service'];
- const cards=view==='flashcards';
- const row=(url,label)=>'<a class="button" href="core-1/'+url+'">'+label+'</a>';
- return '<section class="card pad stack"><p class="kicker">CORE 1 · 220-1201</p><h2>'+(cards?'500 flashcards · 100 per lesson':'Lessons 01–05 · Full workbooks')+'</h2><p>'+(cards?'Choose a deck. Reveal each answer and rate recall. Reviews are saved separately from the domain cards below.':'Open a title for ten sections of study, guided notes, a practical case, written questions and corrections. Labs and assessments follow each workbook.')+'</p>'+
- (view==='overview'?'':titles.map((name,i)=>'<div class="entry"><div class="row"><a style="color:inherit;font-weight:700" href="core-1/'+(cards?'practice/index.html?cards='+(i+1):'0'+(i+1)+'/index.html')+'">0'+(i+1)+' · '+name+'</a>'+row(cards?'0'+(i+1)+'/index.html':'practice/index.html?cards='+(i+1),cards?'Workbook':'100 cards')+'</div></div>').join(''))+
- '<div class="actions">'+row('index.html','All lessons and labs')+row('practice/index.html','50-question mock exam')+(cards?'':link('flashcards','500 flashcards'))+'</div></section>';
-}
+function catalogue(view){return core==='1201'?hub(view):''}
 function lessons(m) {
   return catalogue('lessons')+head(cores[core].name,'Domain summaries','These quick reviews are tracked separately from workbook practice.')+
     '<div class="stack">'+m.summaries.map((d,i)=>card('<details data-lesson="'+d.id+'" '+((lessonOpen===d.id||(!lessonOpen&&i===0))?'open':'')+'><summary>'+d.number+'.0 · '+d.name+'</summary><div class="stack"><div class="row"><h2>'+d.title+'</h2>'+status(d.done?'Complete':'To study')+'</div><p>'+d.lesson+'</p><p class="muted"><strong>Worked example</strong> · '+d.example+'</p><div class="actions">'+
@@ -144,7 +136,7 @@ function practice(m) {
           draft.orders[q.id].map(j=>'<label class="option"><input type="radio" name="'+q.id+'" value="'+j+'"'+(draft.answers[q.id]===j?' checked':'')+'>'+q.choices[j]+'</label>').join('')+'</fieldset>';
       }).join('')+card('<div class="actions">'+action('finish','Submit attempt','',true)+action('discard','Discard draft')+'</div>')+'</form>';
   }
-  return catalogue('overview')+head(cores[core].name,'Practice','Choose a domain quiz, a scenario-based PBQ or a mixed assessment.')+
+  return catalogue('practice')+head(cores[core].name,'Practice','Choose a domain quiz, a scenario-based PBQ or a mixed assessment.')+
     (a?result(a):'<div class="stack">'+card('<h2>Mixed assessment</h2><p class="muted">'+questions(core,'timed',null).length+' questions from all '+m.summaries.length+' domains. Your answers save as you go. Timed sessions submit automatically when time expires.</p><div class="actions">'+
     action('start','Start 10-minute assessment','data-mode="timed" data-seconds="600"',true)+action('start','Start untimed practice','data-mode="timed" data-seconds="0"')+'</div>','stack')+
     m.summaries.map(d=>card('<div class="row"><div><h3>'+d.name+'</h3><p class="meta">2 quiz questions · 3-step PBQ</p></div><div class="actions">'+action('start','Take quiz','data-id="'+d.id+'" data-mode="quiz"')+action('start','Try PBQ','data-id="'+d.id+'" data-mode="pbq"')+'</div></div>')).join('')+'</div>');
@@ -196,7 +188,7 @@ function render({focus=false}={}) {
   $('#nav').innerHTML=Object.entries(views).map(([key,[label]])=>'<a href="#'+key+'"'+(activeView===key?' aria-current="page"':'')+'>'+icon(key)+label+'</a>').join('');
   $('#cores').innerHTML=Object.entries(cores).map(([key,c])=>action('core',c.name+' <small>220-'+key+'</small>','data-id="'+key+'" aria-pressed="'+(core===key)+'"')).join('');
   $('#objectives').href=cores[core].pdf;
-  $('#content').innerHTML=pages[activeView](evidence(state,core));
+  document.body.dataset.view=activeView; $('#nav').classList.remove('expanded');$('#more').setAttribute('aria-expanded','false');$('#content').innerHTML=pages[activeView](evidence(state,core));
   updateTimer();
   if(focus)$('#content').focus({preventScroll:true});
 }
@@ -353,3 +345,6 @@ render();
 tick();
 setInterval(tick,500);
 if(storageError)announce('Saved progress could not be loaded. Check Study data for backup options.',true);
+
+$('#more').onclick=()=>$('#more').setAttribute('aria-expanded',String($('#nav').classList.toggle('expanded')));
+addEventListener('pageshow',e=>{if(e.persisted&&['overview','lessons','flashcards'].includes(activeView))render()});

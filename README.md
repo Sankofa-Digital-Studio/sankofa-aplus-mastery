@@ -37,3 +37,15 @@ Open [Lessons](https://sankofa-aplus-mastery.vercel.app/#lessons) or [the full c
 Each workbook includes a practical plan, three auto-scored decisions, written questions and corrections. Written work needs review. The domain summary counter does not award workbook credit. Workbook notes and card schedules stay in the current browser, outside workspace backups. Print notes before switching devices. Lecturer material and portal PDFs remain private.
 
 [Practice](https://sankofa-aplus-mastery.vercel.app/core-1/practice/index.html) contains five decks of 100 cards and a timed 50-question mock exam. Its marks are independent practice results.
+
+## Responsive study and offline use
+
+Open the dashboard online once. Wait for **Ready offline** before disconnecting. On a supported browser, install from the browser menu or the Install app button when offered. The service worker stores only listed, same-origin course assets. External references need connectivity. Private browsing and storage eviction can remove saved work.
+
+The dashboard prioritises a running exam, then a missed workbook case, then the last unfinished workbook. A case score records three decisions only. Learners can retry missed mock questions without changing the original mark. No free-text work leaves the device through this feature. The separate workspace backup does not include case scores, exam attempts, workbook entries or deck schedules.
+
+The static interface adapts the Sankofa Visual Template Library progress ribbon and Repair Studio patterns. To refresh offline content, update the asset list and increment the cache name in site/sw.js. Test with a fresh profile and with a previous release installed. Close existing windows to allow a waiting release to activate.
+
+### Regression check
+
+With Node, Playwright and Microsoft Edge available, serve site/ at localhost with JavaScript MIME types for .mjs files. Run node tests/course.cjs http://127.0.0.1:4191/ using your server address. The test uses an isolated browser context and synthetic practice records.

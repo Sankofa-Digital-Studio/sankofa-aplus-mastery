@@ -1,0 +1,45 @@
+@media screen{
+body{background:#f4f6f5;color:#152f38;font-family:"Segoe UI",system-ui,sans-serif}
+main{max-width:62rem}
+header{background:#10353d;color:white}
+header small{color:#94ebcb}header h1{font-size:clamp(1.6rem,3vw,2.4rem);line-height:1.15;letter-spacing:-.025em}
+article,section{border:1px solid #dce5e2;scroll-margin-top:82px}
+a{color:#00665f}
+nav a,button{background:#e1f1eb;color:#07554e;min-height:44px;display:inline-flex;align-items:center}
+nav a:hover,button:hover{background:#c7e9df}
+button,article nav a:first-child{background:#00665f;color:white}
+button:hover{background:#004b48}button{font:inherit;font-weight:650}
+article h2 a{text-decoration:none;color:inherit}
+article nav a{font-size:.91rem}
+#save{position:static;background:transparent;color:#476560;font-size:.9rem}
+.guidebar{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:4;background:#10353d;color:white;padding:.45rem 1rem;gap:.5rem;border-radius:10px}
+.guidebar a{color:white;font-size:.9rem;text-decoration:none;min-height:44px;align-content:center;white-space:nowrap}
+.guidebar select{width:55%;font:inherit;font-size:.93rem;min-height:44px;color:white;background:#205059;border:0;border-radius:8px;padding:0 .5rem}
+.guidebar progress{position:absolute;inset:auto 0 0;width:100%;height:4px;accent-color:#ffc463;border:0}
+.guidebar progress::-webkit-progress-value{background:#ffc463}
+.guidebar progress::-webkit-progress-bar{background:#29585b}
+aside{border-radius:0 12px 12px 0}
+.toc{grid-template-columns:1fr 1fr}
+.toc a{background:white;font-size:.96rem;border:1px solid #dce5e2}
+textarea{border-color:#94aaa8}
+textarea:focus{outline:2px solid #00665f}
+section label:has(input:checked){background:#e1f1eb}
+input{accent-color:#00665f}
+fieldset{border-radius:12px}
+form [role=status]{color:#00665f;font-weight:650}
+th{background:#edf5f3}
+@media(max-width:680px){.toc{grid-template-columns:1fr}.guidebar{padding:.4rem .55rem}.guidebar select{min-width:0;flex:1}.guidebar a{font-size:.8rem}nav a{font-size:.88rem}article nav a{font-size:.85rem}main{font-size:1rem}section:has(textarea) .scroll table:has(textarea) tr{display:grid;border:1px solid #b1c6be;margin-bottom:1rem}table:has(textarea) tr:first-child{display:none!important}table:has(textarea) td{border:0;font-size:1rem;min-width:0!important}td:has(textarea):before{content:attr(data-label);font-weight:600;font-size:.86rem}table:has(textarea){display:block}table:has(textarea) tbody{display:block}}
+}
+@media print{.guidebar{display:none}}
+
+[hidden]{display:none!important}
+.filters{display:flex;gap:.8rem;flex-wrap:wrap}
+.filters label{display:grid;gap:4px;font-size:.9rem;font-weight:650;flex:1 1 14rem}
+.filters input,.filters select{width:100%;border:1px solid #9bb4b0;background:white;color:#16363b;font:inherit;min-height:46px;padding:.5rem;border-radius:9px}
+#matches{font-size:.88rem;margin:.45rem 0;color:#526568}
+main:has(.filters) article p{display:none}
+main:has(.filters) nav{margin:.6rem 0}
+main:has(.filters) article h2{font-size:1.12rem}
+main:has(.filters) article{padding:1rem}
+main:has(.filters) article nav a{justify-content:center}
+@media(min-width:850px){main:has(.filters){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem;max-width:72rem}main:has(.filters)>:not(article){grid-column:1/-1}main:has(.filters) article,main:has(.filters) header{margin:0}}

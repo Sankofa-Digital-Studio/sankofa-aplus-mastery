@@ -1,0 +1,69 @@
+// Each published course has an atomic, versioned offline pack.
+const cacheName='sankofa-aplus-v3';
+const files=[
+ "/app.mjs",
+ "/board.svg",
+ "/content.mjs",
+ "/core-1/01/L01-Motherboard-Diagram.png",
+ "/core-1/01/Lesson-1-Interactive-Lab-v1.2.html",
+ "/core-1/01/Lesson-1-Mini-Assessment-v1.2.html",
+ "/core-1/01/Lesson-1-Visual-Execution-Addendum-v1.2.docx",
+ "/core-1/01/index.html",
+ "/core-1/02/Lesson-2-Learner-Lab-v1.0.html",
+ "/core-1/02/Lesson-2-Learner-Workbook-v1.0.docx",
+ "/core-1/02/Lesson-2-Mini-Assessment-v1.0.html",
+ "/core-1/02/index.html",
+ "/core-1/03/Lesson-03-Learner-Lab-v1.0.html",
+ "/core-1/03/Lesson-03-Learner-Workbook-v1.0.docx",
+ "/core-1/03/Lesson-03-Mini-Assessment-v1.0.html",
+ "/core-1/03/guide-0.html",
+ "/core-1/03/index.html",
+ "/core-1/04/Lesson-04-Learner-Lab-v1.0.html",
+ "/core-1/04/Lesson-04-Learner-Workbook-v1.0.docx",
+ "/core-1/04/Lesson-04-Mini-Assessment-v1.0.html",
+ "/core-1/04/index.html",
+ "/core-1/05/Lesson-05-Learner-Lab-v1.0.html",
+ "/core-1/05/Lesson-05-Learner-Workbook-v1.0.docx",
+ "/core-1/05/Lesson-05-Mini-Assessment-v1.0.html",
+ "/core-1/05/guide-0.html",
+ "/core-1/05/guide-1.html",
+ "/core-1/05/index.html",
+ "/core-1/06/index.html",
+ "/core-1/06/quiz.html",
+ "/core-1/coach.js",
+ "/core-1/index.html",
+ "/core-1/learning.css",
+ "/core-1/practice/index.html",
+ "/core-1/practice/lesson-05-practice.html",
+ "/core-1/practice/lesson-05.html",
+ "/core-1/study.css",
+ "/core-1/study.js",
+ "/course.mjs",
+ "/icon-180.png",
+ "/icon-192.png",
+ "/icon-512.png",
+ "/index.html",
+ "/manifest.webmanifest",
+ "/model.mjs",
+ "/offline.js",
+ "/studio.css",
+ "/style.css"
+];
+self.addEventListener('install',event=>event.waitUntil(caches.open(cacheName).then(cache=>cache.addAll(files))));
+self.addEventListener('activate',event=>event.waitUntil((async()=>{
+ for(const key of await caches.keys())if(key.startsWith('sankofa-aplus-')&&key!==cacheName)await caches.delete(key);
+ await self.clients.claim();
+})()));
+self.addEventListener('fetch',event=>{
+ const url=new URL(event.request.url);
+ if(event.request.method!=='GET'||url.origin!==location.origin)return;
+ const file=url.pathname.endsWith('/')?url.pathname+'index.html':url.pathname;
+ if(!files.includes(file))return;
+ event.respondWith((async()=>{
+  try{
+   const response=await fetch(event.request);
+   if(response.ok||response.status<500)return response;
+  }catch{}
+  return await (await caches.open(cacheName)).match(file)||Response.error();
+ })());
+});
