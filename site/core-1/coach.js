@@ -1,6 +1,6 @@
 // Store only section numbers and case decisions. Free text stays in the workbook.
 const lesson=Number(location.pathname.split('/')[2]);
-const sections=Array.from(document.querySelectorAll('main>section[id^=s]'));
+const sections=Array.from(document.querySelectorAll('#reference>section[id^=s]'));
 if(lesson && sections.length===10){
  const saveLocal=(name,value)=>{try{localStorage.setItem(name,JSON.stringify(value))}catch{}};
  const readLocal=name=>{try{return JSON.parse(localStorage.getItem(name))}catch{return null}};
@@ -12,7 +12,7 @@ if(lesson && sections.length===10){
  document.getElementById('save').before(bar);
  picker.onchange=()=>{location.hash='s'+picker.value;sections[Number(picker.value)-1].scrollIntoView()};
  let current=0;
- function track(){
+ function track(){if(document.querySelector('#reference').hidden)return;
   const index=sections.filter(s=>s.getBoundingClientRect().top<innerHeight*.38).length;
   if(index===current)return;
   current=index;

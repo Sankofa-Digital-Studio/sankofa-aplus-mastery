@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signal Trace Lab · Sankofa A+ Mastery</title>
+<link rel="stylesheet" href="../study.css">
+<link rel="stylesheet" href="../learning.css">
+<link rel="stylesheet" href="signal-trace.css">
+<script type="module" src="signal-trace.mjs"></script>
+</head>
+<body>
+<main class="trace">
+<nav aria-label="Lesson navigation"><a href="index.html">← Lesson 01</a><a href="../index.html">Core 1 catalogue</a></nav>
+<header class="trace-hero">
+  <small>CORE 1 / LESSON 01</small>
+  <h1>Signal Trace Lab</h1>
+  <p>Trace a fault before replacing a part. Compare a working route with a broken one, then choose a check that separates the two.</p>
+</header>
+<noscript><p>Turn on JavaScript to interact with the diagram, or <a href="index.html#s8">try the workbook case</a>.</p></noscript>
+<div id="trace-interactive" hidden>
+  <fieldset class="trace-cases"><legend>Choose a service ticket</legend>
+    <label><input name="ticket" type="radio" value="usb" checked> Front USB not responding</label>
+    <label><input name="ticket" type="radio" value="sata"> New SATA drive missing</label>
+  </fieldset>
+  <div class="trace-grid">
+    <section aria-labelledby="map-heading">
+      <h2 id="map-heading">Compare the routes</h2>
+      <p id="ticket-symptom"></p>
+      <div class="trace-routes" id="trace-routes"></div>
+      <p class="trace-note">Training schematic, not a motherboard pinout. Check the board manual before touching a connector.</p>
+    </section>
+    <section aria-labelledby="decision-heading">
+      <h2 id="decision-heading">Run the first check</h2>
+      <p>What would you check first to narrow the fault?</p>
+      <div id="trace-options" class="trace-options"></div>
+      <p id="trace-feedback" role="status" aria-live="polite" aria-atomic="true">Choose a check to see its likely result.</p>
+      <p id="trace-handoff" class="trace-handoff" hidden></p>
+      <button id="trace-reset" type="button" hidden>Reset this ticket</button>
+    </section>
+  </div>
+  <p class="trace-note">Fictional practice. Nothing here is submitted or recorded as a course mark.</p>
+</div>
+<nav aria-label="Continue learning"><a href="Lesson-1-Mini-Assessment-v1.2.html">Try the mini assessment →</a><a href="index.html#s8">Return to workbook case</a></nav>
+</main>
+</body>
+</html>

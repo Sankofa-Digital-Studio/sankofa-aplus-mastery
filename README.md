@@ -49,3 +49,11 @@ The static interface adapts the Sankofa Visual Template Library progress ribbon 
 ### Regression check
 
 With Node, Playwright and Microsoft Edge available, serve site/ at localhost with JavaScript MIME types for .mjs files. Run node tests/course.cjs http://127.0.0.1:4191/ using your server address. The test uses an isolated browser context and synthetic practice records.
+
+## Lessons 01–05 · Guided practice
+
+Start from the lesson title. Each session budgets 52 minutes for a prediction, an explanation, a worked example, an investigation, an assessment and a customer handover. This is an estimate for learners doing the written work. Optional labs, flashcard decks, reference questions and the timed mock are separate. No minimum timer is imposed.
+
+Use Reference workbook to revisit the previous ten sections and saved answers. Guided work uses separate browser storage. Print the handover before changing devices. A stage number shows position only. Three scored practical decisions and four scored knowledge checks do not grade a written explanation. Synthetic data only.
+
+Run node tests/lessons.cjs http://127.0.0.1:4197/ against the served site with Playwright and Edge. The browser test checks offline navigation, layout, response separation, marking and the five-deck library.

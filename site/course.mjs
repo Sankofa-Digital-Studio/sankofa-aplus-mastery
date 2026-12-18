@@ -8,20 +8,20 @@ const badge=i=>'<span class="subject"><svg viewBox="0 0 24 24" aria-hidden="true
 export function hub(view,hasDraft=false){
  const review=read(mock+'-cards',{}), exam=read(mock,null);
  const stats=subjects.map((title,k)=>{
-  const i=k+1, caseData=read('case-v1-'+i,{}), notes=read('sankofa-workbook-v1-/core-1/0'+i+'/',[]);
+  const i=k+1, caseData=read('case-v1-'+i,{}), guided=read('guided-v1-'+i,{}), notes=read('sankofa-workbook-v1-/core-1/0'+i+'/',[]);
   const filled=Array.isArray(notes)?notes.filter(x=>typeof x==='string'&&x.trim()).length:0;
   const count=Object.keys(review).filter(id=>id.startsWith('L0'+i+'-F')).length;
   const retry=caseData.score<3, pass=caseData.score===3;
-  return {title,i,count,filled,retry,pass,stamp:Number(caseData.when)||0,section:Math.min(10,Math.max(1,Number(read('section-v1-'+i,1))||1))};
+  return {title,i,count,step:Number(guided.step)||0,practice:guided.scores?.bench,exam:guided.scores?.exam,filled,retry,pass,stamp:Number(caseData.when)||0,section:Math.min(10,Math.max(1,Number(read('section-v1-'+i,1))||1))};
  });
  const redo=stats.filter(x=>x.retry).sort((a,b)=>b.stamp-a.stamp)[0];
- const last=stats.find(x=>x.i===read('recent-v1',0)&&!x.pass&&x.i<=5);
+ const last=stats.find(x=>x.i===read('recent-v1',0)&&x.i<=5&&(x.step||!x.pass));
  const next=redo||last||stats.find(x=>!x.pass)||stats[0];
  const cards=view==='flashcards',overview=view==='overview', practice=view==='practice';
  const total=stats.reduce((a,x)=>a+x.count,0);
  const deck=i=>root+'practice/index.html?cards='+i;
  const resumable=exam&&!exam.finished;
- const destination=hasDraft?'#practice':resumable?root+'practice/index.html?exam=1':path(next.i)+(redo?'#s8':last?'#s'+next.section:'');
+ const destination=hasDraft?'#practice':resumable?root+'practice/index.html?exam=1':path(next.i)+(redo?'#s8':last&&next.step?'#step'+next.step:last?'#s'+next.section:'');
  const label=hasDraft?'Resume practice':resumable?'Resume mock exam':redo?'Retry case':last?'Continue lesson':next.i===6?'Open networking lab':'Start lesson';
  const headline=hasDraft?'Continue your practice':resumable?'Your mock exam':next.title;
  const hero='<section class="feature"><div><small>CORE 1 &nbsp; / &nbsp; '+(hasDraft||resumable?'IN PROGRESS':(redo?'REVIEW':'LESSON')+' 0'+next.i)+'</small><h1>'+headline+'</h1><p>'+(hasDraft||resumable?'Return to your saved attempt. Timed sections continue while you are away.':brief[next.i-1])+'</p><a href="'+destination+'">'+label+' <span aria-hidden="true">→</span></a></div></section>';
@@ -29,9 +29,9 @@ export function hub(view,hasDraft=false){
  '<a href="#flashcards"><b>Flashcards</b><span>'+total+' of 500 reviewed</span><progress value="'+total+'" max="500" aria-label="Cards reviewed"></progress></a>'+
  '<a href="'+root+'practice/index.html?exam=1"><b>'+(resumable?'Resume mock exam':exam?.finished?'View mock results':'Mock exam')+'</b><span>50 questions · 90 minutes</span></a>'+
  '<a href="'+(redo?path(redo.i)+'#s8':'#corrections')+'"><b>'+(redo?'Retry lesson 0'+redo.i:'Correction log')+'</b><span>'+(redo?'Revisit your missed decisions':'Review mistakes and plan a retest')+'</span></a>'+
- '<p class="muted">'+stats.filter(x=>x.pass).length+' of 5 workbook cases at 3/3</p></aside>';
- const listings=stats.slice(0,cards?5:6).map(({i,title,count,filled,retry,pass})=>{
- const meta=cards?count+' of 100 reviewed':i===6?'Networking lab and formative quiz':(pass?'Case 3/3':retry?'Retry case':filled?filled+' responses saved':'Workbook and lab')+' · 100 cards';
+ '<p class="muted">'+stats.filter(x=>x.pass).length+' of 5 reference cases at 3/3</p></aside>';
+ const listings=stats.slice(0,cards?5:6).map(({i,title,count,filled,retry,pass,step,practice,exam})=>{
+ const meta=cards?count+' of 100 reviewed':i===6?'Networking lab and formative quiz':step?'Stage '+step+'/6 · Practical '+(practice??'–')+'/3 · Check '+(exam??'–')+'/4':(pass?'Case 3/3':retry?'Retry case':filled?filled+' responses saved':'52 min plan and lab')+' · 100 cards';
  return '<div class="track"><a href="'+(cards?deck(i):path(i))+'">'+badge(i)+'<span><strong>0'+i+' &nbsp; '+title+'</strong><small>'+meta+'</small></span></a>'+
  (!overview&&i<6?'<a class="alternate" href="'+(cards?path(i):deck(i))+'">'+(cards?'Workbook':'100 cards')+'</a>':'<span aria-hidden="true">›</span>')+'</div>';
  }).join('');

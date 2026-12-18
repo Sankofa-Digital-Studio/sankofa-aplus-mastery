@@ -49,7 +49,7 @@ if(topic){
    const actions=[...el.querySelectorAll('nav a')];
    for(const a of actions){
     const target=a.getAttribute('href');
-    const type=/[.](docx|png)$/i.test(target)?'word|diagram':target.includes('?cards=')?'cards':/assessment|quiz/i.test(target)?'assessment|quiz':/lab/i.test(target)||target==='06/index.html'?'lab':'study';
+    const type=target.includes('signal-trace')?'lab':/[.](docx|png)$/i.test(target)?'word|diagram':target.includes('?cards=')?'cards':/assessment|quiz/i.test(target)?'assessment|quiz':/lab/i.test(target)||target==='06/index.html'?'lab':'study';
     a.hidden=!!filter.value&&filter.value!==type;
    }
    el.hidden=!matches||!actions.some(a=>!a.hidden);

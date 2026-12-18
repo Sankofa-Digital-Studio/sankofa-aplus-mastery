@@ -3,14 +3,14 @@ const {chromium}=require('playwright'),assert=require('node:assert');
 const ctx=await browser.newContext(),p=await ctx.newPage(),base=process.argv[2]||'http://127.0.0.1:4191/';
 p.setDefaultTimeout(5500);let errors=[];p.on('pageerror',e=>errors.push(e.message));
 const resize=width=>p.setViewportSize({width,height:820});
-async function go(path){await p.goto(base+path);await p.waitForSelector('h1');await p.waitForTimeout(80);await measure(path)}
+async function go(path){await p.goto(base+path);await p.waitForSelector('h1:visible');await p.waitForTimeout(80);await measure(path)}
 async function measure(path){const diff=await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth);if(diff>1)errors.push([path,p.viewportSize().width,diff]);}
 await resize(390);await go('');await p.waitForFunction(()=>navigator.serviceWorker.controller!==null);
 console.log('cached',await p.evaluate(async()=> (await(await caches.open((await caches.keys())[0])).keys()).length));
 await p.click('#more');await p.click('#nav a[href="#history"]');await p.waitForSelector('body[data-view=history]');
-await go('core-1/03/index.html#s8');await p.locator('textarea').first().fill('synthetic');
-await p.locator('input[value="0"]').evaluateAll(es=>es.forEach(e=>e.click()));await p.click('form button');await go('');assert.match(await p.innerText('.feature'),/Retry case/);await p.click('.feature a');await p.waitForSelector('#s8 form');assert.match(p.url(),/03.*#s8/);assert.match(await p.innerText('#s8'),/Last attempt/);assert.equal(await p.locator('textarea').first().inputValue(),'synthetic');
-await p.locator('input[value="1"]').evaluateAll(es=>es.forEach(e=>e.click()));await p.click('form button');await go('');assert.match(await p.innerText('.tools'),/1 of 5/);
+await go('core-1/03/index.html#s8');await p.locator('#s7 textarea').first().fill('synthetic');
+await p.locator('#s8 input[value="0"]').evaluateAll(es=>es.forEach(e=>e.click()));await p.click('#s8 form button');await go('');assert.match(await p.innerText('.feature'),/Retry case/);await p.click('.feature a');await p.waitForSelector('#s8 form');assert.match(p.url(),/03.*#s8/);assert.match(await p.innerText('#s8'),/Last attempt/);assert.equal(await p.locator('#s7 textarea').first().inputValue(),'synthetic');
+await p.locator('#s8 input[value="1"]').evaluateAll(es=>es.forEach(e=>e.click()));await p.click('#s8 form button');await go('');assert.match(await p.innerText('.tools'),/1 of 5/);
 console.log('retry case passed');await ctx.setOffline(true);
 for(const path of ['core-1/index.html','core-1/01/index.html','core-1/practice/index.html?cards=5','core-1/practice/index.html?exam=1','core-1/06/index.html','']){
 await go(path);if(path.includes('cards')){await p.click('#flip');await p.click('#got')}if(path.includes('exam'))console.log('exam',await p.innerText('h1'))}

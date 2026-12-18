@@ -37,7 +37,7 @@ th{background:#edf5f3}
 .filters label{display:grid;gap:4px;font-size:.9rem;font-weight:650;flex:1 1 14rem}
 .filters input,.filters select{width:100%;border:1px solid #9bb4b0;background:white;color:#16363b;font:inherit;min-height:46px;padding:.5rem;border-radius:9px}
 #matches{font-size:.88rem;margin:.45rem 0;color:#526568}
-main:has(.filters) article p{display:none}
+main:has(.filters) article p{font-size:.9rem}
 main:has(.filters) nav{margin:.6rem 0}
 main:has(.filters) article h2{font-size:1.12rem}
 main:has(.filters) article{padding:1rem}
