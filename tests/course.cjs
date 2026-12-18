@@ -14,7 +14,7 @@ await p.locator('#s8 input[value="1"]').evaluateAll(es=>es.forEach(e=>e.click())
 console.log('retry case passed');await ctx.setOffline(true);
 for(const path of ['core-1/index.html','core-1/01/index.html','core-1/practice/index.html?cards=5','core-1/practice/index.html?exam=1','core-1/06/index.html','']){
 await go(path);if(path.includes('cards')){await p.click('#flip');await p.click('#got')}if(path.includes('exam'))console.log('exam',await p.innerText('h1'))}
-assert.match(await p.innerText('.tools'),/1 of 500/);console.log('offline passed');
+assert.match(await p.innerText('.tools'),/1 of 600/);console.log('offline passed');
 for(const width of [320,390,768,1024,1440]){
  await resize(width);for(const url of ['','#lessons','#flashcards','#practice','core-1/index.html','core-1/02/index.html#s8','core-1/practice/index.html?cards=3']){
  await go(url);}

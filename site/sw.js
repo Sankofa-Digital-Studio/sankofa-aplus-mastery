@@ -1,6 +1,7 @@
 // Each published course has an atomic, versioned offline pack.
-const cacheName='sankofa-aplus-v7-critic';
+const cacheName='sankofa-aplus-v8-network';
 const files=[
+ "/core-1/06/path.js","/core-1/06/path.css","/core-1/06/assessment.html","/core-1/06/lab.html","/core-1/06/lab-06a.html","/core-1/06/cards.html",
  "/core-1/bench.js","/core-1/bench.css","/core-1/01/skills.html","/core-1/02/skills.html","/core-1/03/skills.html","/core-1/04/skills.html","/core-1/05/skills.html",
  "/core-1/session.css","/core-1/session.js","/core-1/01/signal-trace.css","/core-1/01/signal-trace.mjs","/core-1/01/signal-trace.html",
  "/app.mjs",
