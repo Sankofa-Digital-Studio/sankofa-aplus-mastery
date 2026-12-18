@@ -25,3 +25,5 @@
 
 #session .steps small{color:inherit;letter-spacing:normal}
 #reference [data-old] small{color:#395159;letter-spacing:normal}
+
+#session summary[aria-disabled=true]{color:#6b4a12}#transfer{border-left:4px solid #007568;padding:0 1rem}
