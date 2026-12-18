@@ -18,7 +18,7 @@
  const lessonNo=Number(location.pathname.split('/')[2]);
  const key='guided-v1-'+lessonNo, session=document.querySelector('#session');
  const stages=[...session.querySelectorAll('section')];
- const notes=[...session.querySelectorAll('textarea')],forms=[...session.querySelectorAll('form')];
+ const notes=[...session.querySelectorAll('textarea:not(.extra-answer)')],forms=[...session.querySelectorAll('form')];
  const info=session.querySelector('#progress');
  let saved={step:1,notes:[],scores:{},answers:{}},available=true;
  try{
@@ -93,6 +93,41 @@
   persist();
   if(move||location.hash)requestAnimationFrame(()=>{stages[step-1].querySelector('h2').focus({preventScroll:true});session.querySelector('.steps').scrollIntoView()});
  }
+ // Keep explanatory examples available after a written attempt, even after reload.
+ for(const d of session.querySelectorAll('details')){
+  const stage=d.closest('section');
+  const response=d.previousElementSibling.querySelector('textarea')||stage.querySelector('textarea');
+  if(response.classList.contains('extra-answer')){
+   response.value=saved.extra||'';
+   response.oninput=()=>{saved.extra=response.value;persist()};
+  }
+  const summary=d.querySelector('summary'), title=summary.textContent;
+  function gate(){
+   const ready=!!response.value.trim() && (stage.id!=='step4'||Number.isInteger(saved.scores.bench));
+   if(!ready)d.open=false;
+   summary.textContent=ready?title:stage.id==='step4'?'Write your first observation and check the three decisions to open the report':'Write your prediction to compare reasoning';
+   summary.setAttribute('aria-disabled',String(!ready));
+   return ready;
+  }
+  d.addEventListener('click',e=>{if(!gate())e.preventDefault()});
+  response.addEventListener('input',gate);
+  stage.addEventListener('submit',gate);
+  stage.addEventListener('change',gate);
+  gate();
+ }
+ const box=session.querySelector('#transfer'), action=box.querySelector('button'), message=box.querySelector('p');
+ const choices=[...box.querySelectorAll('input')];
+ function transfer(){
+  const choice=box.querySelector(':checked');
+  if(!choice){message.textContent='Choose one response first.';return}
+  const ok=choice.value===action.dataset.key;
+  saved.transfer={choice:choice.value,ok};
+  message.textContent=(ok?'Correct. ':'Try again. ')+message.dataset.reason;
+  persist();
+ }
+ box.addEventListener('change',()=>{delete saved.transfer;message.textContent='Check your revised choice.';persist()});
+ action.onclick=transfer;
+ if(saved.transfer && choices[saved.transfer.choice]){choices[saved.transfer.choice].checked=true;transfer()}
  addEventListener('hashchange',()=>route(true));route(false);
  session.querySelector('#printnotes').onclick=()=>window.print();
  addEventListener('beforeprint',()=>{if(!session.hidden)stages.forEach(s=>{s.hidden=false;s.querySelectorAll('textarea').forEach(t=>{const p=document.createElement('p');p.className='print-response';p.textContent=t.value||'________________';t.after(p)})})});
