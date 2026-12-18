@@ -85,8 +85,8 @@ function overview(m) {
   const open=m.corrections.filter(c=>!c.verified).length;
   const next=revisionOrder(m)[0];
   return '<section class="hero"><div class="hero-copy"><p class="kicker">CompTIA A+ V15 · '+cores[core].name+' / 220-'+core+'</p><h1>Sankofa A+ Mastery</h1><p>Work through each exam domain, practise with scored questions, and revisit the mistakes that cost you marks.</p>'+link(state.drafts[core]?'practice':done<n?'lessons':'revision',state.drafts[core]?'Resume attempt':done<n?'Continue studying':'Review priorities',true)+'</div><div class="readiness"><div class="ring" style="--arc:'+(m.readiness??0)+'%">'+(m.readiness===null?'—':m.readiness+'%')+'</div><strong>Study readiness</strong><span>'+(m.readiness===null?'Awaiting activity':m.coverage+'% evidence coverage')+'</span></div></section>'+
-    '<section class="metrics" aria-label="Progress summary">'+[
-      ['lessons',done+' / '+n,'Lessons complete'],['flashcards',mastered+' / '+deck,'Cards mastered'],
+    catalogue('overview')+'<section class="metrics" aria-label="Progress summary">'+[
+      ['lessons',done+' / '+n,'Summaries reviewed'],['flashcards',mastered+' / '+deck,'Cards mastered'],
       ['practice',m.attempts.length,'Scored attempts'],['corrections',open,'Open corrections']
     ].map(([key,value,label])=>'<div class="metric">'+icon(key)+'<strong>'+value+'</strong><span>'+label+'</span></div>').join('')+'</section>'+
     '<div class="dashboard"><section class="card pad"><div class="row"><h2>Domain coverage</h2>'+link('revision','View analysis')+'</div>'+
@@ -94,10 +94,19 @@ function overview(m) {
     '</section><div class="stack"><section class="card pad stack"><h2>Next revision priority</h2><div><h3>'+next.name+'</h3><p class="muted">'+(next.open?next.open+' open correction'+(next.open===1?'':'s'):next.accuracy===null?'Build a baseline with a quiz or a PBQ.':'Latest practice accuracy '+next.accuracy+'%.')+'</p></div><div>'+link('revision','Review priorities')+'</div></section>'+
     '<section class="card pad stack"><h2>Recent attempts</h2>'+(m.attempts.length?m.attempts.slice(-3).reverse().map(a=>'<div class="row"><span>'+modes[a.mode]+'</span>'+status(score(a.items)+'%')+'</div>').join(''):empty('Your scored practice will appear here.'))+'<div>'+link('history','Study history')+'</div></section></div></div>';
 }
+function catalogue(view){
+ if(core!=='1201')return '';
+ const titles=['Ports, headers and safe installation', 'Power, cooling, storage, RAID and RAM', 'Components and fault isolation', 'Firmware, POST and the boot chain', 'Mobile devices, docking and field service'];
+ const cards=view==='flashcards';
+ const row=(url,label)=>'<a class="button" href="core-1/'+url+'">'+label+'</a>';
+ return '<section class="card pad stack"><p class="kicker">CORE 1 · 220-1201</p><h2>'+(cards?'500 flashcards · 100 per lesson':'Lessons 01–05 · Full workbooks')+'</h2><p>'+(cards?'Choose a deck. Reveal each answer and rate recall. Reviews are saved separately from the domain cards below.':'Open a title for ten sections of study, guided notes, a practical case, written questions and corrections. Labs and assessments follow each workbook.')+'</p>'+
+ (view==='overview'?'':titles.map((name,i)=>'<div class="entry"><div class="row"><a style="color:inherit;font-weight:700" href="core-1/'+(cards?'practice/index.html?cards='+(i+1):'0'+(i+1)+'/index.html')+'">0'+(i+1)+' · '+name+'</a>'+row(cards?'0'+(i+1)+'/index.html':'practice/index.html?cards='+(i+1),cards?'Workbook':'100 cards')+'</div></div>').join(''))+
+ '<div class="actions">'+row('index.html','All lessons and labs')+row('practice/index.html','50-question mock exam')+(cards?'':link('flashcards','500 flashcards'))+'</div></section>';
+}
 function lessons(m) {
-  return head(cores[core].name,'Lessons','Read the starter lesson and worked example for each domain, then record completion.')+
+  return catalogue('lessons')+head(cores[core].name,'Domain summaries','These quick reviews are tracked separately from workbook practice.')+
     '<div class="stack">'+m.summaries.map((d,i)=>card('<details data-lesson="'+d.id+'" '+((lessonOpen===d.id||(!lessonOpen&&i===0))?'open':'')+'><summary>'+d.number+'.0 · '+d.name+'</summary><div class="stack"><div class="row"><h2>'+d.title+'</h2>'+status(d.done?'Complete':'To study')+'</div><p>'+d.lesson+'</p><p class="muted"><strong>Worked example</strong> · '+d.example+'</p><div class="actions">'+
-    action('lesson',d.done?'Reopen lesson':'Mark lesson complete','data-id="'+d.id+'"',!d.done)+action('start','Take domain quiz','data-id="'+d.id+'" data-mode="quiz"')+'</div></div></details>')).join('')+'</div>';
+    action('lesson',d.done?'Reopen summary':'Mark summary reviewed','data-id="'+d.id+'"',!d.done)+action('start','Take domain quiz','data-id="'+d.id+'" data-mode="quiz"')+'</div></div></details>')).join('')+'</div>';
 }
 function flashcards(m) {
   const deck=m.summaries.filter(d=>flashDomain==='all'||d.id===flashDomain)
@@ -105,7 +114,7 @@ function flashcards(m) {
   const c=deck.find(c=>c.id===flashId)??deck[0];
   const index=deck.indexOf(c);
   const streak=m.cards.get(c.id)??0;
-  return head(cores[core].name,'Flashcards','Recall the answer before revealing it. Two correct self-ratings in a row count as mastery.')+
+  return catalogue('flashcards')+head(cores[core].name,'Domain flashcards','Recall the answer before revealing it. Two correct self-ratings in a row count as mastery.')+
     '<div class="stack">'+card(select('Filter domain','flash-domain',domainOptions(flashDomain,true)))+
     card('<p class="kicker">'+domainName(c.domain)+'</p><h2>'+c.front+'</h2>'+(revealed?'<p>'+c.back+'</p>':'')+
     '<p class="meta">Card '+(index+1)+' of '+deck.length+' · '+(!m.cards.has(c.id)?'Unreviewed':streak>=2?'Mastered':streak+' of 2 recalls')+'</p>','flash')+
@@ -135,7 +144,7 @@ function practice(m) {
           draft.orders[q.id].map(j=>'<label class="option"><input type="radio" name="'+q.id+'" value="'+j+'"'+(draft.answers[q.id]===j?' checked':'')+'>'+q.choices[j]+'</label>').join('')+'</fieldset>';
       }).join('')+card('<div class="actions">'+action('finish','Submit attempt','',true)+action('discard','Discard draft')+'</div>')+'</form>';
   }
-  return head(cores[core].name,'Practice','Choose a domain quiz, a scenario-based PBQ or a mixed assessment.')+
+  return catalogue('overview')+head(cores[core].name,'Practice','Choose a domain quiz, a scenario-based PBQ or a mixed assessment.')+
     (a?result(a):'<div class="stack">'+card('<h2>Mixed assessment</h2><p class="muted">'+questions(core,'timed',null).length+' questions from all '+m.summaries.length+' domains. Your answers save as you go. Timed sessions submit automatically when time expires.</p><div class="actions">'+
     action('start','Start 10-minute assessment','data-mode="timed" data-seconds="600"',true)+action('start','Start untimed practice','data-mode="timed" data-seconds="0"')+'</div>','stack')+
     m.summaries.map(d=>card('<div class="row"><div><h3>'+d.name+'</h3><p class="meta">2 quiz questions · 3-step PBQ</p></div><div class="actions">'+action('start','Take quiz','data-id="'+d.id+'" data-mode="quiz"')+action('start','Try PBQ','data-id="'+d.id+'" data-mode="pbq"')+'</div></div>')).join('')+'</div>');
@@ -153,7 +162,7 @@ function corrections(m) {
 }
 function revision(m) {
   return head(cores[core].name,'Revision priorities','Practise open corrections first, then review weak or untested domains by exam weight.')+
-    '<div class="stack">'+card('<details><summary>How the readiness score works</summary><div class="stack"><p>Each domain combines its completed lesson (15%), mastered flashcards (15%), latest quiz (25%), latest PBQ (20%) and latest timed assessment (25%). CompTIA’s domain weights combine these into one core score.</p><p>Missing activities contribute zero once you have some evidence. Evidence coverage tracks which types of activity you have tried. Domain accuracy pools the latest quiz, PBQ and timed results and shows the number of scored items. This starter bank samples each domain. The score is a study indicator, separate from CompTIA’s scaled exam score.</p></div></details>')+
+    '<div class="stack">'+card('<details><summary>How the readiness score works</summary><div class="stack"><p>Each domain combines its reviewed summary (15%), mastered flashcards (15%), latest quiz (25%), latest PBQ (20%) and latest timed assessment (25%). CompTIA’s domain weights combine these into one core score.</p><p>Missing activities contribute zero once you have some evidence. Evidence coverage tracks which types of activity you have tried. Domain accuracy pools the latest quiz, PBQ and timed results and shows the number of scored items. This starter bank samples each domain. The score is a study indicator, separate from CompTIA’s scaled exam score.</p></div></details>')+
     revisionOrder(m).map(d=>card('<div class="row"><h3>'+d.name+'</h3>'+status(d.sample?pct(d.accuracy)+' accuracy':'Unverified')+'</div>'+
     '<p class="meta">'+d.weight+'% exam weight · '+d.sample+' scored items · '+d.open+' open corrections</p><div class="actions">'+status('Quiz '+pct(d.quizScore))+status('PBQ '+pct(d.pbqScore))+status('Timed '+pct(d.timedScore))+'</div>'+
     '<div>'+action('start','Practise domain','data-id="'+d.id+'" data-mode="quiz"')+'</div>','stack')).join('')+
@@ -273,7 +282,7 @@ document.addEventListener('click',event=>{
     if(record('lesson',{domain:id,done:mark})){
       lessonOpen=id;render();
       document.querySelector('[data-action="lesson"][data-id="'+id+'"]')?.focus();
-      announce(mark?'Lesson marked complete.':'Lesson reopened.');
+      announce(mark?'Summary reviewed.':'Summary reopened.');
     }
   }
   if(op==='reveal'||op==='next-card'){

@@ -30,3 +30,10 @@ The [learner catalog](site/core-1/index.html) includes the combined mock exam an
 Lesson 06 adds the [networking lab](site/core-1/06/index.html) and [formative quiz](site/core-1/06/quiz.html). Learners diagnose a fictional small-office service ticket. The Lessons 01–05 cumulative mock retains its original scope.
 
 Lesson 01's motherboard lab and visual addendum are pending confirmation of the embedded image's publication rights. The authoring library, lecturer scripts, marking tools and memoranda are restricted materials.
+## Core 1 learner catalogue
+
+Open [Lessons](https://sankofa-aplus-mastery.vercel.app/#lessons) or [the full catalogue](https://sankofa-aplus-mastery.vercel.app/core-1/index.html). Lessons 1–5 follow the Sankofa student workbook v2 sequence. The separate networking notes filed under 5 are supplementary. Course numbers are not exam domain numbers.
+
+Each workbook includes a practical plan, three auto-scored decisions, written questions and corrections. Written work needs review. The domain summary counter does not award workbook credit. Workbook notes and card schedules stay in the current browser, outside workspace backups. Print notes before switching devices. Lecturer material and portal PDFs remain private.
+
+[Practice](https://sankofa-aplus-mastery.vercel.app/core-1/practice/index.html) contains five decks of 100 cards and a timed 50-question mock exam. Its marks are independent practice results.

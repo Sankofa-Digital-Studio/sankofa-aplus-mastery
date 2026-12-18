@@ -93,7 +93,10 @@ function results(){
  control('retry',()=>{if(window.confirm('Clear this completed result and return to the exam instructions?')){state=null;save(key,null);render();focus();}});
 }
 function escapeTitle(i){return esc(routeNames[i]);}
-function deck(){return bank.cards.filter(c=>c.lesson===lesson);}
+function deck(){
+ const items=bank.cards.filter(c=>c.lesson===lesson);
+ return items.map((_,i)=>items[(i*31)%items.length]);
+}
 function flash(){
  const items=deck(), c=items[cardIndex], studied=items.filter(x=>due[x.id]).length;
  frame('Flashcard library','<div class="panel"><div class="row"><label for="lesson">Lesson</label><select id="lesson">'+routeNames.map((v,i)=>'<option value="'+(i+1)+'" '+(lesson===i+1?'selected':'')+'>0'+(i+1)+' · '+esc(v)+'</option>').join('')+'</select><button id="due">Next due</button></div><p class="subtle">'+(cardIndex+1)+' of '+items.length+' · '+studied+' reviewed in this browser · '+esc(c.id)+'</p><h2>'+esc(c.front)+'</h2><div '+(reveal?'':'hidden')+'><p>'+esc(c.back)+'</p><div class="row"><button id="again">Again soon</button><button id="got">Remembered</button></div></div><div class="row"><button id="flip" class="primary" aria-expanded="'+reveal+'">'+(reveal?'Hide answer':'Reveal answer')+'</button><button id="card-back">Previous card</button><button id="card-next">Next card</button></div><p class="subtle">Say or write a prediction before revealing the answer.</p><p id="card-status" role="status"></p></div>');
@@ -106,6 +109,9 @@ function flash(){
  control('again',()=>rate(10*60*1000));control('got',()=>rate(24*60*60*1000));
 }
 function render(){sync();if(view==='exam')renderExam();else if(view==='cards')flash();else showHome();}
+const requested=Number(new URLSearchParams(location.search).get('cards'));
+if(Number.isInteger(requested)&&requested>=1&&requested<=5){lesson=requested;view='cards';}
+const back=document.createElement('a');back.href='../index.html';back.textContent='← Core 1 lesson catalogue';back.style.cssText='display:inline-block;background:white;color:#392987;padding:12px';document.body.prepend(back);
 control('home',()=>setView('home'));control('exam',()=>setView('exam'));control('cards',()=>setView('cards'));
 setInterval(()=>{if(sync()&&view==='exam'){announce='The previous section timer expired. Its answers are saved.';render();focus();}else paintClock();},300);
 render();
