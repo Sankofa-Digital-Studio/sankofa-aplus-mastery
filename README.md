@@ -29,7 +29,7 @@ The [learner catalog](site/core-1/index.html) includes the combined mock exam an
 
 Lesson 06 adds the [networking lab](site/core-1/06/index.html) and [formative quiz](site/core-1/06/quiz.html). Learners diagnose a fictional small-office service ticket. The Lessons 01–05 cumulative mock retains its original scope.
 
-Lesson 01's motherboard lab and visual addendum are pending confirmation of the embedded image's publication rights. The authoring library, lecturer scripts, marking tools and memoranda are restricted materials.
+Lesson 01’s Signal Trace Lab uses original text and diagrams. The previous motherboard image and Word addendum are withheld from the preview package pending publication clearance. The authoring library, lecturer scripts, marking tools and memoranda are restricted materials.
 ## Core 1 learner catalogue
 
 Open [Lessons](https://sankofa-aplus-mastery.vercel.app/#lessons) or [the full catalogue](https://sankofa-aplus-mastery.vercel.app/core-1/index.html). Lessons 1–5 follow the Sankofa student workbook v2 sequence. The separate networking notes filed under 5 are supplementary. Course numbers are not exam domain numbers.
@@ -49,3 +49,5 @@ The static interface adapts the Sankofa Visual Template Library progress ribbon 
 ### Regression check
 
 With Node, Playwright and Microsoft Edge available, serve site/ at localhost with JavaScript MIME types for .mjs files. Run node tests/course.cjs http://127.0.0.1:4191/ using your server address. The test uses an isolated browser context and synthetic practice records.
+
+On the Lesson 01 preview candidate, run `node tests/signal-trace.cjs http://127.0.0.1:4191/` with Playwright Chromium installed. Both browser suites accept `CHROMIUM_PATH` for a local executable. Check the original lesson links, both fault cases, keyboard feedback, narrow reflow and offline availability. Verify cache turnover separately with an older build installed on the same test origin.

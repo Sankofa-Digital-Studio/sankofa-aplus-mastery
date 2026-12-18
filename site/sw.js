@@ -1,14 +1,15 @@
 // Each published course has an atomic, versioned offline pack.
-const cacheName='sankofa-aplus-v3';
+const cacheName='sankofa-aplus-v4';
 const files=[
  "/app.mjs",
  "/board.svg",
  "/content.mjs",
- "/core-1/01/L01-Motherboard-Diagram.png",
  "/core-1/01/Lesson-1-Interactive-Lab-v1.2.html",
  "/core-1/01/Lesson-1-Mini-Assessment-v1.2.html",
- "/core-1/01/Lesson-1-Visual-Execution-Addendum-v1.2.docx",
  "/core-1/01/index.html",
+ "/core-1/01/signal-trace.css",
+ "/core-1/01/signal-trace.html",
+ "/core-1/01/signal-trace.mjs",
  "/core-1/02/Lesson-2-Learner-Lab-v1.0.html",
  "/core-1/02/Lesson-2-Learner-Workbook-v1.0.docx",
  "/core-1/02/Lesson-2-Mini-Assessment-v1.0.html",
@@ -49,7 +50,7 @@ const files=[
  "/studio.css",
  "/style.css"
 ];
-self.addEventListener('install',event=>event.waitUntil(caches.open(cacheName).then(cache=>cache.addAll(files))));
+self.addEventListener('install',event=>event.waitUntil(caches.open(cacheName).then(cache=>cache.addAll(files.map(file => new Request(new URL(file, self.location.origin), {cache:'reload'}))))));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
  for(const key of await caches.keys())if(key.startsWith('sankofa-aplus-')&&key!==cacheName)await caches.delete(key);
  await self.clients.claim();
@@ -60,10 +61,10 @@ self.addEventListener('fetch',event=>{
  const file=url.pathname.endsWith('/')?url.pathname+'index.html':url.pathname;
  if(!files.includes(file))return;
  event.respondWith((async()=>{
-  try{
-   const response=await fetch(event.request);
-   if(response.ok||response.status<500)return response;
-  }catch{}
-  return await (await caches.open(cacheName)).match(file)||Response.error();
+  // One installed revision serves one coherent set of HTML, modules and styles.
+  // The HTTP cache can still hold an older response after this worker activates.
+  const cached=await (await caches.open(cacheName)).match(file);
+  if(cached)return cached;
+  try{return await fetch(event.request);}catch{return Response.error();}
  })());
 });

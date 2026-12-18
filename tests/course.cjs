@@ -1,5 +1,5 @@
 const {chromium}=require('playwright'),assert=require('node:assert');
-(async()=>{const browser=await chromium.launch({channel:'msedge'});try{
+(async()=>{const browser=await chromium.launch(process.env.CHROMIUM_PATH ? {executablePath:process.env.CHROMIUM_PATH} : {channel:'msedge'});try{
 const ctx=await browser.newContext(),p=await ctx.newPage(),base=process.argv[2]||'http://127.0.0.1:4191/';
 p.setDefaultTimeout(5500);let errors=[];p.on('pageerror',e=>errors.push(e.message));
 const resize=width=>p.setViewportSize({width,height:820});
