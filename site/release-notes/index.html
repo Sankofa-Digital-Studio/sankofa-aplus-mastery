@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Release notes | Sankofa A+</title><link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/shared.css"><script src="/release.js"></script></head><body class="paper"><main><a href="/">← Study workspace</a><h1>Release notes</h1><article><h2 id="version"></h2><p id="notes"></p><p>Save your work first. Timed practice continues while you are away.</p><div class="choices"><button id="refresh">Refresh now</button><a href="/">Later</a></div></article>
+<h2>Earlier improvements</h2><p>Core 1 now includes networking activities and 600 flashcards. Guided lessons let you return to a saved stage and practise missed decisions.</p>
+<script>
+let version=window.release,worker
+function show(){
+ document.getElementById('version').textContent='Release '+version.id
+ document.getElementById('notes').textContent=version.notes
+ if(!document.hidden)try{localStorage.setItem('aplus-seen-'+version.id,'yes')}catch{}
+}
+show()
+document.addEventListener('visibilitychange',show)
+if('serviceWorker' in navigator)navigator.serviceWorker.getRegistration().then(reg=>{
+ if(!reg?.waiting)return
+ worker=reg.waiting
+ navigator.serviceWorker.onmessage=e=>{if(e.data.type==='release'){version=e.data;show()}}
+ worker.postMessage('version')
+})
+document.getElementById('refresh').onclick=()=>{
+ if(!worker||worker.state==='activated')return location.replace('/')
+ worker.onstatechange=()=>{if(worker.state==='activated')location.replace('/')}
+ worker.postMessage('activate')
+}
+</script>
+</main><footer class="sk-site-footer border-t border-slate-800 bg-slate-950 px-4 py-10 text-slate-300"><div class="mx-auto grid max-w-7xl gap-8 md:grid-cols-[1.4fr_2fr]"><div><strong>Sankofa Digital Studio</strong><p>A+ Mastery · Independent study resources</p></div><div class="grid gap-6 sm:grid-cols-2 md:grid-cols-3"><div><h2 class="text-xs font-bold uppercase tracking-widest text-amber-400">Study</h2><div class="mt-3 grid gap-2"><a id="guide-link" href="/#guide" class="text-sm hover:text-white">Study guide</a><a id="objectives" href="https://www.comptia.org/en-us/certifications/a/" class="text-sm hover:text-white">Exam objectives</a></div></div><div><h2 class="text-xs font-bold uppercase tracking-widest text-amber-400">Support</h2><div class="mt-3 grid gap-2"><a href="/release-notes/" class="text-sm hover:text-white">Release notes</a><a href="mailto:sankofa.digital.studios@gmail.com" class="text-sm hover:text-white">Contact us</a></div></div></div></div><nav aria-label="Legal links" class="mx-auto mt-8 flex max-w-7xl flex-wrap gap-4 border-t border-slate-800 pt-5 text-xs text-slate-300"><a href="/policies/#terms" class="hover:text-amber-300">Terms of use</a><a href="/policies/#privacy" class="hover:text-amber-300">Privacy &amp; POPIA</a><a href="/policies/#storage" class="hover:text-amber-300">Cookies &amp; storage</a><a href="/policies/#paia" class="hover:text-amber-300">Access to records (PAIA)</a><a href="/policies/#accessibility" class="hover:text-amber-300">Accessibility</a></nav><p class="mx-auto mt-4 max-w-7xl text-sm text-slate-300">© 2026 Sankofa Digital Studio. All rights reserved. Third-party rights remain with their owners.</p></footer></body></html>

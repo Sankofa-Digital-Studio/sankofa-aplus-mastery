@@ -1,9 +1,17 @@
 // Each published course has an atomic, versioned offline pack.
-const cacheName='sankofa-aplus-v8-network';
+importScripts('/release.js')
+const cacheName='sankofa-aplus-v'+self.release.id
+self.addEventListener('message',e=>{
+ if(e.data==='version')e.source.postMessage({type:'release',...self.release})
+ if(e.data==='activate')e.waitUntil(self.skipWaiting())
+})
 const files=[
+ "/release-notes/index.html","/policies/index.html","/shared.css",
  "/core-1/06/path.js","/core-1/06/path.css","/core-1/06/assessment.html","/core-1/06/lab.html","/core-1/06/lab-06a.html","/core-1/06/cards.html",
  "/core-1/bench.js","/core-1/bench.css","/core-1/01/skills.html","/core-1/02/skills.html","/core-1/03/skills.html","/core-1/04/skills.html","/core-1/05/skills.html",
  "/core-1/session.css","/core-1/session.js","/core-1/01/signal-trace.css","/core-1/01/signal-trace.mjs","/core-1/01/signal-trace.html",
+
+ "/release.js","/sankofa.mjs","/sankofa.css","/workspace.mjs","/workspace.css","/mark.svg",
  "/app.mjs",
  "/board.svg",
  "/content.mjs",
@@ -52,7 +60,7 @@ const files=[
  "/studio.css",
  "/style.css"
 ];
-self.addEventListener('install',event=>event.waitUntil(caches.open(cacheName).then(cache=>cache.addAll(files))));
+self.addEventListener('install',event=>event.waitUntil(caches.open(cacheName).then(cache=>cache.addAll(files.map(file=>new Request(file,{cache:'reload'}))))));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
  for(const key of await caches.keys())if(key.startsWith('sankofa-aplus-')&&key!==cacheName)await caches.delete(key);
  await self.clients.claim();
@@ -62,11 +70,7 @@ self.addEventListener('fetch',event=>{
  if(event.request.method!=='GET'||url.origin!==location.origin)return;
  const file=url.pathname.endsWith('/')?url.pathname+'index.html':url.pathname;
  if(!files.includes(file))return;
- event.respondWith((async()=>{
-  try{
-   const response=await fetch(event.request);
-   if(response.ok||response.status<500)return response;
-  }catch{}
-  return await (await caches.open(cacheName)).match(file)||Response.error();
- })());
+ event.respondWith(caches.open(cacheName).then(async cache=>
+  (await cache.match(file))||fetch(event.request)
+ ));
 });

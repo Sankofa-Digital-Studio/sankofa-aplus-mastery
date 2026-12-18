@@ -112,7 +112,7 @@ function flashcards(m) {
     '<p class="meta">Card '+(index+1)+' of '+deck.length+' · '+(!m.cards.has(c.id)?'Unreviewed':streak>=2?'Mastered':streak+' of 2 recalls')+'</p>','flash')+
     card('<div class="actions">'+(revealed?action('rate','Try again','data-id="'+c.id+'" data-domain="'+c.domain+'" data-next="'+deck[(index+1)%deck.length].id+'" data-rating="no"')+
     action('rate','I recalled it','data-id="'+c.id+'" data-domain="'+c.domain+'" data-next="'+deck[(index+1)%deck.length].id+'" data-rating="yes"',true):action('reveal','Reveal answer','data-id="'+c.id+'"',true))+
-    action('next-card','Next card','data-id="'+deck[(index+1)%deck.length].id+'"')+'</div>')+'</div>';
+    action('next-card','Previous card','data-id="'+deck[(index+deck.length-1)%deck.length].id+'"')+action('next-card','Next card','data-id="'+deck[(index+1)%deck.length].id+'"')+'</div>')+'</div>';
 }
 function result(a) {
   return card('<div class="row"><h2>'+modes[a.mode]+' result</h2>'+status(score(a.items)+'%')+'</div>'+
@@ -184,11 +184,14 @@ function data() {
 }
 
 const pages={overview,lessons,flashcards,practice,corrections,revision,history,data};
+import {arrange,ready} from './workspace.mjs'
 function render({focus=false}={}) {
+  const model=evidence(state,core);
   $('#nav').innerHTML=Object.entries(views).map(([key,[label]])=>'<a href="#'+key+'"'+(activeView===key?' aria-current="page"':'')+'>'+icon(key)+label+'</a>').join('');
   $('#cores').innerHTML=Object.entries(cores).map(([key,c])=>action('core',c.name+' <small>220-'+key+'</small>','data-id="'+key+'" aria-pressed="'+(core===key)+'"')).join('');
   $('#objectives').href=cores[core].pdf;
-  document.body.dataset.view=activeView; $('#nav').classList.remove('expanded');$('#more').setAttribute('aria-expanded','false');$('#content').innerHTML=pages[activeView](evidence(state,core));
+  document.body.dataset.view=activeView; $('#nav').classList.remove('expanded');$('#more').setAttribute('aria-expanded','false');$('#content').innerHTML=pages[activeView](model);
+  arrange(activeView,core,model);
   updateTimer();
   if(focus)$('#content').focus({preventScroll:true});
 }
@@ -342,6 +345,7 @@ document.addEventListener('submit',async event=>{
   if(record(kind,fields)){render();announce('Study record saved.');}
 });
 render();
+requestAnimationFrame(()=>setTimeout(ready,matchMedia("(prefers-reduced-motion: reduce)").matches||document.body.classList.contains("still")?0:520));
 tick();
 setInterval(tick,500);
 if(storageError)announce('Saved progress could not be loaded. Check Study data for backup options.',true);

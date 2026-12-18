@@ -32,7 +32,7 @@ export function hub(view,hasDraft=false){
  '<p class="muted">'+stats.filter(x=>x.pass).length+' of 5 reference cases at 3/3</p></aside>';
  const listings=stats.slice(0,6).map(({i,title,count,filled,retry,pass,step,practice,exam})=>{
  const meta=cards?count+' of 100 reviewed':i===6?'55 min · practical · assessment · 100 cards':step?'Stage '+step+'/6 · Practical '+(practice??'–')+'/3 · Check '+(exam??'–')+'/4':(pass?'Case 3/3':retry?'Retry case':filled?filled+' responses saved':'52 min plan and lab')+' · 100 cards';
- return '<div class="track"><a href="'+(cards?deck(i):path(i))+'">'+badge(i)+'<span><strong>0'+i+' &nbsp; '+title+'</strong><small>'+meta+'</small></span></a>'+
+ return '<div class="track" '+(step||count||filled||retry||pass?'data-saved':'')+'><a href="'+(cards?deck(i):path(i))+'">'+badge(i)+'<span><strong><b>0'+i+'</b><span>'+title+'</span></strong><small>'+meta+'</small></span></a>'+
  (!overview?'<a class="alternate" href="'+(cards?path(i):deck(i))+'">'+(cards?'Workbook':'100 cards')+'</a>':'<span aria-hidden="true">›</span>')+'</div>';
  }).join('');
  const heading=cards?'600 flashcards':overview?'Learning path':'Core 1 lessons';

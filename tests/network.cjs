@@ -43,7 +43,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
  }
  return fronts.size})
  assert.equal(unique,100);await p.reload();await p.click('#queue');await p.click('#show');await p.click('#known');assert.match(await p.innerText('#count'),/100 of 100 reviewed · 0 flagged/)
- await p.goto(base+'#flashcards');await p.waitForSelector('[href="core-1/06/cards.html"]');assert.match(await p.innerText('.tools'),/100 of 600/)
+ await p.goto(base+'#flashcards');await p.waitForSelector('.sk-slider');for(let i=0;i<5;i++)await p.click('.sk-slider button:last-child');await p.waitForSelector('[href="core-1/06/cards.html"]');await p.locator('summary').filter({hasText:'Practice studio'}).click();assert.match(await p.innerText('.tools'),/100 of 600/)
  await p.goto(root+'index.html#case-06a');await p.waitForSelector('#case-06a')
  assert.deepEqual(errors,[]);console.log('Offline layouts, 100 cards, progress, old link passed')
  }finally{await b.close()}

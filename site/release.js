@@ -1,0 +1,1 @@
+self.release={id:'9',notes:'Browse one lesson at a time. Use Menu to make more room on desktop. Open your local profile to change reading preferences, and check the bell for unread release notes. The footer now includes study help, contact details and policies.'}

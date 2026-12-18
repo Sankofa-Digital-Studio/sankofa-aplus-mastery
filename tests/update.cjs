@@ -1,0 +1,37 @@
+const {chromium}=require('playwright')
+const http=require('node:http'),path=require('node:path'),fs=require('node:fs')
+const assert=require('node:assert/strict')
+let next=false
+const site=path.resolve(__dirname,'../site')
+const server=http.createServer((req,res)=>{
+ const url=new URL(req.url,'http://localhost')
+ const file=path.resolve(site,'.'+url.pathname+(url.pathname.endsWith('/')?'index.html':''))
+ if(!file.startsWith(site+path.sep)||!fs.existsSync(file))return res.writeHead(404).end()
+ res.setHeader('Cache-Control','no-store')
+ res.setHeader('Content-Type',({'.mjs':'text/javascript','.js':'text/javascript','.css':'text/css','.html':'text/html; charset=utf-8'})[path.extname(file)]||'application/octet-stream')
+ if(next&&url.pathname==='/release.js')return res.end("self.release={id:'test-update',notes:'A new practice set'}")
+ fs.createReadStream(file).pipe(res)
+})
+server.listen(0,'127.0.0.1',async()=>{
+ const browser=await chromium.launch({channel:'msedge'})
+ try{
+  const page=await browser.newPage()
+  page.setDefaultTimeout(10000)
+  await page.goto('http://127.0.0.1:'+server.address().port+'/')
+  await page.waitForFunction(()=>navigator.serviceWorker.controller&&!document.querySelector('#splash'))
+  await page.locator('.sk-slider button').last().click()
+  next=true
+  await page.evaluate(async()=>{await (await navigator.serviceWorker.ready).update()})
+  await page.waitForSelector('#update button')
+  assert.equal(await page.innerText('#alerts b'),'1')
+  await page.click('#update button:last-child')
+  assert.match(await page.innerText('.sk-slider'),/Power, cooling/)
+  assert.equal(await page.evaluate(()=>window.release.id),'9')
+  await page.click('#alerts');await page.getByText('A new practice set').waitFor()
+  await Promise.all([page.waitForEvent('load'),page.click('#refresh')])
+  await page.waitForSelector('#splash',{state:'detached'})
+  assert.equal(await page.evaluate(()=>window.release.id),'test-update')
+  assert.equal(await page.locator('dialog[open]').count(),0)
+  console.log('Waiting worker, Later, manual refresh and seen release passed')
+ }catch(e){console.error(e);process.exitCode=1}finally{await browser.close();server.close()}
+})
