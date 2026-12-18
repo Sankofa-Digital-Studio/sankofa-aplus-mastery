@@ -57,3 +57,9 @@ Start from the lesson title. Each session budgets 52 minutes for a prediction, a
 Use Reference workbook to revisit the previous ten sections and saved answers. Guided work uses separate browser storage. Print the handover before changing devices. A stage number shows position only. Three scored practical decisions and four scored knowledge checks do not grade a written explanation. Synthetic data only.
 
 Run node tests/lessons.cjs http://127.0.0.1:4197/ against the served site with Playwright and Edge. The browser test checks offline navigation, layout, response separation, marking and the five-deck library.
+
+## Skills labs · Lessons 01–05
+
+Open Skills lab from a guided lesson or the catalogue. Each worked example includes a two-minute comparison inside its existing seven-minute stage. The 27 follow-up activities have independent local notes, comparison prompts and scored checks. Their results stay separate from the timed mock and the guided-workbook mark. Use fictional records only. Review missed choices through Find a missed or new check.
+
+Run node tests/skills.cjs with the served site URL as its argument. The test uses an isolated browser profile and simulates offline access. Original portal documents, assessment exports and the private line register are excluded from the deployment.

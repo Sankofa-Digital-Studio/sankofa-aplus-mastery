@@ -19,7 +19,7 @@ for(const width of [320,390,768,1024,1440]){
  await resize(width);for(const url of ['','#lessons','#flashcards','#practice','core-1/index.html','core-1/02/index.html#s8','core-1/practice/index.html?cards=3']){
  await go(url);}
 }
-await resize(390);await go('core-1/index.html');await p.fill('#topic','RAID');assert.equal(await p.locator('article:visible').count(),1);await p.selectOption('#type','lab');assert.equal(await p.locator('article:visible nav a:visible').count(),1);
+await resize(390);await go('core-1/index.html');await p.fill('#topic','RAID');assert.equal(await p.locator('article:visible').count(),1);await p.selectOption('#type','lab');assert.equal(await p.locator('article:visible nav a:visible').count(),2);
 await go('core-1/practice/index.html?exam=1');
 await p.evaluate(()=>{const answers=Object.fromEntries(bank.exam.slice(1).map(q=>[q.id,q.key]));localStorage.setItem(key,JSON.stringify({finished:true,section:4,item:0,answers,flags:{},ends:{}}))});
 await p.reload();await p.click('#repair');await p.locator('#redo input').first().check();await p.click('#redo button');await p.click('#redo button');await p.click('#return-result');assert.match(await p.innerText('main'),/98\/100/);console.log('search + retest passed');await go('');await p.click('[data-action=core][data-id="1202"]');await p.waitForSelector('.hero');assert.equal(await p.locator('.course').count(),0);console.log('core switch passed',errors);assert.deepEqual(errors,[]);

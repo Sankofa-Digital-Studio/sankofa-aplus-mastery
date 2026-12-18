@@ -40,7 +40,7 @@ const topic=document.querySelector('#topic');
 if(topic){
  const filter=document.querySelector('#type');
  const articles=[...document.querySelectorAll('article')];
- const tags=['usb motherboard sata audio connector','ram cooling psu storage raid drives','diagnosis ram cpu display board','startup bios uefi boot','laptop display mobile usb switching cabling ethernet network wireless dock','network internet modem router'];
+ const tags=['usb motherboard sata audio connector support interview triage ticket','ram cooling psu storage raid drives cable history timeline dvi display','diagnosis ram cpu display board psu rails power cooling memory ecc','startup bios uefi boot','laptop display mobile usb switching cabling ethernet network wireless dock poe fibre fiber coax switch cat6 cable','network internet modem router'];
  function findResources(){
   const query=topic.value.toLowerCase().trim();
   let count=0;
@@ -49,7 +49,7 @@ if(topic){
    const actions=[...el.querySelectorAll('nav a')];
    for(const a of actions){
     const target=a.getAttribute('href');
-    const type=target.includes('signal-trace')?'lab':/[.](docx|png)$/i.test(target)?'word|diagram':target.includes('?cards=')?'cards':/assessment|quiz/i.test(target)?'assessment|quiz':/lab/i.test(target)||target==='06/index.html'?'lab':'study';
+    const type=(target.includes('signal-trace')||target.includes('skills.html'))?'lab':/[.](docx|png)$/i.test(target)?'word|diagram':target.includes('?cards=')?'cards':/assessment|quiz/i.test(target)?'assessment|quiz':/lab/i.test(target)||target==='06/index.html'?'lab':'study';
     a.hidden=!!filter.value&&filter.value!==type;
    }
    el.hidden=!matches||!actions.some(a=>!a.hidden);

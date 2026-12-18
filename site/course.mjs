@@ -1,5 +1,5 @@
 const subjects=['Ports & motherboard connections','Power, cooling & storage','Internal components & diagnosis','Firmware & startup faults','Mobile devices & docks','Networking fundamentals'];
-const brief=['Trace a failed USB port and find a missing drive.','Investigate random restarts before upgrading a PC.','Diagnose a desktop that powers on with no picture.','Find out why a workstation cannot boot.','Set up two displays and charging with one cable.','Follow the path from a device to the internet.'];
+const brief=['Triage a support request and trace a failed USB port.','Investigate random restarts before upgrading a PC.','Diagnose a desktop that powers on with no picture.','Find out why a workstation cannot boot.','Set up a dock, then check the network cable and power budget.','Follow the path from a device to the internet.'];
 const shapes=['M5 5h14v14H5z M9 9h6v6H9z M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3','M14 2 4 14h7l-1 8 10-12h-8z','M2 4h20v13H2z M8 21h8m-4-4v4M6 9l2 2-2 2m5 0h4','M12 3v9M6 5a9 9 0 1 0 12 0','M7 2h10v20H7zM11 18h2','M2 8q10-10 20 0M5 12q7-7 14 0M8 16q4-4 8 0M12 20h.1'];
 const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}};
 const root='core-1/',mock='sankofa-core1-l01-l05-mock-v1';
