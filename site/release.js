@@ -1,1 +1,1 @@
-self.release={id:'9',notes:'Browse one lesson at a time. Use Menu to make more room on desktop. Open your local profile to change reading preferences, and check the bell for unread release notes. The footer now includes study help, contact details and policies.'}
+self.release={id:'10-dev',notes:'Home now opens directly into study activities. Switch cores at the top, swipe through topics and use More for revision, corrections and history. Open the bell for profile settings and updates.'}

@@ -37,11 +37,12 @@ function pager(index,count,select){
   bar.className='sk-pager'
   const position=document.createElement('span')
   position.setAttribute('aria-live','polite')
-  position.textContent=(index+1)+' / '+count
+  position.textContent='Page '+(index+1)+' of '+count
   const button=(title,to)=>{
     const b=document.createElement('button')
     b.type='button'
-    b.textContent=title
+    b.textContent=to<index?'←':'→'
+    b.setAttribute('aria-label',title)
     b.disabled=to<0||to>=count
     b.onclick=()=>select(to)
     return b
@@ -57,7 +58,23 @@ export function carousel(root,slides,label){
   const stage=document.createElement('div')
   stage.append(...slides)
   root.replaceChildren(stage)
+  let current=0, start
+  stage.style.touchAction='pan-y pinch-zoom'
+  stage.addEventListener('pointerdown',e=>{start=[e.clientX,e.clientY]})
+  stage.addEventListener('pointercancel',()=>start=null)
+  stage.addEventListener('pointerup',e=>{
+    if(!start)return
+    const dx=e.clientX-start[0],dy=e.clientY-start[1]
+    start=null
+    if(Math.abs(dx)<45||Math.abs(dx)<Math.abs(dy)*1.4)return
+    const stop=ev=>{ev.preventDefault();ev.stopPropagation()}
+    stage.addEventListener('click',stop,true)
+    setTimeout(()=>stage.removeEventListener('click',stop,true),350)
+    const next=current+(dx<0?1:-1)
+    if(next>=0&&next<slides.length)show(next)
+  })
   function show(index){
+    current=index
     slides.forEach((slide,i)=>slide.inert=i!==index)
     const bar=pager(index,slides.length,show)
     if(root.lastChild===stage)root.append(bar)
@@ -67,6 +84,7 @@ export function carousel(root,slides,label){
       const target=forward?bar.lastChild:bar.firstChild
       ;(target.disabled?(forward?bar.firstChild:bar.lastChild):target).focus({preventScroll:true})
     }
+    root.dispatchEvent(new CustomEvent('slidechange',{detail:index}))
     slides[index].setAttribute('aria-label',label+' '+(index+1)+' of '+slides.length)
   }
   show(0)

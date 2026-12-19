@@ -3,9 +3,9 @@ import {cores,domains} from './content.mjs';
 import {browserRepository,newState,parseState,mergeBackup,addEvent,evidence,percent,questions,makeDraft,grade} from './model.mjs';
 
 const views = {
-  overview:['Overview','M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z'],
+  overview:['Home','M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z'],
   lessons:['Lessons','M3 5h7l2 2 2-2h7v14h-7l-2 2-2-2H3z M12 7v14'],
-  flashcards:['Flashcards','M5 7h15v12H5z M2 15V4h15 M9 13h7'],
+  flashcards:['Cards','M5 7h15v12H5z M2 15V4h15 M9 13h7'],
   practice:['Practice','M6 4h12v17H6z M9 9l2 2 4-4 M9 15h6 M9 18h6'],
   corrections:['Corrections','M4 20h4l12-12-4-4L4 16z M13 7l4 4'],
   revision:['Revision','M3 12a9 9 0 1 1 3 7 M3 5v7h7 M12 7v6l4 2'],
@@ -33,7 +33,7 @@ const score = items => percent(items.filter(i=>i.ok).length,items.length);
 const pct = value => value===null?'Unverified':value+'%';
 const domainName = id => domains.find(d=>d.id===id)?.name??'All domains';
 const currentView = () => {
-  const key = location.hash.slice(1);
+  const key = location.hash.slice(1).split('?')[0];
   return key && Object.hasOwn(views,key)?key:'overview';
 };
 const selectedDomains = () => domains.filter(d=>d.core===core);
@@ -188,6 +188,9 @@ import {arrange,ready} from './workspace.mjs'
 function render({focus=false}={}) {
   const model=evidence(state,core);
   $('#nav').innerHTML=Object.entries(views).map(([key,[label]])=>'<a href="#'+key+'"'+(activeView===key?' aria-current="page"':'')+'>'+icon(key)+label+'</a>').join('');
+  const extra=$('#destinations nav')
+  extra.replaceChildren(...Array.from($('#nav').children).slice(4))
+  $('#more').classList.toggle('current',!!extra.querySelector('[aria-current]'))
   $('#cores').innerHTML=Object.entries(cores).map(([key,c])=>action('core',c.name+' <small>220-'+key+'</small>','data-id="'+key+'" aria-pressed="'+(core===key)+'"')).join('');
   $('#objectives').href=cores[core].pdf;
   document.body.dataset.view=activeView; $('#nav').classList.remove('expanded');$('#more').setAttribute('aria-expanded','false');$('#content').innerHTML=pages[activeView](model);
@@ -350,5 +353,4 @@ tick();
 setInterval(tick,500);
 if(storageError)announce('Saved progress could not be loaded. Check Study data for backup options.',true);
 
-$('#more').onclick=()=>$('#more').setAttribute('aria-expanded',String($('#nav').classList.toggle('expanded')));
 addEventListener('pageshow',e=>{if(e.persisted&&['overview','lessons','flashcards'].includes(activeView))render()});

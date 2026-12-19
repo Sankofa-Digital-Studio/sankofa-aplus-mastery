@@ -6,6 +6,7 @@ self.addEventListener('message',e=>{
  if(e.data==='activate')e.waitUntil(self.skipWaiting())
 })
 const files=[
+ "/home.css",
  "/release-notes/index.html","/policies/index.html","/shared.css",
  "/core-1/06/path.js","/core-1/06/path.css","/core-1/06/assessment.html","/core-1/06/lab.html","/core-1/06/lab-06a.html","/core-1/06/cards.html",
  "/core-1/bench.js","/core-1/bench.css","/core-1/01/skills.html","/core-1/02/skills.html","/core-1/03/skills.html","/core-1/04/skills.html","/core-1/05/skills.html",
