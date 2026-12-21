@@ -136,7 +136,7 @@ function practice(m) {
           draft.orders[q.id].map(j=>'<label class="option"><input type="radio" name="'+q.id+'" value="'+j+'"'+(draft.answers[q.id]===j?' checked':'')+'>'+q.choices[j]+'</label>').join('')+'</fieldset>';
       }).join('')+card('<div class="actions">'+action('finish','Submit attempt','',true)+action('discard','Discard draft')+'</div>')+'</form>';
   }
-  return catalogue('practice')+head(cores[core].name,'Practice','Choose a domain quiz, a scenario-based PBQ or a mixed assessment.')+
+  return catalogue('practice')+(core==='1201'?'<a href="/diagnosis/">One clue changes · USB diagnostic →</a>':'')+head(cores[core].name,'Practice','Choose a domain quiz, a scenario-based PBQ or a mixed assessment.')+
     (a?result(a):'<div class="stack">'+card('<h2>Mixed assessment</h2><p class="muted">'+questions(core,'timed',null).length+' questions from all '+m.summaries.length+' domains. Your answers save as you go. Timed sessions submit automatically when time expires.</p><div class="actions">'+
     action('start','Start 10-minute assessment','data-mode="timed" data-seconds="600"',true)+action('start','Start untimed practice','data-mode="timed" data-seconds="0"')+'</div>','stack')+
     m.summaries.map(d=>card('<div class="row"><div><h3>'+d.name+'</h3><p class="meta">2 quiz questions · 3-step PBQ</p></div><div class="actions">'+action('start','Take quiz','data-id="'+d.id+'" data-mode="quiz"')+action('start','Try PBQ','data-id="'+d.id+'" data-mode="pbq"')+'</div></div>')).join('')+'</div>');

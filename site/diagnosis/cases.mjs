@@ -1,0 +1,37 @@
+export const facts={'Device':'Same wired USB mouse','Front port':'Fails','Rear port':'Works'}
+export const change={key:'Rear port',value:'Fails'}
+export const levels=['Recall','Explain','Apply','Analyse','Evaluate','Design']
+function item(level,skill,prompt,options,key,why){
+  return {level,skill,prompt,options,key,why}
+}
+const tests=['Investigate the front port and its connection','Try a known working mouse on both ports','Replace the motherboard']
+export const pair=[
+ item(3,'Localise a fault','What should you investigate first?',tests,0,'The mouse works at the rear. Start with the front connection before replacing anything.'),
+ item(4,'Reconsider a diagnosis','Which next step gives the most useful evidence?',tests,1,'Both ports failed with one mouse. A second mouse helps separate device trouble from host trouble.'),
+ item(2,'Explain the difference','Why does the rear result matter?',['It proves the first mouse is broken','The front port failed twice, so nothing changes','A fault confined to the front no longer explains both results'],2,'A front-only fault cannot by itself explain a rear failure.')
+]
+export const retry=item(3,'Transfer','A USB headset fails on two laptops. A spare works on both. Which part should you investigate first?',['Both laptops','The original headset or its cable','The laptop screens'],1,'The failure follows the original headset across computers.')
+export const diagnostic=[
+ item(1,'Identify the connection','Which part connects a typical desktop case’s front USB cable to the motherboard?',['Rear I/O shield','Internal USB header','SATA data socket'],1,'A header is the internal connection for the front cable.'),
+ item(2,'Interpret power','A phone charges from USB. What does this establish?',['Power is present. Data still needs testing','The data link works','The driver is healthy'],0,'Power and data can fail independently.'),
+ item(3,'Control variables','A keyboard fails on a hub. How can you isolate the hub path?',['Try another keyboard on another computer','Reinstall the OS','Connect that keyboard directly to the same host port'],2,'Bypass the hub while keeping the keyboard and host port fixed.'),
+ item(3,'Select a reference','A phone charges but never appears for file transfer. Which cable test is most informative?',['Use a known data cable with the same phone, port and transfer mode','Change the cable and computer together','Try a wall charger'],0,'Change one variable with a known data-capable substitute.'),
+ item(4,'Find a shared cause','Two front sockets fail with three devices. All work at the rear. Both sockets share a cable. Where is the strongest lead?',['Three failed devices','The shared front assembly or cable','The display adapter'],1,'The common front path explains the pattern with the fewest assumptions.'),
+ item(4,'Trace an intermittent fault','A drive disconnects through a dock only during large transfers. Direct transfers work. What remains unresolved?',['The drive is definitely broken','The dock is definitely underpowered','Whether dock power, cable or the dock itself is responsible'],2,'Bypassing the whole dock path does not isolate any one part.'),
+ item(5,'Challenge a conclusion','A technician replaced a cable and updated a driver together. The printer works. Can they credit the driver?',['Yes, because the print job finished','No, the cable also changed','Yes, because the printer has power'],1,'A simultaneous cable change prevents confident attribution.'),
+ item(5,'Verify a repair','A scanner disconnected midway through long jobs. Which evidence best supports closing the ticket?',['Several complete long scans on the original port without a disconnect','The power light is on','One small preview succeeded'],0,'Reproduce the original workload and check repeatability.'),
+ item(6,'Design a test','Build a three-step plan for a webcam that fails through a hub. Select the steps in order.',['Compare the results and document which path failed','Reproduce the failure through the hub','Replace the camera and hub together','Bypass only the hub and retest on the same port'],[1,3,0],'Establish a baseline, change one variable, then interpret the comparison.'),
+ item(6,'Design a handover','A USB label printer drops out after 20 labels. Build a three-step cable test and handover in order.',['Repeat the batch with only a known good cable substituted','Report the results and any remaining uncertainty','Record the original batch and failure point','Mark the issue fixed after one label'],[2,0,1],'Record the baseline, repeat the workload with one substitution and hand over the evidence.')
+]
+export const correct=(q,a)=>JSON.stringify(q.key)===JSON.stringify(a?.answer)
+export function nextStep(answers){
+ if(answers.length<3)return 'pair'
+ if(pair.every((q,i)=>correct(q,answers[i])))return 'diagnostic'
+ return answers.length===3?'retry':'review'
+}
+export function report(answers){
+ return levels.map((label,i)=>{
+  const rows=diagnostic.flatMap((q,j)=>q.level===i+1?[{...q,pass:correct(q,answers[j]),confidence:answers[j]?.confidence}]:[])
+  return {label,rows,score:rows.filter(r=>r.pass).length}
+ })
+}

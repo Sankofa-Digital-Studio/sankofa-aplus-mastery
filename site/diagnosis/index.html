@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One clue changes · Sankofa A+</title>
+<link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/sankofa-learning/controls.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f7f5;color:#10343c;font:16px/1.45 system-ui}
+header{background:#103139;color:white}nav,main{max-width:990px;margin:auto;padding:16px;display:flex;justify-content:space-between;align-items:center}
+nav a{color:white}nav b{color:#ffcb70}main{align-items:start;gap:14px}aside,article{border-radius:18px;padding:clamp(15px,2vw,26px);min-width:0}
+aside{background:linear-gradient(130deg,#103139,#075854);color:white;flex:2}article{background:white;border:1px solid #c5dcd8;flex:3}
+h1,h2,p{margin:0 0 12px}h1{font-size:1.65rem;line-height:1.14}h2{font-size:1.18rem}small{display:block;color:#8de8cf;letter-spacing:.08em;font-weight:bold;margin-bottom:9px}
+button,a{font:inherit;font-weight:650;cursor:pointer;color:#005d56}button,.option{display:flex;align-items:center;gap:9px;background:white;min-height:46px;border:1px solid #9bb7b2;border-radius:11px;width:100%;padding:10px;margin:7px 0;text-align:left;cursor:pointer}
+button:hover,.option:has(:checked){background:#e3f7f0;border-color:#007565}input{accent-color:#00685f}
+button.go{background:#ffc563;color:#103139;border:none;justify-content:center}button:disabled{opacity:.55;cursor:default}
+details{padding:13px 0;border-bottom:1px solid #cbdbd8}summary{cursor:pointer;font-weight:650}details p{margin:10px 0}progress{width:100%;accent-color:#77ecc7}#status{text-align:center}article:focus{outline:none}
+@media(max-width:710px){main{display:grid;grid-template-columns:100%;padding:10px;gap:10px}aside h1{font-size:1.32rem}aside p{font-size:.9rem;margin-bottom:5px}nav{font-size:.9rem}h2{font-size:1.07rem}}
+</style>
+<header><nav><b>A+ · Sankofa Mastery</b><a href="/#overview">Exit to Home</a></nav></header>
+<main><aside id="context"></aside><article tabindex="-1" id="task"></article></main><p role="status" id="status"></p>
+<script type="module" src="run.mjs"></script></html>

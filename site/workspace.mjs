@@ -227,6 +227,7 @@ function home(core,m){
   for(const [i,a] of [...studio.querySelectorAll('a')].entries()){
     a.prepend(one('#nav').children[i+2].querySelector('svg').cloneNode(true))
   }
+  if(hardware)studio.querySelector('div').insertAdjacentHTML('afterend','<a href="/diagnosis/" style="margin-top:8px;background:#103139;color:white">One clue changes · USB →</a>')
   const side=document.createElement('section')
   side.className='home-links'
   side.innerHTML='<h2>My study tools</h2>'

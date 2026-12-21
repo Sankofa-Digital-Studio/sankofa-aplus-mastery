@@ -1,0 +1,121 @@
+import {ConfidenceCheck,OneClueChanges} from '../sankofa-learning/index.mjs'
+import {facts,change,levels,pair,retry,diagnostic,correct,nextStep,report} from './cases.mjs'
+const task=document.querySelector('#task'),context=document.querySelector('#context')
+const key='sankofa.aplus.usb.v1'
+const empty=()=>({base:[],deep:[],started:false})
+let session=empty()
+try{
+ const saved=JSON.parse(localStorage.getItem(key))
+ if(Array.isArray(saved?.base)&&Array.isArray(saved.deep))session=saved
+}catch{}
+function save(){
+ try{localStorage.setItem(key,JSON.stringify(session))}
+ catch{document.querySelector('#status').textContent='Storage unavailable. Keep this tab open to retain progress.'}
+}
+function action(label,fn,primary=true){
+ const b=document.createElement('button')
+ b.type='button'
+ b.className=primary?'go':''
+ b.textContent=label
+ b.onclick=fn
+ task.append(b)
+ return b
+}
+function show(tag,title,copy,progress=''){
+ context.innerHTML='<small>CORE 1 · USB / '+tag+'</small><h1>'+title+'</h1><p>'+copy+'</p>'+progress
+ task.replaceChildren()
+ task.focus({preventScroll:true})
+ window.scrollTo(0,0)
+}
+function ask(q,commit){
+ const form=document.createElement('form')
+ form.innerHTML='<h2 id="prompt">'+q.prompt+'</h2>'
+ form.setAttribute('aria-labelledby','prompt')
+ task.append(form)
+ const order=[]
+ const ordered=Array.isArray(q.key)
+ const choices=q.options.map((text,i)=>{
+  const row=document.createElement(ordered?'button':'label')
+  row.className='option'
+  if(ordered){
+   row.type='button'
+   row.onclick=()=>{
+    const pos=order.indexOf(i)
+    if(pos>=0)order.splice(pos,1)
+    else if(order.length<3)order.push(i)
+    choices.forEach((el,j)=>{
+     el.textContent=(order.includes(j)?(order.indexOf(j)+1)+'. ':'')+q.options[j]
+     el.disabled=order.length===3&&!order.includes(j)
+    })
+    submit.disabled=order.length!==3
+   }
+  }else{
+   const radio=document.createElement('input')
+   Object.assign(radio,{type:'radio',required:true,name:'answer',value:i})
+   row.append(radio)
+  }
+  row.append(text)
+  form.append(row)
+  return row
+ })
+ if(ordered)form.insertAdjacentHTML('beforeend','<p>Tap a numbered step to remove it.</p>')
+ form.append(ConfidenceCheck())
+ const submit=document.createElement('button')
+ submit.className='go'
+ submit.textContent='Lock answer →'
+ submit.disabled=ordered
+ form.append(submit)
+ form.onsubmit=e=>{
+  e.preventDefault()
+  const data=new FormData(form)
+  commit({answer:ordered?order:Number(data.get('answer')),confidence:Number(data.get('confidence'))})
+  save()
+  render()
+ }
+}
+function feedback(q,a){
+ const ok=q.pass??correct(q,a)
+ const note=ok?(a.confidence===0?'Correct despite uncertainty. Explain it in your own words.':'Correct.'):(a.confidence===2?'Review first. You felt very sure.':'Review this step.')
+ return '<p><b>'+q.skill+' · '+note+'</b><br>'+q.why+'</p>'
+}
+function restart(){
+ action('New session',()=>{if(confirm('Replace this saved session and start again?')){session=empty();save();render()}},false)
+}
+function render(){
+ const {base,deep,started}=session
+ const phase=nextStep(base)
+ const n=base.length
+ if(phase==='pair'){
+  show('CASE '+(n+1)+' / 3', ['One clue changes','One clue changes','Explain your decision'][n],'Compare the same mouse on two ports. Confidence guides feedback and never changes your score.')
+  context.append(OneClueChanges({facts,change,showChange:n>0,title:n?'Compare the rear port':'Initial observations'}))
+  ask(pair[n],a=>base.push(a))
+ }else if(phase==='diagnostic'&&started){
+  if(deep.length<10){
+   const q=diagnostic[deep.length]
+   show('QUESTION '+(deep.length+1)+' / 10','Level '+q.level+' · '+levels[q.level-1],'USB diagnostic · Results follow the final question.','<progress aria-label="Questions completed" max="10" value="'+deep.length+'"></progress>')
+   ask(q,a=>deep.push(a))
+  }else{
+   const rows=report(deep)
+   const gaps=rows.flatMap(r=>r.rows).filter(r=>!r.pass).sort((a,b)=>b.confidence-a.confidence)
+   show('DIAGNOSTIC COMPLETE',rows.reduce((s,r)=>s+r.score,0)+' / 10 · USB troubleshooting','Initial case 100% · Each level samples one or two tasks. This is a snapshot of your skills.')
+   task.innerHTML='<h2>Your six levels</h2><p>'+(gaps.length?'Focus on '+gaps[0].skill.toLowerCase()+'. '+gaps[0].why:'All ten checks passed. Try the same reasoning on a different topic.')+'</p>'+
+    rows.map((r,i)=>'<details name="level"><summary>L'+(i+1)+' · '+r.label+' — '+r.score+' / '+r.rows.length+'</summary>'+r.rows.map(q=>feedback(q,q)).join('')+'</details>').join('')
+   task.insertAdjacentHTML('beforeend','<p><a href="/#lessons">Explore lessons →</a></p>')
+   restart()
+  }
+ }else if(phase==='diagnostic'){
+  show('3 / 3','100% · Case complete','You got both decisions and the explanation right.')
+  task.innerHTML='<h2>Where does your reasoning hold up?</h2><p>Ten fresh USB questions across six levels, from identifying a header to designing a test plan. No retry needed.</p>'
+  action('Start 10-question diagnostic →',()=>{session.started=true;save();render()})
+ }else{
+  const score=pair.filter((q,i)=>correct(q,base[i])).length
+  show('ORIGINAL RESULT',score+' / 3 · Case review','The transfer question is recorded separately.')
+  context.insertAdjacentHTML('beforeend',pair.map((q,i)=>feedback(q,base[i])).join(''))
+  if(phase==='retry')ask(retry,a=>base.push(a))
+  else{
+   task.innerHTML='<h2>Transfer check</h2>'+feedback(retry,base[3])+'<a href="/#lessons">Review the lesson →</a>'
+   restart()
+  }
+ }
+}
+render()
