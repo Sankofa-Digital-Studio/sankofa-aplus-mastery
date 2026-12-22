@@ -12,7 +12,7 @@ try{
  }
 }catch{}
 function save(){
- try{localStorage.setItem(key,JSON.stringify(session))}
+ try{localStorage.setItem(key,JSON.stringify(session));document.querySelector('#status').textContent=''}
  catch{document.querySelector('#status').textContent='Storage unavailable. Keep this tab open to retain progress.'}
 }
 function action(label,fn,primary=true){
@@ -107,7 +107,7 @@ function render(){
    const rows=report(deep)
    const gaps=rows.flatMap(r=>r.rows).filter(r=>!r.pass).sort((a,b)=>b.confidence-a.confidence)
    show('DIAGNOSTIC COMPLETE',rows.reduce((s,r)=>s+r.score,0)+' / 10 · USB troubleshooting','Initial case 100% · Each level samples one or two tasks. This is a snapshot of your skills.')
-   task.innerHTML='<h2>Your six levels</h2><p>'+(gaps.length?'Focus on '+gaps[0].skill.toLowerCase()+'. '+gaps[0].why:'All ten checks passed. Try the same reasoning on a different topic.')+'</p>'+
+   task.innerHTML='<h2>Your six levels</h2><p>'+(gaps.length?'Review first — '+gaps[0].skill+'. '+gaps[0].why:'All ten checks passed. Try the same reasoning on a different topic.')+'</p>'+
     rows.map((r,i)=>'<details name="level"><summary>L'+(i+1)+' · '+r.label+' — '+r.score+' / '+r.rows.length+'</summary>'+r.rows.map(q=>feedback(q,q)).join('')+'</details>').join('')
    if(gaps.length)task.querySelectorAll('details')[gaps[0].level-1].open=true
    task.insertAdjacentHTML('beforeend','<p><a href="/#lessons">Explore lessons →</a></p>')
