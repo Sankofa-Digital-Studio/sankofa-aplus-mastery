@@ -18,4 +18,4 @@ Recall and explanation have one question each. Application, analysis, evaluation
 
 ## Component integration
 
-Import OneClueChanges and ConfidenceCheck from site/sankofa-learning/index.mjs with controls.css. Supply facts and change with key and value, then enable showChange on the second case. Supply a unique radio group name, labels, optional value and onChange callback for each confidence control. The host owns grading and local storage.
+Import OneClueChanges and ConfidenceCheck from the Visual Template Library public/learning directory/index.mjs with controls.css. Supply facts and change with key and value, then enable showChange on the second case. Supply a unique radio group name, labels, optional value and onChange callback for each confidence control. The host owns grading and local storage.

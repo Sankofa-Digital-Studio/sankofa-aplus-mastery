@@ -245,6 +245,11 @@ function home(core,m){
     row.querySelector(':scope>span')?.remove()
   }
   box.addEventListener('slidechange',e=>{
+    if(hardware){
+      const link=studio.querySelector(':scope > a')
+      link.href=e.detail?'/diagnosis/?lesson='+(e.detail+1):'/diagnosis/'
+      link.textContent='One clue changes · '+['USB','Cooling','Components','Startup','Mobile','Networking'][e.detail]+' →'
+    }
     studio.querySelector('.hint').textContent=facts[e.detail]||facts[0]
   })
   carousel(box,slides,'Study topics')

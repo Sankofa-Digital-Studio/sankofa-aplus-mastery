@@ -1,7 +1,11 @@
-import {ConfidenceCheck,OneClueChanges} from '../sankofa-learning/index.mjs'
-import {facts,change,levels,pair,retry,diagnostic,correct,nextStep,report,restore} from './cases.mjs'
+import {ConfidenceCheck,OneClueChanges} from '../vendor/learning/index.mjs'
+import {names,topic,lesson,facts,change,levels,pair,retry,diagnostic,correct,nextStep,report,restore} from './cases.mjs'
 const task=document.querySelector('#task'),context=document.querySelector('#context')
-const key='sankofa.aplus.usb.v1'
+const key=lesson===1?'sankofa.aplus.usb.v1':'sankofa.aplus.diagnostic.'+lesson+'.v1'
+const select=document.querySelector('#lesson')
+names.forEach((name,i)=>select.add(new Option('0'+(i+1)+' · '+name,i+1,false,i+1===lesson)))
+select.onchange=()=>location.assign('/diagnosis/?lesson='+select.value)
+document.title=topic+' · One clue changes · Sankofa A+'
 const empty=()=>({base:[],deep:[],started:false})
 let session=empty()
 try{
@@ -25,7 +29,7 @@ function action(label,fn,primary=true){
  return b
 }
 function show(tag,title,copy,progress=''){
- context.innerHTML='<small>CORE 1 · USB / '+tag+'</small><h1>'+title+'</h1><p>'+copy+'</p>'+progress
+ context.innerHTML='<small>CORE 1 · '+topic+' / '+tag+'</small><h1>'+title+'</h1><p>'+copy+'</p>'+progress
  task.replaceChildren()
  task.focus({preventScroll:true})
  window.scrollTo(0,0)
@@ -95,27 +99,27 @@ function render(){
  const phase=nextStep(base)
  const n=base.length
  if(phase==='pair'){
-  show('CASE '+(n+1)+' / 3', ['One clue changes','One clue changes','Explain your decision'][n],'Compare the same mouse on two ports. Confidence guides feedback and never changes your score.')
-  context.append(OneClueChanges({facts,change,showChange:n>0,title:n?'Compare the rear port':'Initial observations'}))
+  show('CASE '+(n+1)+' / 3', ['One clue changes','One clue changes','Explain your decision'][n],'Compare the observations. Confidence guides feedback and never changes your score.')
+  context.append(OneClueChanges({facts,change,showChange:n>0,title:n?'Compare the changed clue':'Initial observations'}))
   ask(pair[n],a=>base.push(a))
  }else if(phase==='diagnostic'&&started){
   if(deep.length<10){
    const q=diagnostic[deep.length]
-   show('QUESTION '+(deep.length+1)+' / 10','Level '+q.level+' · '+levels[q.level-1],'USB diagnostic · Results follow the final question.','<progress aria-label="Questions completed" max="10" value="'+deep.length+'"></progress>')
+   show('QUESTION '+(deep.length+1)+' / 10','Level '+q.level+' · '+levels[q.level-1],topic+' diagnostic · Results follow the final question.','<progress aria-label="Questions completed" max="10" value="'+deep.length+'"></progress>')
    ask(q,a=>deep.push(a))
   }else{
    const rows=report(deep)
    const gaps=rows.flatMap(r=>r.rows).filter(r=>!r.pass).sort((a,b)=>b.confidence-a.confidence)
-   show('DIAGNOSTIC COMPLETE',rows.reduce((s,r)=>s+r.score,0)+' / 10 · USB troubleshooting','Initial case 100% · Each level samples one or two tasks. This is a snapshot of your skills.')
+   show('DIAGNOSTIC COMPLETE',rows.reduce((s,r)=>s+r.score,0)+' / 10 · '+topic+'','Initial case 100% · Each level samples one or two tasks. This is a snapshot of your skills.')
    task.innerHTML='<h2>Your six levels</h2><p>'+(gaps.length?'Review first — '+gaps[0].skill+'. '+gaps[0].why:'All ten checks passed. Try the same reasoning on a different topic.')+'</p>'+
     rows.map((r,i)=>'<details name="level"><summary>L'+(i+1)+' · '+r.label+' — '+r.score+' / '+r.rows.length+'</summary>'+r.rows.map(q=>feedback(q,q)).join('')+'</details>').join('')
    if(gaps.length)task.querySelectorAll('details')[gaps[0].level-1].open=true
-   task.insertAdjacentHTML('beforeend','<p><a href="/#lessons">Explore lessons →</a></p>')
+   task.insertAdjacentHTML('beforeend','<p><a href="/core-1/0'+lesson+'/index.html" >Open this lesson →</a></p>')
    restart()
   }
  }else if(phase==='diagnostic'){
   show('3 / 3','100% · Case complete','You got both decisions and the explanation right.')
-  task.innerHTML='<h2>Where does your reasoning hold up?</h2><p>Ten fresh USB questions across six levels, from identifying a header to designing a test plan. No retry needed.</p>'
+  task.innerHTML='<h2>Where does your reasoning hold up?</h2><p>Ten fresh questions on '+topic+' across six levels, from recall to planning. No retry needed.</p>'
   action('Start 10-question diagnostic →',()=>{session.started=true;save();render()})
  }else{
   const score=pair.filter((q,i)=>correct(q,base[i])).length
@@ -124,7 +128,7 @@ function render(){
    '<details name="case"><summary>'+q.skill+' · '+(correct(q,base[i])?'Correct':'Review')+'</summary>'+feedback(q,base[i])+'</details>').join(''))
   if(phase==='retry')ask(retry,a=>base.push(a))
   else{
-   task.innerHTML='<h2>Transfer check</h2>'+feedback(retry,base[3])+'<a href="/#lessons">Review the lesson →</a>'
+   task.innerHTML='<h2>Transfer check</h2>'+feedback(retry,base[3])+'<a href="/core-1/0'+lesson+'/index.html" >Review the lesson →</a>'
    restart()
   }
  }

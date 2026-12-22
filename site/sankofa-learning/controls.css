@@ -1,8 +1,0 @@
-.sk-confidence{display:flex;flex-wrap:wrap;gap:6px;border:none;padding:0;margin:18px 0;min-width:0}
-.sk-confidence legend{font-weight:700;margin-bottom:8px}
-.sk-confidence label{display:flex;align-items:center;justify-content:center;flex:auto;min-height:44px;padding:3px 7px;border:1px solid #97aeab;border-radius:10px;font-size:.88em;color:#163c42;background:white;cursor:pointer}
-.sk-confidence input{accent-color:#00685f;margin:0 5px 0 0}
-.sk-confidence label:has(:checked){background:#dcf6ed;outline:2px solid #00685f}
-.sk-confidence label:focus-within{outline:3px solid #3354ad}
-.sk-clue p{display:flex;flex-wrap:wrap;justify-content:space-between;gap:5px;padding:12px 0;border-bottom:1px solid #cbdedc;margin:0}
-.sk-clue mark{background:#ffdb8b;color:#382400;padding:2px 6px;border-radius:4px}
