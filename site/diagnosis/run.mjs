@@ -1,10 +1,12 @@
 import {ConfidenceCheck,OneClueChanges} from '../vendor/learning/index.mjs'
-import {names,topic,lesson,facts,change,levels,pair,retry,diagnostic,correct,nextStep,report,restore} from './cases.mjs'
+import {isCoreTwo,names,topic,lesson,facts,change,levels,pair,retry,diagnostic,correct,nextStep,report,restore} from './cases.mjs'
 const task=document.querySelector('#task'),context=document.querySelector('#context')
-const key=lesson===1?'sankofa.aplus.usb.v1':'sankofa.aplus.diagnostic.'+lesson+'.v1'
+const reviewUrl=isCoreTwo?'/#lessons?domain=1202-'+lesson:'/core-1/0'+lesson+'/index.html'
+const key=isCoreTwo?'sankofa.aplus.1202.diagnostic.'+lesson+'.v1':lesson===1?'sankofa.aplus.usb.v1':'sankofa.aplus.diagnostic.'+lesson+'.v1'
 const select=document.querySelector('#lesson')
+if(isCoreTwo)select.setAttribute("aria-label","Choose Core 2 domain")
 names.forEach((name,i)=>select.add(new Option('0'+(i+1)+' · '+name,i+1,false,i+1===lesson)))
-select.onchange=()=>location.assign('/diagnosis/?lesson='+select.value)
+select.onchange=()=>location.assign((isCoreTwo?'/diagnosis/?core=2&domain=':'/diagnosis/?lesson=')+select.value)
 document.title=topic+' · One clue changes · Sankofa A+'
 const empty=()=>({base:[],deep:[],started:false})
 let session=empty()
@@ -29,7 +31,7 @@ function action(label,fn,primary=true){
  return b
 }
 function show(tag,title,copy,progress=''){
- context.innerHTML='<small>CORE 1 · '+topic+' / '+tag+'</small><h1>'+title+'</h1><p>'+copy+'</p>'+progress
+ context.innerHTML='<small>CORE '+(isCoreTwo?2:1)+' · '+topic+' / '+tag+'</small><h1>'+title+'</h1><p>'+copy+'</p>'+progress
  task.replaceChildren()
  task.focus({preventScroll:true})
  window.scrollTo(0,0)
@@ -114,7 +116,7 @@ function render(){
    task.innerHTML='<h2>Your six levels</h2><p>'+(gaps.length?'Review first — '+gaps[0].skill+'. '+gaps[0].why:'All ten checks passed. Try the same reasoning on a different topic.')+'</p>'+
     rows.map((r,i)=>'<details name="level"><summary>L'+(i+1)+' · '+r.label+' — '+r.score+' / '+r.rows.length+'</summary>'+r.rows.map(q=>feedback(q,q)).join('')+'</details>').join('')
    if(gaps.length)task.querySelectorAll('details')[gaps[0].level-1].open=true
-   task.insertAdjacentHTML('beforeend','<p><a href="/core-1/0'+lesson+'/index.html" >Open this lesson →</a></p>')
+   task.insertAdjacentHTML('beforeend','<p><a href="'+reviewUrl+'" >Open '+(isCoreTwo?'domain summary':'this lesson')+' →</a></p>')
    restart()
   }
  }else if(phase==='diagnostic'){
@@ -128,7 +130,7 @@ function render(){
    '<details name="case"><summary>'+q.skill+' · '+(correct(q,base[i])?'Correct':'Review')+'</summary>'+feedback(q,base[i])+'</details>').join(''))
   if(phase==='retry')ask(retry,a=>base.push(a))
   else{
-   task.innerHTML='<h2>Transfer check</h2>'+feedback(retry,base[3])+'<a href="/core-1/0'+lesson+'/index.html" >Review the lesson →</a>'
+   task.innerHTML='<h2>Transfer check</h2>'+feedback(retry,base[3])+'<a href="'+reviewUrl+'" >Review '+(isCoreTwo?'domain summary':'the lesson')+' →</a>'
    restart()
   }
  }

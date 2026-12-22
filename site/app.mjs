@@ -48,6 +48,7 @@ try {
   state=repository.load();
   const storedCore=localStorage.getItem('sankofa-aplus-core');
   if(Object.hasOwn(cores,storedCore))core=storedCore;
+  if(/^#lessons\?domain=1202-[1-4]$/.test(location.hash))core='1202';
 } catch {
   storageError=true;
 }
@@ -95,10 +96,13 @@ function overview(m) {
     '<section class="card pad stack"><h2>Recent attempts</h2>'+(m.attempts.length?m.attempts.slice(-3).reverse().map(a=>'<div class="row"><span>'+modes[a.mode]+'</span>'+status(score(a.items)+'%')+'</div>').join(''):empty('Your scored practice will appear here.'))+'<div>'+link('history','Study history')+'</div></section></div></div>';
 }
 function catalogue(view){return core==='1201'?hub(view):''}
+function diagnosticLink(d){
+  return core==='1202'?'<a href="/diagnosis/?core=2&amp;domain='+d.number+'">One clue changes →</a>':''
+}
 function lessons(m) {
   return catalogue('lessons')+head(cores[core].name,'Domain summaries','These quick reviews are tracked separately from workbook practice.')+
     '<div class="stack">'+m.summaries.map((d,i)=>card('<details data-lesson="'+d.id+'" '+((lessonOpen===d.id||(!lessonOpen&&i===0))?'open':'')+'><summary>'+d.number+'.0 · '+d.name+'</summary><div class="stack"><div class="row"><h2>'+d.title+'</h2>'+status(d.done?'Complete':'To study')+'</div><p>'+d.lesson+'</p><p class="muted"><strong>Worked example</strong> · '+d.example+'</p><div class="actions">'+
-    action('lesson',d.done?'Reopen summary':'Mark summary reviewed','data-id="'+d.id+'"',!d.done)+action('start','Take domain quiz','data-id="'+d.id+'" data-mode="quiz"')+'</div></div></details>')).join('')+'</div>';
+    diagnosticLink(d)+action('lesson',d.done?'Reopen summary':'Mark summary reviewed','data-id="'+d.id+'"',!d.done)+action('start','Take domain quiz','data-id="'+d.id+'" data-mode="quiz"')+'</div></div></details>')).join('')+'</div>';
 }
 function flashcards(m) {
   const deck=m.summaries.filter(d=>flashDomain==='all'||d.id===flashDomain)
@@ -139,7 +143,7 @@ function practice(m) {
   return catalogue('practice')+(core==='1201'?'<a href="/diagnosis/">One clue changes · Six lesson diagnostics →</a>':'')+head(cores[core].name,'Practice','Choose a domain quiz, a scenario-based PBQ or a mixed assessment.')+
     (a?result(a):'<div class="stack">'+card('<h2>Mixed assessment</h2><p class="muted">'+questions(core,'timed',null).length+' questions from all '+m.summaries.length+' domains. Your answers save as you go. Timed sessions submit automatically when time expires.</p><div class="actions">'+
     action('start','Start 10-minute assessment','data-mode="timed" data-seconds="600"',true)+action('start','Start untimed practice','data-mode="timed" data-seconds="0"')+'</div>','stack')+
-    m.summaries.map(d=>card('<div class="row"><div><h3>'+d.name+'</h3><p class="meta">2 quiz questions · 3-step PBQ</p></div><div class="actions">'+action('start','Take quiz','data-id="'+d.id+'" data-mode="quiz"')+action('start','Try PBQ','data-id="'+d.id+'" data-mode="pbq"')+'</div></div>')).join('')+'</div>');
+    m.summaries.map(d=>card('<div class="row"><div><h3>'+d.name+'</h3><p class="meta">2 quiz questions · 3-step PBQ</p></div><div class="actions">'+diagnosticLink(d)+action('start','Take quiz','data-id="'+d.id+'" data-mode="quiz"')+action('start','Try PBQ','data-id="'+d.id+'" data-mode="pbq"')+'</div></div>')).join('')+'</div>');
 }
 
 function corrections(m) {

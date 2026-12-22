@@ -228,6 +228,7 @@ function home(core,m){
     a.prepend(one('#nav').children[i+2].querySelector('svg').cloneNode(true))
   }
   if(hardware)studio.querySelector('div').insertAdjacentHTML('afterend','<a href="/diagnosis/" style="margin-top:8px;background:#103139;color:white">One clue changes · USB →</a>')
+  if(!hardware)studio.querySelector('div').insertAdjacentHTML('afterend','<a href="/diagnosis/?core=2&domain=1" style="margin-top:8px;background:#103139;color:white;text-align:center">One clue changes · Operating Systems →</a>')
   const side=document.createElement('section')
   side.className='home-links'
   side.innerHTML='<h2>My study tools</h2>'
@@ -245,8 +246,12 @@ function home(core,m){
     row.querySelector(':scope>span')?.remove()
   }
   box.addEventListener('slidechange',e=>{
-    if(hardware){
-      const link=studio.querySelector(':scope > a')
+    const link=studio.querySelector(':scope > a')
+    if(!hardware){
+      const domain=m.summaries[e.detail]
+      link.href='/diagnosis/?core=2&domain='+domain.number
+      link.textContent='One clue changes · '+domain.name+' →'
+    }else{
       link.href=e.detail?'/diagnosis/?lesson='+(e.detail+1):'/diagnosis/'
       link.textContent='One clue changes · '+['USB','Cooling','Components','Startup','Mobile','Networking'][e.detail]+' →'
     }

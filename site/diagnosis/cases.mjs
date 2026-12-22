@@ -63,15 +63,18 @@ export function restore(saved){
 }
 
 import {banks} from './banks.mjs'
-export const names=['USB',...banks.map(b=>b.name)]
-const requested=Number(new URLSearchParams(globalThis.location?.search).get('lesson'))
+import {coreTwo} from './core-two.mjs'
+const params=new URLSearchParams(globalThis.location?.search)
+export const isCoreTwo=params.get('core')==='2'
+export const names=isCoreTwo?coreTwo.map(b=>b.name):['USB',...banks.map(b=>b.name)]
+const requested=Number(params.get(isCoreTwo?'domain':'lesson'))
 export const lesson=Number.isInteger(requested)&&names[requested-1]?requested:1
 export const topic=names[lesson-1]
-if(lesson>1){
- const b=banks[lesson-2]
+if(isCoreTwo||lesson>1){
+ const b=isCoreTwo?coreTwo[lesson-1]:banks[lesson-2]
  facts={Symptom:b.device,[b.clue]:b.before}
  change={key:b.clue,value:b.after}
- const actions=[b.first,b.second,'Replace the whole system immediately']
+ const actions=[b.first,b.second,b.other??'Replace the whole system immediately']
  const rotate=(values,n)=>values.slice(n).concat(values.slice(0,n))
  const pick=(level,skill,prompt,options,answer,index,why)=>{
   const mixed=rotate(options,(index+lesson)%options.length)
@@ -80,14 +83,14 @@ if(lesson>1){
  pair=[
   pick(3,'Localise the fault','What should you do first?',actions,b.first,0,b.before+' — '+b.first+'.'),
   pick(4,'Reconsider the evidence','What should you do given the new observation?',actions,b.second,0,b.after+' — '+b.second+'.'),
-  pick(2,'Explain the change','What changes your decision?',[b.reason,'The first observation still applies unchanged.','Both results prove the entire system needs replacement.'],b.reason,2,b.reason)
+  pick(2,'Explain the change','What changes your decision?',[b.reason,'The first observation still applies unchanged.',isCoreTwo?'The original symptom alone proves the cause.':'Both results prove the entire system needs replacement.'],b.reason,2,b.reason)
  ]
- retry=pick(3,'Transfer',b.retry,[b.safe,'Replace every component before testing','Ignore the symptom until it happens again'],b.safe,3,b.safe+'.')
+ retry=pick(3,'Transfer',b.retry,[b.safe,...(b.alternatives??['Replace every component before testing','Ignore the symptom until it happens again'])],b.safe,3,b.safe+'.')
  diagnostic=b.rows.map((row,i)=>{
   const [skill,prompt,...options]=row.split('|')
   const level=[1,2,3,3,4,4,5,5,6,6][i]
-  if(level<6)return pick(level,skill,prompt,options,options[0],i*i+Math.floor(i/2),options[0]+'.')
+  if(level<6)return pick(level,skill,prompt,options,options[0],isCoreTwo?[2,0,1,0,2,1,1,2][i]:i*i+Math.floor(i/2),options[0]+'.')
   const mixed=rotate([options[2],options[0],options[3],options[1]],(lesson+i)%4)
-  return item(6,skill,prompt+' Select three steps in order.',mixed,options.slice(0,3).map(x=>mixed.indexOf(x)),'Establish a baseline, make one controlled change, then verify the outcome.')
+  return item(6,skill,prompt+' Select three steps in order.',mixed,options.slice(0,3).map(x=>mixed.indexOf(x)),isCoreTwo?'Prepare first, act within scope, then confirm and record the outcome.':'Establish a baseline, make one controlled change, then verify the outcome.')
  })
 }
