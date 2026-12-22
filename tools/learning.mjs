@@ -1,5 +1,5 @@
-const revision='358b9557ca4077f15e126bba449fdb40f18c3bd2'
-const files={"index.mjs": "ca3a20e050a2f46884e22a59307a6b58877030fab44a8dda260346e945c057f5", "controls.css": "a4c7e021626b93c87d30ba9ef1f712165008ce201df6df3fc636c7937488bcc8", "dashboard.mjs": "598bc36da9a85c6ea76992b9c6a2947eb070fdd75e56a774261a072b09c01129", "dashboard.css": "f16ba7de55d9bf53343b56074cf095eee5368f811aa162ece9aed7c06f425829"}
+const revision='25458f35add8a85ce2197f7ecf986c4bac17f295'
+const files={"index.mjs": "ca3a20e050a2f46884e22a59307a6b58877030fab44a8dda260346e945c057f5", "controls.css": "a4c7e021626b93c87d30ba9ef1f712165008ce201df6df3fc636c7937488bcc8", "dashboard.mjs": "598bc36da9a85c6ea76992b9c6a2947eb070fdd75e56a774261a072b09c01129", "dashboard.css": "f16ba7de55d9bf53343b56074cf095eee5368f811aa162ece9aed7c06f425829", "progress.mjs": "b7f3cac40aaca408a6aed0a2c33241e180089d31718ee5baaa0889d842a0e298", "progress.css": "94ca2b386c3e9d6719b5a146e5ad0ca091ad955c10b1068a10bf8a2897d9b0c8"}
 import {mkdir,writeFile} from 'node:fs/promises'
 import {createHash} from 'node:crypto'
 const dir=new URL('../site/vendor/learning/',import.meta.url)

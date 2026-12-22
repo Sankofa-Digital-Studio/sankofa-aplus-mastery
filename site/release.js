@@ -1,1 +1,1 @@
-self.release={id:'16-dev',notes:'Open Learner dashboard from Home or More to compare your saved Core 1 and Core 2 decisions, choose a revision priority and practise with fresh examples and free V15 videos.'}
+self.release={id:'17-dev',notes:'Completed diagnostic sessions are now kept in Mastery history. Use Move progress on the learner dashboard to save a private file and merge it on another device or deployment.'}

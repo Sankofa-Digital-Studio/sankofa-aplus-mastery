@@ -1,3 +1,5 @@
+import {MasteryHistory,ProgressPortability} from '../vendor/learning/progress.mjs'
+import {snapshot,historyRows,planImport,applyImport} from './records.mjs'
 import {LearnerDashboard} from '../vendor/learning/dashboard.mjs'
 import {caseFor,levels} from '../diagnosis/cases.mjs'
 import {drills,videos,videosByName} from './drills.mjs'
@@ -12,7 +14,7 @@ const guide=[
  'Challenge your preferred explanation with a competing cause.',
  'Build a plan with a baseline, one reversible change and a verification step.'
 ]
-function readTopic(i){
+function readTopic(i,history){
  const second=i>=6
  const query=second?'core=2&domain='+(i-5):'lesson='+(i+1)
  const c=caseFor(new URLSearchParams(query))
@@ -22,13 +24,17 @@ function readTopic(i){
  const {base,deep}=c.restore(raw)
  if(raw&&(raw.base?.length!==base.length||raw.deep?.length!==deep.length))
   notice.textContent='An incomplete record was found. Resume the case to recover from the last valid answer.'
+ const previous=history.findLast(a=>a.key===c.key)?.session
+ const lastTest=history.findLast(a=>a.key===c.key&&a.session.deep.length===10)?.session
+ const scoredBase=base.length>=3?base:previous?.base||[]
+ const scoredDeep=deep.length===10?deep:lastTest?.deep||[]
  const observations=[]
  function add(q,a){
   observations.push({level:q.level,skill:q.skill,prompt:q.prompt,why:q.why,
    pass:c.correct(q,a),confidence:a.confidence,response:[a.answer].flat().map(n=>q.options[n]).join(' → ')})
  }
- if(base.length>=3)c.pair.forEach((q,j)=>add(q,base[j]))
- if(deep.length===10)c.diagnostic.forEach((q,j)=>add(q,deep[j]))
+ if(scoredBase.length>=3)c.pair.forEach((q,j)=>add(q,scoredBase[j]))
+ if(scoredDeep.length===10)c.diagnostic.forEach((q,j)=>add(q,scoredDeep[j]))
  const stage=c.nextStep(base)
  const pending=base.length>0&&(stage==='pair'||stage==='retry'||(stage==='diagnostic'&&deep.length<10))
  const status=base.length<3?'Case · '+base.length+'/3 submitted':stage==='diagnostic'?
@@ -76,9 +82,30 @@ function practice(i,t){
  view.replaceChildren(panel)
 }
 const index=Number(new URLSearchParams(location.search).get('practice'))-1
+const mode=new URLSearchParams(location.search).get('view')
+document.querySelectorAll('.pages a')[mode==='history'?1:mode==='move'?2:0].setAttribute('aria-current','page')
 function render(){
  notice.textContent=''
- const topics=drills.map((_,i)=>readTopic(i))
+ if(mode==='history'){
+  document.querySelector('#note').textContent='Compare completed sessions by topic. Diagnostic scores compare the last two full tests. Transfer checks stay separate. L1 recall · L2 explain · L3 apply · L4 analyse · L5 evaluate · L6 design.'
+  try{view.replaceChildren(MasteryHistory({attempts:historyRows(snapshot(localStorage).history),levels}))}
+  catch{notice.textContent='Could not read saved records. Check browser storage. No data was changed.'}
+  return
+ }
+ if(mode==='move'){
+  document.querySelector('#note').textContent='Manual transfer between devices or site addresses. No account required. Close other study tabs before importing.'
+  view.replaceChildren(ProgressPortability({
+   description:'Includes both cores’ diagnostic sessions, history, study events, notes and quiz drafts. Excludes profile settings and standalone workbook files. This file is not encrypted. Only import your own backups.',
+   filename:'sankofa-aplus-'+new Date().toISOString().slice(0,10)+'.json',
+   download:()=>snapshot(localStorage),
+   preview:file=>planImport(localStorage,file),
+   commit:(file,plan)=>applyImport(localStorage,file,plan)
+  }))
+  return
+ }
+ let history=[]
+ try{history=snapshot(localStorage).history}catch{notice.textContent='History unavailable. Showing current sessions only.'}
+ const topics=drills.map((_,i)=>readTopic(i,history))
  if(Number.isInteger(index)&&topics[index])return practice(index,topics[index])
  const interrupted=topics.filter(t=>t.pending&&!t.observations.length)
  if(interrupted.length&&!notice.textContent)notice.textContent='Unfinished cases excluded from scores · '+interrupted.map(t=>t.name).join(', ')

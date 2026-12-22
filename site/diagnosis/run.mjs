@@ -1,3 +1,4 @@
+import {archiveResult} from '../dashboard/records.mjs'
 import {ConfidenceCheck,OneClueChanges} from '../vendor/learning/index.mjs'
 import {key,isCoreTwo,names,topic,lesson,facts,change,levels,pair,retry,diagnostic,correct,nextStep,report,restore} from './cases.mjs'
 const task=document.querySelector('#task'),context=document.querySelector('#context')
@@ -13,12 +14,20 @@ let session=empty()
 try{
  const saved=JSON.parse(localStorage.getItem(key))
  session=restore(saved)
+ if(saved?.id&&typeof saved.id==='string'&&/^[a-f0-9-]{36}$/.test(saved.id))session.id=saved.id
+ if(session.id&&saved?.at&&(session.deep.length===10||session.base.length===4))session.at=saved.at
  if(saved&&(saved.base?.length!==session.base.length||saved.deep?.length!==session.deep.length)){
   document.querySelector('#status').textContent='Some saved answers were incomplete. Continue from the first unanswered step.'
  }
 }catch{}
 function save(){
- try{localStorage.setItem(key,JSON.stringify(session));document.querySelector('#status').textContent=''}
+ try{
+  session.id??=crypto.randomUUID()
+  if(session.deep.length===10||session.base.length===4)session.at??=new Date().toISOString()
+  localStorage.setItem(key,JSON.stringify(session))
+  archiveResult(localStorage,key,session)
+  document.querySelector('#status').textContent=''
+ }
  catch{document.querySelector('#status').textContent='Storage unavailable. Keep this tab open to retain progress.'}
 }
 function action(label,fn,primary=true){
@@ -94,7 +103,21 @@ function feedback(q,a){
   '<p>'+q.why+'</p>'
 }
 function restart(){
- action('New session',()=>{if(confirm('Replace this saved session and start again?')){session=empty();save();render()}},false)
+ task.insertAdjacentHTML('beforeend','<p><a href="/dashboard/?view=history">Mastery history →</a></p>')
+ action('New session',()=>{
+  if(!confirm('Keep this result in mastery history and start a new session?'))return
+  try{
+   archiveResult(localStorage,key,session)
+   const saved=JSON.parse(localStorage.getItem(key))
+   if(saved?.id&&saved.id!==session.id)throw Error()
+   localStorage.removeItem(key)
+  }catch{
+   document.querySelector('#status').textContent='Could not safely archive this session. Check other tabs and available storage.'
+   return
+  }
+  session=empty()
+  render()
+ },false)
 }
 function render(){
  const {base,deep,started}=session
