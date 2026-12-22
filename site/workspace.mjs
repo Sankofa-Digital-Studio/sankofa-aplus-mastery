@@ -231,8 +231,9 @@ function home(core,m){
   if(!hardware)studio.querySelector('div').insertAdjacentHTML('afterend','<a href="/diagnosis/?core=2&domain=1" style="margin-top:8px;background:#103139;color:white;text-align:center">One clue changes · Operating Systems →</a>')
   const side=document.createElement('section')
   side.className='home-links'
-  side.innerHTML='<h2>My study tools</h2>'
+  side.innerHTML='<h2>My study tools</h2><a href="/dashboard/">Learner dashboard <span>Both cores ›</span></a>'
   for(const a of one('#destinations nav').children){
+    if(a.pathname==='/dashboard/')continue
     const copy=a.cloneNode(true)
     const number=copy.hash==='#corrections'?m.corrections.filter(x=>!x.verified).length:0
     const end=document.createElement('span')

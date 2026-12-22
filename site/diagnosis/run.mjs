@@ -1,8 +1,8 @@
 import {ConfidenceCheck,OneClueChanges} from '../vendor/learning/index.mjs'
-import {isCoreTwo,names,topic,lesson,facts,change,levels,pair,retry,diagnostic,correct,nextStep,report,restore} from './cases.mjs'
+import {key,isCoreTwo,names,topic,lesson,facts,change,levels,pair,retry,diagnostic,correct,nextStep,report,restore} from './cases.mjs'
 const task=document.querySelector('#task'),context=document.querySelector('#context')
 const reviewUrl=isCoreTwo?'/#lessons?domain=1202-'+lesson:'/core-1/0'+lesson+'/index.html'
-const key=isCoreTwo?'sankofa.aplus.1202.diagnostic.'+lesson+'.v1':lesson===1?'sankofa.aplus.usb.v1':'sankofa.aplus.diagnostic.'+lesson+'.v1'
+
 const select=document.querySelector('#lesson')
 if(isCoreTwo)select.setAttribute("aria-label","Choose Core 2 domain")
 names.forEach((name,i)=>select.add(new Option('0'+(i+1)+' · '+name,i+1,false,i+1===lesson)))

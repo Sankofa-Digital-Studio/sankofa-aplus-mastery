@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Learner dashboard · Sankofa A+</title>
+<link rel="icon" href="/mark.svg">
+<link rel="stylesheet" href="/vendor/learning/dashboard.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f7f5;color:#103139;font:16px/1.48 system-ui}header{background:#103139;color:#ffca72}
+nav,main{max-width:1080px;margin:auto;padding:16px}nav{display:flex;justify-content:space-between;align-items:center}nav a{color:white}a{color:#006358;font-weight:650}h1{font-size:clamp(1.6rem,4vw,2rem);letter-spacing:-.04em;margin:0}p{margin:6px 0 12px}
+#note,footer{font-size:.89rem;color:#36595b}footer{margin:18px 0}
+#practice{max-width:680px;background:white;border:1px solid #cbddda;border-radius:18px;padding:18px;margin:12px auto}
+#practice h2{margin-top:12px}#practice label{display:block;font-weight:700;margin-top:16px}textarea{display:block;width:100%;font:inherit;color:inherit;padding:9px;border:1px solid #6c9090;border-radius:9px;margin:6px 0}
+button{cursor:pointer;font:inherit;min-height:44px;border:0;background:#ffc66b;font-weight:700;border-radius:10px;padding:8px 14px;color:#103139}
+#practice output{display:block;padding:10px;background:#e3f6ef;margin:6px 0}#practice output:empty{display:none}
+#case{background:#10373e;color:white;padding:14px;border-radius:12px}#practice a{display:inline-block;padding:10px 0}
+@media(max-width:500px){main{padding:12px}.sk-learn .sk-filter button{flex:1;padding:0 7px}}
+</style></head>
+<body><header><nav><strong>A+ · Sankofa Mastery</strong><a href="/#overview">Home</a></nav></header>
+<main><h1>Learner dashboard</h1>
+<p id="note">Core 1 + Core 2 · Saved on this browser and site only. Finished cases and diagnostics count separately. Partial answers stay hidden until submission.</p>
+<p id="notice" role="status"></p><div id="view"></div>
+<footer>These are practice results, not an exam prediction. A short sample cannot establish mastery. Free Professor Messer V15 videos open in a new tab and require internet. <a href="/#lessons">Browse lessons</a></footer></main>
+<script type="module" src="./app.mjs"></script></body></html>

@@ -1,1 +1,1 @@
-self.release={id:'15-dev',notes:'Core 2 now has One clue changes in all four domains. Pick a domain from Home, Lessons or Practice. Get all three case decisions right to skip the retry and unlock ten questions across six levels. Your answers save separately in this browser. Confidence never costs marks.'}
+self.release={id:'16-dev',notes:'Open Learner dashboard from Home or More to compare your saved Core 1 and Core 2 decisions, choose a revision priority and practise with fresh examples and free V15 videos.'}

@@ -194,6 +194,7 @@ function render({focus=false}={}) {
   $('#nav').innerHTML=Object.entries(views).map(([key,[label]])=>'<a href="#'+key+'"'+(activeView===key?' aria-current="page"':'')+'>'+icon(key)+label+'</a>').join('');
   const extra=$('#destinations nav')
   extra.replaceChildren(...Array.from($('#nav').children).slice(4))
+  extra.insertAdjacentHTML('beforeend','<a href="/dashboard/">Learner dashboard</a>')
   $('#more').classList.toggle('current',!!extra.querySelector('[aria-current]'))
   $('#cores').innerHTML=Object.entries(cores).map(([key,c])=>action('core',c.name+' <small>220-'+key+'</small>','data-id="'+key+'" aria-pressed="'+(core===key)+'"')).join('');
   $('#objectives').href=cores[core].pdf;
