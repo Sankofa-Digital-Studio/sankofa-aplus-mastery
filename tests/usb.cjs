@@ -17,19 +17,32 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict')
  await p.locator('.sk-confidence label').last().click()
  await p.locator('button.go').click()
  }
+ await p.locator('button.go').click()
+ assert(await p.locator('input:invalid').count()>0)
  await answer(0)
  await snap('case')
  await answer(1);await answer(2)
  await p.getByText('Start 10-question diagnostic').click()
  const keys=[1,0,2,0,1,2,1,0,[1,3,0],[2,0,1]]
  for(const [i,k] of keys.entries()){
- if(i===4)await p.reload()
+ if(i===4){
+  await p.evaluate(()=>{
+   const key='sankofa.aplus.usb.v1',saved=JSON.parse(localStorage.getItem(key))
+   saved.deep.push(null)
+   localStorage.setItem(key,JSON.stringify(saved))
+  })
+  await p.reload()
+  await p.getByText(/QUESTION 5 .*10/).waitFor()
+ }
  if(i===8)await snap('plan')
  await answer(width===390&&i===6?0:k)
  }
  await p.getByText('Your six levels').waitFor()
  assert((await p.innerText('aside')).includes((width===390?'9':'10')+' / 10'))
- await p.locator('summary').nth(4).click()
+ if(width===390){
+  await p.getByText('Compare with',{exact:true}).waitFor()
+  assert((await p.innerText('details[open]')).includes('The cable also changed')|| (await p.innerText('details[open]')).includes('the cable also changed'))
+ }else await p.locator('summary').nth(4).click()
  await snap('result')
  await p.evaluate(()=>localStorage.removeItem('sankofa.aplus.usb.v1'))
  await p.reload()

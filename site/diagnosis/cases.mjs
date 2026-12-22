@@ -31,7 +31,33 @@ export function nextStep(answers){
 }
 export function report(answers){
  return levels.map((label,i)=>{
-  const rows=diagnostic.flatMap((q,j)=>q.level===i+1?[{...q,pass:correct(q,answers[j]),confidence:answers[j]?.confidence}]:[])
+  const rows=diagnostic.flatMap((q,j)=>q.level===i+1?[{...q,answer:answers[j]?.answer,pass:correct(q,answers[j]),confidence:answers[j]?.confidence}]:[])
   return {label,rows,score:rows.filter(r=>r.pass).length}
  })
+}
+
+function valid(q,row){
+ if(!row||![0,1,2].includes(row.confidence))return false
+ const a=row.answer
+ const inside=i=>Number.isInteger(i)&&i>=0&&i<q.options.length
+ return Array.isArray(q.key)
+  ? Array.isArray(a)&&a.length===q.key.length&&new Set(a).size===a.length&&a.every(inside)
+  : inside(a)
+}
+export function restore(saved){
+ const base=[],deep=[]
+ for(const q of pair){
+  const row=saved?.base?.[base.length]
+  if(!valid(q,row))break
+  base.push(row)
+ }
+ const phase=nextStep(base)
+ if(phase==='retry'&&valid(retry,saved.base[3]))base.push(saved.base[3])
+ const started=phase==='diagnostic'&&saved.started===true
+ if(started)for(const q of diagnostic){
+  const row=saved.deep?.[deep.length]
+  if(!valid(q,row))break
+  deep.push(row)
+ }
+ return {base,started,deep}
 }

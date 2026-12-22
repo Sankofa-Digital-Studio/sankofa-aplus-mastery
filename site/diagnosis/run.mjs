@@ -1,12 +1,15 @@
 import {ConfidenceCheck,OneClueChanges} from '../sankofa-learning/index.mjs'
-import {facts,change,levels,pair,retry,diagnostic,correct,nextStep,report} from './cases.mjs'
+import {facts,change,levels,pair,retry,diagnostic,correct,nextStep,report,restore} from './cases.mjs'
 const task=document.querySelector('#task'),context=document.querySelector('#context')
 const key='sankofa.aplus.usb.v1'
 const empty=()=>({base:[],deep:[],started:false})
 let session=empty()
 try{
  const saved=JSON.parse(localStorage.getItem(key))
- if(Array.isArray(saved?.base)&&Array.isArray(saved.deep))session=saved
+ session=restore(saved)
+ if(saved&&(saved.base?.length!==session.base.length||saved.deep?.length!==session.deep.length)){
+  document.querySelector('#status').textContent='Some saved answers were incomplete. Continue from the first unanswered step.'
+ }
 }catch{}
 function save(){
  try{localStorage.setItem(key,JSON.stringify(session))}
@@ -73,10 +76,16 @@ function ask(q,commit){
   render()
  }
 }
+function describe(q,answer){
+ return [answer].flat().map(i=>q.options[i]).join(' → ')
+}
 function feedback(q,a){
  const ok=q.pass??correct(q,a)
  const note=ok?(a.confidence===0?'Correct despite uncertainty. Explain it in your own words.':'Correct.'):(a.confidence===2?'Review first. You felt very sure.':'Review this step.')
- return '<p><b>'+q.skill+' · '+note+'</b><br>'+q.why+'</p>'
+ return '<p><b>'+q.skill+' · '+note+'</b></p><p>'+q.prompt+'</p>'+
+  '<p><strong>Your response</strong><br>'+describe(q,a.answer)+'</p>'+
+  (ok?'':'<p><strong>Compare with</strong><br>'+describe(q,q.key)+'</p>')+
+  '<p>'+q.why+'</p>'
 }
 function restart(){
  action('New session',()=>{if(confirm('Replace this saved session and start again?')){session=empty();save();render()}},false)
@@ -100,6 +109,7 @@ function render(){
    show('DIAGNOSTIC COMPLETE',rows.reduce((s,r)=>s+r.score,0)+' / 10 · USB troubleshooting','Initial case 100% · Each level samples one or two tasks. This is a snapshot of your skills.')
    task.innerHTML='<h2>Your six levels</h2><p>'+(gaps.length?'Focus on '+gaps[0].skill.toLowerCase()+'. '+gaps[0].why:'All ten checks passed. Try the same reasoning on a different topic.')+'</p>'+
     rows.map((r,i)=>'<details name="level"><summary>L'+(i+1)+' · '+r.label+' — '+r.score+' / '+r.rows.length+'</summary>'+r.rows.map(q=>feedback(q,q)).join('')+'</details>').join('')
+   if(gaps.length)task.querySelectorAll('details')[gaps[0].level-1].open=true
    task.insertAdjacentHTML('beforeend','<p><a href="/#lessons">Explore lessons →</a></p>')
    restart()
   }
@@ -110,7 +120,8 @@ function render(){
  }else{
   const score=pair.filter((q,i)=>correct(q,base[i])).length
   show('ORIGINAL RESULT',score+' / 3 · Case review','The transfer question is recorded separately.')
-  context.insertAdjacentHTML('beforeend',pair.map((q,i)=>feedback(q,base[i])).join(''))
+  context.insertAdjacentHTML('beforeend',pair.map((q,i)=>
+   '<details name="case"><summary>'+q.skill+' · '+(correct(q,base[i])?'Correct':'Review')+'</summary>'+feedback(q,base[i])+'</details>').join(''))
   if(phase==='retry')ask(retry,a=>base.push(a))
   else{
    task.innerHTML='<h2>Transfer check</h2>'+feedback(retry,base[3])+'<a href="/#lessons">Review the lesson →</a>'
