@@ -46,6 +46,24 @@ export function archiveResult(storage,key,session){
  const next=unique([...existing,{key,session}])
  if(!same(existing,next))storage.setItem(archive,json(next))
 }
+const practiceKey='sankofa.aplus.adaptive.v1'
+function uniquePractice(rows){
+ check(Array.isArray(rows))
+ const all=new Map()
+ for(const {uid,topic,at,id,answer,confidence,offset} of rows){
+  check(uuid(uid)&&Number.isInteger(topic)&&cases[topic]&&typeof id==='string'&&
+   /^[0-9]-[0-5]$/.test(id)&&Number(id[0])===topic&&Number.isSafeInteger(at)&&at>0&&at<=8640000000000000&&
+   [0,1,2].includes(answer)&&[0,1,2].includes(confidence)&&[0,1,3,7,14].includes(offset))
+  const event={uid,topic,at,id,answer,confidence,offset}
+  if(all.has(uid))check(same(event,all.get(uid)))
+  all.set(uid,event)
+ }
+ return [...all.values()].sort((a,b)=>a.at-b.at)
+}
+export function savePractice(storage,event){
+ const items=uniquePractice([...read(storage,practiceKey,[]),event])
+ storage.setItem(practiceKey,json(items))
+}
 export function snapshot(storage){
  const active={},all=read(storage,archive,[])
  check(Array.isArray(all))
@@ -57,7 +75,7 @@ export function snapshot(storage){
   active[key]=s
   if(finished(s))all.push({key,session:s})
  }
- return {format,version:1,study:browserRepository(storage).load(),active,history:unique(all)}
+ return {format,version:1,practice:uniquePractice(read(storage,practiceKey,[])),study:browserRepository(storage).load(),active,history:unique(all)}
 }
 export function historyRows(history){
  return history.map(({key,session:s})=>{
@@ -82,7 +100,7 @@ function validate(file){
   active[key]=s
   if(finished(s))all.push({key,session:s})
  }
- return {study:parseState(json(file.study)),active,history:unique(all)}
+ return {practice:uniquePractice(file.practice??[]),study:parseState(json(file.study)),active,history:unique(all)}
 }
 function advances(current,incoming){
  return current.id&&current.id===incoming.id&&current.base.every((r,i)=>same(r,incoming.base[i]))&&
@@ -103,14 +121,15 @@ export function planImport(storage,file){
   }else if(!finished(next))kept++
  }
  const drafts=Object.keys(incoming.study.drafts).filter(k=>local.study.drafts[k]&&!same(local.study.drafts[k],incoming.study.drafts[k])).length
+ const practice=uniquePractice([...local.practice,...(incoming.practice||[])])
  const count=history.length-local.history.length
- const summary=count+' new completed sessions · '+updated+' topic updates · '+(study.events.length-local.study.events.length)+' new study records · '+Object.keys(incoming.study.drafts).length+' incoming study drafts. '+(kept+drafts?'Local work takes priority. '+(kept+drafts)+' conflicting incoming drafts will be skipped.':'Duplicate records are skipped.')
- return {summary,before:json(local),active,study,history}
+ const summary=count+' new completed sessions · '+(practice.length-local.practice.length)+' new practice answers · '+updated+' topic updates · '+(study.events.length-local.study.events.length)+' new study records · '+Object.keys(incoming.study.drafts).length+' incoming study drafts. '+(kept+drafts?'Local work takes priority. '+(kept+drafts)+' conflicting incoming drafts will be skipped.':'Duplicate records are skipped.')
+ return {summary,before:json(local),active,study,history,practice}
 }
 export function applyImport(storage,file,preview){
  const plan=planImport(storage,file)
  check(plan.before===preview.before)
- const entries=[[archive,plan.history],[studyKey,plan.study],...Object.entries(plan.active)]
+ const entries=[[practiceKey,plan.practice],[archive,plan.history],[studyKey,plan.study],...Object.entries(plan.active)]
  const undo=[]
  try{
   for(const [k,v] of entries){

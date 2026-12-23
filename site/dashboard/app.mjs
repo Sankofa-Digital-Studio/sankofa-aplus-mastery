@@ -1,3 +1,4 @@
+import {review,queue} from './review.mjs'
 import {MasteryHistory,ProgressPortability} from '../vendor/learning/progress.mjs'
 import {snapshot,historyRows,planImport,applyImport} from './records.mjs'
 import {LearnerDashboard} from '../vendor/learning/dashboard.mjs'
@@ -83,7 +84,7 @@ function practice(i,t){
 }
 const index=Number(new URLSearchParams(location.search).get('practice'))-1
 const mode=new URLSearchParams(location.search).get('view')
-document.querySelectorAll('.pages a')[mode==='history'?1:mode==='move'?2:0].setAttribute('aria-current','page')
+document.querySelectorAll('.pages a')[mode==='history'?1:mode==='move'?2:mode==='adaptive'?3:0].setAttribute('aria-current','page')
 function render(){
  notice.textContent=''
  if(mode==='history'){
@@ -95,7 +96,7 @@ function render(){
  if(mode==='move'){
   document.querySelector('#note').textContent='Manual transfer between devices or site addresses. No account required. Close other study tabs before importing.'
   view.replaceChildren(ProgressPortability({
-   description:'Includes both cores’ diagnostic sessions, history, study events, notes and quiz drafts. Excludes profile settings and standalone workbook files. This file is not encrypted. Only import your own backups.',
+   description:'Includes adaptive answers, retention dates, both cores’ diagnostic sessions, history, study events, notes and quiz drafts. Excludes profile settings and standalone workbook files. This file is not encrypted. Only import your own backups.',
    filename:'sankofa-aplus-'+new Date().toISOString().slice(0,10)+'.json',
    download:()=>snapshot(localStorage),
    preview:file=>planImport(localStorage,file),
@@ -106,6 +107,14 @@ function render(){
  let history=[]
  try{history=snapshot(localStorage).history}catch{notice.textContent='History unavailable. Showing current sessions only.'}
  const topics=drills.map((_,i)=>readTopic(i,history))
+ try{
+  const due=queue(snapshot(localStorage)).filter(r=>r.due).length
+  document.querySelector('#adaptive-link').textContent=due?'Review due · '+due:'Adaptive practice'
+  if(mode==='adaptive'){
+   document.querySelector('#note').textContent='Checks are due 1, 3, 7 and 14 days after your first completed session or adaptive answer. Return here to check what’s due. Missed dates are spaced at least a day apart.'
+   return review(view,topics,Number(new URLSearchParams(location.search).get('topic'))-1)
+  }
+ }catch{notice.textContent='Practice records unavailable. Check browser storage.'}
  if(Number.isInteger(index)&&topics[index])return practice(index,topics[index])
  const interrupted=topics.filter(t=>t.pending&&!t.observations.length)
  if(interrupted.length&&!notice.textContent)notice.textContent='Unfinished cases excluded from scores · '+interrupted.map(t=>t.name).join(', ')

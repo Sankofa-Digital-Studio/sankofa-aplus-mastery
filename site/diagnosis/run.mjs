@@ -103,7 +103,7 @@ function feedback(q,a){
   '<p>'+q.why+'</p>'
 }
 function restart(){
- task.insertAdjacentHTML('beforeend','<p><a href="/dashboard/?view=history">Mastery history →</a></p>')
+ task.insertAdjacentHTML('beforeend','<p><a href="/dashboard/?view=adaptive&topic='+(isCoreTwo?lesson+6:lesson)+'">Adaptive practice →</a></p><p><a href="/dashboard/?view=history">Mastery history →</a></p>')
  action('New session',()=>{
   if(!confirm('Keep this result in mastery history and start a new session?'))return
   try{

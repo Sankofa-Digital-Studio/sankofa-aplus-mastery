@@ -18,10 +18,21 @@ button{cursor:pointer;font:inherit;min-height:44px;border:0;background:#ffc66b;f
 .pages a{border-bottom:3px solid transparent;padding:10px 5px;min-height:44px;text-decoration:none;font-size:.94rem}
 .pages [aria-current]{border-color:#08645c;color:#103139}
 @media(max-width:410px){.pages a{font-size:.84rem;padding-inline:3px}}
-</style></head>
+.pages{display:grid;grid-template-columns:repeat(4,1fr);text-align:center}
+.review-panel{max-width:680px;margin-inline:auto}
+.review-panel select{width:100%;background:#10373e;color:white;padding:12px;border-radius:10px;font:inherit;margin-bottom:14px}
+.review-panel h2{font-size:1.25rem;margin:12px 0}
+.review-panel button{margin-inline:0}
+.review-panel a{display:inline-block;padding:10px}
+@media(max-width:650px){.pages{grid-template-columns:1fr 1fr;gap:2px}}
+.review-panel .sk-adapt input[type=radio]{width:18px;height:18px;flex:none;margin:0 4px 0 0}
+.review-panel .sk-confidence label{overflow-wrap:normal;text-align:center;padding:4px;font-size:.83rem;min-width:min-content}
+.review-panel .sk-adapt{overflow-wrap:normal}
+</style>
+<link rel="stylesheet" href="/vendor/learning/controls.css"><link rel="stylesheet" href="/vendor/learning/adaptive.css"></head>
 <body><header><nav><strong>A+ · Sankofa Mastery</strong><a href="/#overview">Home</a></nav></header>
 <main><h1>Learner dashboard</h1>
-<div class="pages"><a href="/dashboard/">Overview</a><a href="?view=history">Mastery history</a><a href="?view=move">Move progress</a></div><p id="note">Core 1 + Core 2 · Saved on this browser and site only. Scores use the most recent completed case and full diagnostic for each topic. Partial answers stay hidden until submission.</p>
+<div class="pages"><a href="/dashboard/">Overview</a><a href="?view=history">Mastery history</a><a href="?view=move">Move progress</a><a href="?view=adaptive" id="adaptive-link">Adaptive practice</a></div><p id="note">Core 1 + Core 2 · Saved on this browser and site only. Scores use the most recent completed case and full diagnostic for each topic. Partial answers stay hidden until submission.</p>
 <p id="notice" role="status"></p><div id="view"></div>
 <footer>These are practice results, not an exam prediction. A short sample cannot establish mastery. Free Professor Messer V15 videos open in a new tab and require internet. <a href="/#lessons">Browse lessons</a></footer></main>
 <script type="module" src="./app.mjs"></script></body></html>

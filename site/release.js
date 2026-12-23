@@ -1,1 +1,1 @@
-self.release={id:'17-dev',notes:'Completed diagnostic sessions are now kept in Mastery history. Use Move progress on the learner dashboard to save a private file and merge it on another device or deployment.'}
+self.release={id:'18-dev',notes:'Your learner dashboard now adapts questions across both cores and tracks follow-up checks on days 1, 3, 7 and 14. Move progress carries these answers and dates with you.'}
