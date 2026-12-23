@@ -28,11 +28,22 @@ button{cursor:pointer;font:inherit;min-height:44px;border:0;background:#ffc66b;f
 .review-panel .sk-adapt input[type=radio]{width:18px;height:18px;flex:none;margin:0 4px 0 0}
 .review-panel .sk-confidence label{overflow-wrap:normal;text-align:center;padding:4px;font-size:.83rem;min-width:min-content}
 .review-panel .sk-adapt{overflow-wrap:normal}
-</style>
+.pages{grid-template-columns:repeat(5,1fr)}
+.bench-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0}
+.bench-top label{font-weight:750;font-size:1.17rem}
+#ticket{font:inherit;min-width:0;max-width:100%;flex:1 1 220px;background:#fff;color:#103139;border:1px solid #8aaea7;padding:10px;min-height:46px;border-radius:10px}
+#bench-count{font-size:.9rem;font-weight:600;color:#135f56}
+.bench-log{background:white;border:1px solid #c8dad7;padding:12px 16px;border-radius:16px}
+.bench-log h2{font-size:1.1rem;margin:0 0 8px}.bench-log summary{padding:12px 0;font-weight:650;cursor:pointer}
+.bench-log details{border-top:1px solid #dce6e4}
+@media(max-width:720px){.pages{grid-template-columns:repeat(3,minmax(0,1fr))}.pages a{font-size:.83rem;padding:8px 1px;display:grid;place-items:center}#bench-link{grid-column:span 2}.bench-top{gap:5px}.bench-top label{width:100%}}
+.bench-summary{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;background:#d9f3ea;border-radius:12px;padding:8px 14px}
+.bench-summary a{margin-left:auto;display:flex;align-items:center;min-height:44px}
+</style><link rel="stylesheet" href="/vendor/learning/workbench.css">
 <link rel="stylesheet" href="/vendor/learning/controls.css"><link rel="stylesheet" href="/vendor/learning/adaptive.css"></head>
 <body><header><nav><strong>A+ · Sankofa Mastery</strong><a href="/#overview">Home</a></nav></header>
 <main><h1>Learner dashboard</h1>
-<div class="pages"><a href="/dashboard/">Overview</a><a href="?view=history">Mastery history</a><a href="?view=move">Move progress</a><a href="?view=adaptive" id="adaptive-link">Adaptive practice</a></div><p id="note">Core 1 + Core 2 · Saved on this browser and site only. Scores use the most recent completed case and full diagnostic for each topic. Partial answers stay hidden until submission.</p>
+<div class="pages"><a href="/dashboard/">Overview</a><a href="?view=history">Mastery history</a><a href="?view=move">Move progress</a><a href="?view=adaptive" id="adaptive-link">Adaptive practice</a><a id="bench-link" href="?view=bench">Workbench</a></div><p id="note">Core 1 + Core 2 · Saved on this browser and site only. Scores use the most recent completed case and full diagnostic for each topic. Partial answers stay hidden until submission.</p>
 <p id="notice" role="status"></p><div id="view"></div>
 <footer>These are practice results, not an exam prediction. A short sample cannot establish mastery. Free Professor Messer V15 videos open in a new tab and require internet. <a href="/#lessons">Browse lessons</a></footer></main>
 <script type="module" src="./app.mjs"></script></body></html>

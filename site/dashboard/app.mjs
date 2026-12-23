@@ -1,3 +1,4 @@
+import {workbench,workbenchSummary} from './workbench.mjs'
 import {review,queue} from './review.mjs'
 import {MasteryHistory,ProgressPortability} from '../vendor/learning/progress.mjs'
 import {snapshot,historyRows,planImport,applyImport} from './records.mjs'
@@ -84,9 +85,14 @@ function practice(i,t){
 }
 const index=Number(new URLSearchParams(location.search).get('practice'))-1
 const mode=new URLSearchParams(location.search).get('view')
-document.querySelectorAll('.pages a')[mode==='history'?1:mode==='move'?2:mode==='adaptive'?3:0].setAttribute('aria-current','page')
+document.querySelectorAll('.pages a')[mode==='history'?1:mode==='move'?2:mode==='adaptive'?3:mode==='bench'?4:0].setAttribute('aria-current','page')
 function render(){
  notice.textContent=''
+ if(mode==='bench'){
+  document.querySelector('#note').textContent='Simulated service desk · Choose a ticket. Your first test counts, but you can gather more evidence. No real device settings change.'
+  try{workbench(view)}catch{notice.textContent='Cannot load saved tickets. Check browser storage.'}
+  return
+ }
  if(mode==='history'){
   document.querySelector('#note').textContent='Compare completed sessions by topic. Diagnostic scores compare the last two full tests. Transfer checks stay separate. L1 recall · L2 explain · L3 apply · L4 analyse · L5 evaluate · L6 design.'
   try{view.replaceChildren(MasteryHistory({attempts:historyRows(snapshot(localStorage).history),levels}))}
@@ -96,7 +102,7 @@ function render(){
  if(mode==='move'){
   document.querySelector('#note').textContent='Manual transfer between devices or site addresses. No account required. Close other study tabs before importing.'
   view.replaceChildren(ProgressPortability({
-   description:'Includes adaptive answers, retention dates, both cores’ diagnostic sessions, history, study events, notes and quiz drafts. Excludes profile settings and standalone workbook files. This file is not encrypted. Only import your own backups.',
+   description:'Includes workbench tickets, adaptive answers, retention dates, both cores’ diagnostic sessions, history, study events, notes and quiz drafts. Excludes profile settings and standalone workbook files. This file is not encrypted. Only import your own backups.',
    filename:'sankofa-aplus-'+new Date().toISOString().slice(0,10)+'.json',
    download:()=>snapshot(localStorage),
    preview:file=>planImport(localStorage,file),
@@ -119,6 +125,10 @@ function render(){
  const interrupted=topics.filter(t=>t.pending&&!t.observations.length)
  if(interrupted.length&&!notice.textContent)notice.textContent='Unfinished cases excluded from scores · '+interrupted.map(t=>t.name).join(', ')
  view.replaceChildren(LearnerDashboard({topics,levels,guide}))
+ try{
+  const rows=snapshot(localStorage).bench
+  if(rows.length)view.prepend(workbenchSummary(rows))
+ }catch{notice.textContent='Workbench progress could not be read.'}
 }
 render()
 if(index===-1){

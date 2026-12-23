@@ -1,1 +1,1 @@
-self.release={id:'18-dev',notes:'Your learner dashboard now adapts questions across both cores and tracks follow-up checks on days 1, 3, 7 and 14. Move progress carries these answers and dates with you.'}
+self.release={id:'19-dev',notes:'Open Workbench from the learner dashboard to investigate ten support tickets across both cores. Run tests, diagnose, repair and verify. Your ticket history and unfinished work travel with Move progress.'}

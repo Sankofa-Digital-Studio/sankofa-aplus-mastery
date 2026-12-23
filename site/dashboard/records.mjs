@@ -64,6 +64,27 @@ export function savePractice(storage,event){
  const items=uniquePractice([...read(storage,practiceKey,[]),event])
  storage.setItem(practiceKey,json(items))
 }
+const benchKey='sankofa.aplus.workbench.v1'
+function mergeBench(rows){
+ check(Array.isArray(rows))
+ const existing=new Map()
+ for(const {uid,topic,at,answers} of rows){
+  check(uuid(uid)&&Number.isInteger(topic)&&cases[topic]&&Array.isArray(answers)&&answers.length>0&&answers.length<=4&&
+   answers.every(n=>Number.isInteger(n)&&n>=0&&n<3)&&Number.isSafeInteger(at)&&at>0&&at<=8640000000000000)
+  const old=existing.get(uid)
+  if(old){
+   check(old.topic===topic&&old.answers.slice(0,answers.length).every((n,i)=>answers[i]===n))
+   if(old.answers.length>=answers.length)continue
+  }
+  existing.set(uid,{uid,topic,at,answers})
+ }
+ return [...existing.values()].sort((a,b)=>a.at-b.at)
+}
+export function saveBench(storage,row){
+ const rows=mergeBench([...read(storage,benchKey,[]),row])
+ storage.setItem(benchKey,json(rows))
+}
+
 export function snapshot(storage){
  const active={},all=read(storage,archive,[])
  check(Array.isArray(all))
@@ -75,7 +96,7 @@ export function snapshot(storage){
   active[key]=s
   if(finished(s))all.push({key,session:s})
  }
- return {format,version:1,practice:uniquePractice(read(storage,practiceKey,[])),study:browserRepository(storage).load(),active,history:unique(all)}
+ return {format,version:1,bench:mergeBench(read(storage,benchKey,[])),practice:uniquePractice(read(storage,practiceKey,[])),study:browserRepository(storage).load(),active,history:unique(all)}
 }
 export function historyRows(history){
  return history.map(({key,session:s})=>{
@@ -100,7 +121,7 @@ function validate(file){
   active[key]=s
   if(finished(s))all.push({key,session:s})
  }
- return {practice:uniquePractice(file.practice??[]),study:parseState(json(file.study)),active,history:unique(all)}
+ return {bench:mergeBench(file.bench??[]),practice:uniquePractice(file.practice??[]),study:parseState(json(file.study)),active,history:unique(all)}
 }
 function advances(current,incoming){
  return current.id&&current.id===incoming.id&&current.base.every((r,i)=>same(r,incoming.base[i]))&&
@@ -122,14 +143,15 @@ export function planImport(storage,file){
  }
  const drafts=Object.keys(incoming.study.drafts).filter(k=>local.study.drafts[k]&&!same(local.study.drafts[k],incoming.study.drafts[k])).length
  const practice=uniquePractice([...local.practice,...(incoming.practice||[])])
+ const bench=mergeBench([...local.bench,...(incoming.bench||[])])
  const count=history.length-local.history.length
- const summary=count+' new completed sessions · '+(practice.length-local.practice.length)+' new practice answers · '+updated+' topic updates · '+(study.events.length-local.study.events.length)+' new study records · '+Object.keys(incoming.study.drafts).length+' incoming study drafts. '+(kept+drafts?'Local work takes priority. '+(kept+drafts)+' conflicting incoming drafts will be skipped.':'Duplicate records are skipped.')
- return {summary,before:json(local),active,study,history,practice}
+ const summary=count+' new completed sessions · '+(bench.length-local.bench.length)+' new tickets · '+(practice.length-local.practice.length)+' new practice answers · '+updated+' topic updates · '+(study.events.length-local.study.events.length)+' new study records · '+Object.keys(incoming.study.drafts).length+' incoming study drafts. '+(kept+drafts?'Local work takes priority. '+(kept+drafts)+' conflicting incoming drafts will be skipped.':'Duplicate records are skipped.')
+ return {summary,before:json(local),active,study,history,practice,bench}
 }
 export function applyImport(storage,file,preview){
  const plan=planImport(storage,file)
  check(plan.before===preview.before)
- const entries=[[practiceKey,plan.practice],[archive,plan.history],[studyKey,plan.study],...Object.entries(plan.active)]
+ const entries=[[benchKey,plan.bench],[practiceKey,plan.practice],[archive,plan.history],[studyKey,plan.study],...Object.entries(plan.active)]
  const undo=[]
  try{
   for(const [k,v] of entries){
