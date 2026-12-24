@@ -1,12 +1,46 @@
 (()=>{
-const $=id=>document.getElementById(id), key='l6-'+location.pathname.split('/').pop()
+const $=id=>document.getElementById(id), key='l6-'+(location.pathname.split('/').pop()||'index.html')
 function warn(){$('storage').textContent='Storage unavailable. Print your work before leaving.'}
 function read(k){try{return JSON.parse(localStorage.getItem(k))||{}}catch{warn();return {}}}
 function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{warn()}}
 const state=read(key)
+if(key==='l6-index.html'){
+ const legacy=read('l6-')
+ for(const id of ['guess',...Array.from({length:10},(_,i)=>'note'+(i+1))])if(state[id]===undefined&&legacy[id])state[id]=legacy[id]
+}
+if($('guess6')&&state.guess){
+ const prior=document.createElement('p');prior.textContent='Previous printer prediction: '+state.guess;$('guess6').after(prior)
+}
+for(const i of [1,8])if($('check'+i)){
+ const feedback=$('response'+i),answer=$('note'+i)
+ $('check'+i).onclick=()=>{
+  feedback.textContent=!answer.value.trim()?'Write your own comparison first.':i===1?
+   'A local receipt can travel from the desk through the switch to the printer. A remote order must also pass a gateway and the provider. Mark the first point where your paths differ.':
+   '128 + 32 + 8 = 168. With the same first three octets, /24 puts both hosts together. A /26 has blocks of 64. The endings 60 and 70 fall in 0–63 and 64–127. A route is needed between them.'
+ }
+ answer.addEventListener('input',()=>feedback.textContent='')
+}
+if($('retry6')){
+ const guess=read('l6-index.html').guess6
+ $('opening').textContent=guess?'Opening prediction: '+guess:'No opening prediction saved. What evidence would suggest a connection problem?'
+ const choice=$('decision6'),msg=$('feedback6')
+ choice.value=state.choice6||''
+ function check(){
+  if(!choice.value||!$('reason6').value.trim()){msg.textContent='Explain the evidence and select an action first.';return}
+  msg.textContent=choice.value==='format'?'Correct. Confirm the required format, then request acknowledgement of an approved test file. This is separate from your 30 marks.':'Reconsider. The file reached the supplier within the deadline. Which requirement failed after delivery?'
+  state.checked6=true;save(key,state)
+ }
+ function reset(){state.choice6=choice.value;state.checked6=false;msg.textContent='';save(key,state)}
+ choice.onchange=reset;$('reason6').addEventListener('input',reset)
+ $('retry6').onclick=check
+ addEventListener('DOMContentLoaded',()=>{if(state.checked6)check()})
+}
 for(const t of document.querySelectorAll('textarea')){
  t.value=state[t.id]||''
- t.oninput=()=>{state[t.id]=t.value;save(key,state);t.setCustomValidity('')}
+ t.oninput=()=>{state[t.id]=t.value;save(key,state);document.querySelectorAll('textarea').forEach(x=>x.setCustomValidity(''))}
+}
+if($('handover6')&&state.handover){
+ const prior=document.createElement('p');prior.textContent='Earlier staff-only ordering case · saved handover: '+state.handover;$('handover6').after(prior)
 }
 const f=document.querySelector('form')
 if(f){
@@ -34,6 +68,12 @@ if(f){
  f.onsubmit=e=>{
   e.preventDefault()
   for(const t of f.querySelectorAll('textarea'))if(t.value.trim().length<12){t.setCustomValidity('Give a clue and a reason in at least 12 characters.');t.reportValidity();return}
+  const seen=new Set()
+  for(const t of f.querySelectorAll('textarea')){
+   const reason=t.value.toLowerCase().replace(/[^a-z0-9]+/g,'')
+   if(seen.has(reason)||new Set(reason).size<3){t.setCustomValidity('Give the specific evidence for this ticket in your own words.');t.reportValidity();return}
+   seen.add(reason)
+  }
   mark(true)
  }
  if(state.marked)mark(false)
