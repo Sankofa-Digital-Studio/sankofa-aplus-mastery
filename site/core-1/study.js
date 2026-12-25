@@ -44,17 +44,17 @@ if(topic){
   const query=topic.value.toLowerCase().trim();
   let count=0;
   articles.forEach((el,i)=>{
-   const matches=(el.textContent.toLowerCase()+' '+tags[i]).includes(query);
+   const matches=(el.textContent.toLowerCase()+' '+(tags[i]||'')).includes(query);
    const actions=[...el.querySelectorAll('nav a')];
    for(const a of actions){
     const target=a.getAttribute('href');
     const type=(target.includes('signal-trace')||target.includes('skills.html'))?'lab':/[.](docx|png)$/i.test(target)?'word|diagram':(target.includes('?cards=')||target.includes('cards.html'))?'cards':/assessment|quiz/i.test(target)?'assessment|quiz':/lab/i.test(target)?'lab':'study';
-    a.hidden=!!filter.value&&filter.value!==type;
+    a.hidden=!!filter.value&&(target.startsWith('/field/')?!['lab','assessment|quiz','cards'].includes(filter.value):filter.value!==type);
    }
    el.hidden=!matches||!actions.some(a=>!a.hidden);
    if(!el.hidden)count++;
   });
-  document.querySelector('#matches').textContent=count?count+' of 6 lessons':'No matches. Change the activity or try another topic.';
+  document.querySelector('#matches').textContent=count?count+' of '+articles.length+' workbooks and cases':'No matches. Change the activity or try another topic.';
  }
  topic.addEventListener('input',findResources);
  filter.addEventListener('change',findResources);

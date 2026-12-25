@@ -204,7 +204,7 @@ function home(core,m){
   const intro=one('.feature,.hero')
   const path=document.createElement('section')
   path.className='home-path'
-  path.innerHTML='<div class="row"><h2>Learning path</h2><a href="'+(hardware?'core-1/index.html':'#lessons')+'">Resources ↗</a></div>'
+  path.innerHTML='<a style="display:block;padding:14px;background:#103139;color:#ccffe9;border-radius:12px;text-align:center" href="/field/index.html">Lessons 01–08 · Six levels of field practice →</a><div class="row"><h2>Learning path</h2><a href="'+(hardware?'core-1/index.html':'#lessons')+'">Resources ↗</a></div>'
   const slides=hardware?[...content.querySelectorAll('.track')]:m.summaries.map((d,i)=>{
     const row=document.createElement('div')
     row.className='track'

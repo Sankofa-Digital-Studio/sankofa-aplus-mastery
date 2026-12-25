@@ -26,14 +26,14 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
    await s.locator('[value="1"]').check()
   }
   if(page==='lab'){
-   await p.click('form button');assert.equal(await p.innerText('#result'),'')
+   await p.click('form button');assert.doesNotMatch(await p.innerText('#result'),/Decisions [0-9]/);assert.ok(await p.locator('textarea:invalid').count()>0)
    for(const [i,s] of sets.entries())await s.locator('textarea').fill('Ticket evidence '+['upload time','same subnet','different ranges','failed lookup','matching deny'][i])
   }
   await p.click('form button');assert.match(await p.innerText('#result'),/Decisions 0\//)
   assert.ok(await p.locator('#result a').count()>0)
   for(const s of sets)await s.locator('[value="0"]').check()
   await p.click('form button');await p.reload()
-  assert.match(await p.innerText('#result'),page==='lab'?/10\/10 Â· First attempt 0/:/30\/30 Â· First attempt 0/)
+  assert.match(await p.innerText('#result'),page==='lab'?/10\/10 · First attempt 0/:/30\/30 · First attempt 0/)
   if(page==='lab')assert.match(await p.inputValue('#why0'),/evidence/)
   console.log(page,'skip, error, recovery and reload passed')
  }
@@ -41,6 +41,8 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
   await p.setViewportSize({width,height:820})
   await p.goto(root+'index.html')
   for(const i of [1,8]){
+   const topic=p.locator('details[name=network-topics]').nth(i-1)
+   if(!await topic.evaluate(e=>e.open))await topic.locator('summary').click()
    await p.fill('#note'+i,'');await p.click('#check'+i)
    assert.match(await p.innerText('#response'+i),/first/)
    await p.fill('#note'+i,'Compare the two routes');await p.click('#check'+i)

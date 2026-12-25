@@ -38,7 +38,7 @@ export function hub(view,hasDraft=false){
  }).join('');
  const heading=cards?'600 flashcards':overview?'Learning path':'Core 1 lessons';
  const tag=overview?'h2':'h1';
- const list='<section class="tracks"><div class="row"><'+tag+'>'+heading+'</'+tag+'><a href="core-1/index.html">Resources ↗</a></div>'+listings+'</section>';
+ const list='<section class="tracks"><div class="row"><'+tag+'>'+heading+'</'+tag+'><a href="core-1/index.html">Resources ↗</a></div>'+(cards?'':"<a style=\"display:block;padding:14px;margin:12px auto;background:#103139;color:#ccffe9;border-radius:12px;font:bold 1rem/1.45 system-ui;text-align:center\" href=\"/field/index.html\">Lessons 01–08 · Six levels of field practice →</a>")+listings+'</section>';
  if(practice)return '<div class="course">'+toolbox.replace('class="tools"','class="tools compact"')+'</div>';
  return '<div class="course">'+(overview?hero:'')+'<div class="path-grid">'+list+toolbox+'</div></div>';
 }

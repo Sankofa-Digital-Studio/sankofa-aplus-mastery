@@ -37,7 +37,7 @@ if($('retry6')){
 }
 for(const t of document.querySelectorAll('textarea')){
  t.value=state[t.id]||''
- t.oninput=()=>{state[t.id]=t.value;save(key,state);document.querySelectorAll('textarea').forEach(x=>x.setCustomValidity(''))}
+ t.oninput=()=>{state[t.id]=t.value;if(t.closest('form')&&state.marked){state.marked=false;$('result').textContent='Evidence changed. Mark again for updated feedback.';for(const o of t.closest('form').querySelectorAll('output'))o.hidden=true}save(key,state);document.querySelectorAll('textarea').forEach(x=>x.setCustomValidity(''))}
 }
 if($('handover6')&&state.handover){
  const prior=document.createElement('p');prior.textContent='Earlier staff-only ordering case · saved handover: '+state.handover;$('handover6').after(prior)

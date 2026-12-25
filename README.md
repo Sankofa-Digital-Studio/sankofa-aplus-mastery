@@ -66,3 +66,7 @@ Run node tests/skills.cjs with the served site URL as its argument. The test use
 
 ## Shared learning controls
 Run `node tools/learning.mjs` before serving site/ locally. Vercel runs this step automatically. The build copies the reviewed Visual Template Library public/learning files to ignored site/vendor/learning for offline caching. To update, review the library commit, set revision and SHA-256 hashes for its raw Git blobs in tools/learning.mjs, rebuild and run node tests/all-lessons.cjs with the served URL. Keep the question banks in A+. Bump the release ID for changes to cached assets.
+
+## Lessons 01–08
+
+[Open the six-level cases](https://sankofa-aplus-mastery.vercel.app/field/index.html) · [Teaching routes and review evidence](docs/field-practice.md)
