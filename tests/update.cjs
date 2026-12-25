@@ -26,7 +26,7 @@ server.listen(0,'127.0.0.1',async()=>{
   assert.equal(await page.innerText('#alerts b'),'1')
   await page.click('#update button:last-child')
   assert.match(await page.innerText('.sk-slider'),/Power, cooling/)
-  assert.equal(await page.evaluate(()=>window.release.id),'20-field')
+  assert.equal(await page.evaluate(()=>window.release.id),'21-evidence')
   await page.click('#alerts');await page.click('#updates');await page.getByText('A new practice set').waitFor()
   await Promise.all([page.waitForEvent('load'),page.click('#refresh')])
   await page.waitForSelector('#splash',{state:'detached'})
