@@ -3,9 +3,9 @@ import {cores,domains} from './content.mjs';
 import {browserRepository,newState,parseState,mergeBackup,addEvent,evidence,percent,questions,makeDraft,grade} from './model.mjs';
 
 const views = {
-  overview:['Overview','M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z'],
+  overview:['Home','M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z'],
   lessons:['Lessons','M3 5h7l2 2 2-2h7v14h-7l-2 2-2-2H3z M12 7v14'],
-  flashcards:['Flashcards','M5 7h15v12H5z M2 15V4h15 M9 13h7'],
+  flashcards:['Cards','M5 7h15v12H5z M2 15V4h15 M9 13h7'],
   practice:['Practice','M6 4h12v17H6z M9 9l2 2 4-4 M9 15h6 M9 18h6'],
   corrections:['Corrections','M4 20h4l12-12-4-4L4 16z M13 7l4 4'],
   revision:['Revision','M3 12a9 9 0 1 1 3 7 M3 5v7h7 M12 7v6l4 2'],
@@ -33,7 +33,7 @@ const score = items => percent(items.filter(i=>i.ok).length,items.length);
 const pct = value => value===null?'Unverified':value+'%';
 const domainName = id => domains.find(d=>d.id===id)?.name??'All domains';
 const currentView = () => {
-  const key = location.hash.slice(1);
+  const key = location.hash.slice(1).split('?')[0];
   return key && Object.hasOwn(views,key)?key:'overview';
 };
 const selectedDomains = () => domains.filter(d=>d.core===core);
@@ -48,6 +48,7 @@ try {
   state=repository.load();
   const storedCore=localStorage.getItem('sankofa-aplus-core');
   if(Object.hasOwn(cores,storedCore))core=storedCore;
+  if(/^#lessons\?domain=1202-[1-4]$/.test(location.hash))core='1202';
 } catch {
   storageError=true;
 }
@@ -95,10 +96,13 @@ function overview(m) {
     '<section class="card pad stack"><h2>Recent attempts</h2>'+(m.attempts.length?m.attempts.slice(-3).reverse().map(a=>'<div class="row"><span>'+modes[a.mode]+'</span>'+status(score(a.items)+'%')+'</div>').join(''):empty('Your scored practice will appear here.'))+'<div>'+link('history','Study history')+'</div></section></div></div>';
 }
 function catalogue(view){return core==='1201'?hub(view):''}
+function diagnosticLink(d){
+  return core==='1202'?'<a href="/diagnosis/?core=2&amp;domain='+d.number+'">One clue changes →</a>':''
+}
 function lessons(m) {
   return catalogue('lessons')+head(cores[core].name,'Domain summaries','These quick reviews are tracked separately from workbook practice.')+
     '<div class="stack">'+m.summaries.map((d,i)=>card('<details data-lesson="'+d.id+'" '+((lessonOpen===d.id||(!lessonOpen&&i===0))?'open':'')+'><summary>'+d.number+'.0 · '+d.name+'</summary><div class="stack"><div class="row"><h2>'+d.title+'</h2>'+status(d.done?'Complete':'To study')+'</div><p>'+d.lesson+'</p><p class="muted"><strong>Worked example</strong> · '+d.example+'</p><div class="actions">'+
-    action('lesson',d.done?'Reopen summary':'Mark summary reviewed','data-id="'+d.id+'"',!d.done)+action('start','Take domain quiz','data-id="'+d.id+'" data-mode="quiz"')+'</div></div></details>')).join('')+'</div>';
+    diagnosticLink(d)+action('lesson',d.done?'Reopen summary':'Mark summary reviewed','data-id="'+d.id+'"',!d.done)+action('start','Take domain quiz','data-id="'+d.id+'" data-mode="quiz"')+'</div></div></details>')).join('')+'</div>';
 }
 function flashcards(m) {
   const deck=m.summaries.filter(d=>flashDomain==='all'||d.id===flashDomain)
@@ -112,7 +116,7 @@ function flashcards(m) {
     '<p class="meta">Card '+(index+1)+' of '+deck.length+' · '+(!m.cards.has(c.id)?'Unreviewed':streak>=2?'Mastered':streak+' of 2 recalls')+'</p>','flash')+
     card('<div class="actions">'+(revealed?action('rate','Try again','data-id="'+c.id+'" data-domain="'+c.domain+'" data-next="'+deck[(index+1)%deck.length].id+'" data-rating="no"')+
     action('rate','I recalled it','data-id="'+c.id+'" data-domain="'+c.domain+'" data-next="'+deck[(index+1)%deck.length].id+'" data-rating="yes"',true):action('reveal','Reveal answer','data-id="'+c.id+'"',true))+
-    action('next-card','Next card','data-id="'+deck[(index+1)%deck.length].id+'"')+'</div>')+'</div>';
+    action('next-card','Previous card','data-id="'+deck[(index+deck.length-1)%deck.length].id+'"')+action('next-card','Next card','data-id="'+deck[(index+1)%deck.length].id+'"')+'</div>')+'</div>';
 }
 function result(a) {
   return card('<div class="row"><h2>'+modes[a.mode]+' result</h2>'+status(score(a.items)+'%')+'</div>'+
@@ -136,10 +140,10 @@ function practice(m) {
           draft.orders[q.id].map(j=>'<label class="option"><input type="radio" name="'+q.id+'" value="'+j+'"'+(draft.answers[q.id]===j?' checked':'')+'>'+q.choices[j]+'</label>').join('')+'</fieldset>';
       }).join('')+card('<div class="actions">'+action('finish','Submit attempt','',true)+action('discard','Discard draft')+'</div>')+'</form>';
   }
-  return catalogue('practice')+head(cores[core].name,'Practice','Choose a domain quiz, a scenario-based PBQ or a mixed assessment.')+
+  return catalogue('practice')+(core==='1201'?'<a href="/diagnosis/">One clue changes · Six lesson diagnostics →</a>':'')+head(cores[core].name,'Practice','Choose a domain quiz, a scenario-based PBQ or a mixed assessment.')+
     (a?result(a):'<div class="stack">'+card('<h2>Mixed assessment</h2><p class="muted">'+questions(core,'timed',null).length+' questions from all '+m.summaries.length+' domains. Your answers save as you go. Timed sessions submit automatically when time expires.</p><div class="actions">'+
     action('start','Start 10-minute assessment','data-mode="timed" data-seconds="600"',true)+action('start','Start untimed practice','data-mode="timed" data-seconds="0"')+'</div>','stack')+
-    m.summaries.map(d=>card('<div class="row"><div><h3>'+d.name+'</h3><p class="meta">2 quiz questions · 3-step PBQ</p></div><div class="actions">'+action('start','Take quiz','data-id="'+d.id+'" data-mode="quiz"')+action('start','Try PBQ','data-id="'+d.id+'" data-mode="pbq"')+'</div></div>')).join('')+'</div>');
+    m.summaries.map(d=>card('<div class="row"><div><h3>'+d.name+'</h3><p class="meta">2 quiz questions · 3-step PBQ</p></div><div class="actions">'+diagnosticLink(d)+action('start','Take quiz','data-id="'+d.id+'" data-mode="quiz"')+action('start','Try PBQ','data-id="'+d.id+'" data-mode="pbq"')+'</div></div>')).join('')+'</div>');
 }
 
 function corrections(m) {
@@ -178,17 +182,24 @@ function history(m) {
 function data() {
   return head('Workspace','Study data','Your progress saves in this browser. Use a backup to keep a copy or transfer your records.')+
     '<div class="stack">'+(storageError?card('<p class="warning">Browser storage is unavailable or could not be read.</p>'):'')+
-    card('<h2>Backup and restore</h2><p class="muted">Backups include saved activity and drafts from both cores. Import merges records by ID and keeps this browser’s active draft when both copies have one for the same core.</p><div>'+action('export','Download backup','',true)+'</div><form data-form="import" class="stack"><label>Choose a Sankofa A+ JSON backup<input type="file" name="backup" accept=".json,application/json" required></label><div><button>Import and merge</button></div></form>','stack')+
+    card('<h2>Move progress</h2><p><a href="/dashboard/?view=move">Transfer both cores, diagnostics and mastery history →</a></p><h3>Study-only backup (excludes diagnostics)</h3><p class="muted">Backups include saved activity and drafts from both cores. Import merges records by ID and keeps this browser’s active draft when both copies have one for the same core.</p><div>'+action('export','Download backup','',true)+'</div><form data-form="import" class="stack"><label>Choose a Sankofa A+ JSON backup<input type="file" name="backup" accept=".json,application/json" required></label><div><button>Import and merge</button></div></form>','stack')+
     card('<h2>Progress and evidence</h2><p>In-app submissions are scored automatically. Lesson completion, flashcard ratings and manually logged retests are self-reported. Revision plans stay outside the readiness score.</p><p class="muted">Previous tracker activity has not been imported. This workspace starts with an empty history.</p>','stack')+
     card('<h2>Future integrations</h2><p class="muted">GitHub source management, Vercel hosting, Supabase storage, sign-in and cross-device sync are planned. Use this Site and its browser storage to study today.</p>','stack')+'</div>';
 }
 
 const pages={overview,lessons,flashcards,practice,corrections,revision,history,data};
+import {arrange,ready} from './workspace.mjs'
 function render({focus=false}={}) {
+  const model=evidence(state,core);
   $('#nav').innerHTML=Object.entries(views).map(([key,[label]])=>'<a href="#'+key+'"'+(activeView===key?' aria-current="page"':'')+'>'+icon(key)+label+'</a>').join('');
+  const extra=$('#destinations nav')
+  extra.replaceChildren(...Array.from($('#nav').children).slice(4))
+  extra.insertAdjacentHTML('beforeend','<a href="/dashboard/">Learner dashboard</a>')
+  $('#more').classList.toggle('current',!!extra.querySelector('[aria-current]'))
   $('#cores').innerHTML=Object.entries(cores).map(([key,c])=>action('core',c.name+' <small>220-'+key+'</small>','data-id="'+key+'" aria-pressed="'+(core===key)+'"')).join('');
   $('#objectives').href=cores[core].pdf;
-  document.body.dataset.view=activeView; $('#nav').classList.remove('expanded');$('#more').setAttribute('aria-expanded','false');$('#content').innerHTML=pages[activeView](evidence(state,core));
+  document.body.dataset.view=activeView; $('#nav').classList.remove('expanded');$('#more').setAttribute('aria-expanded','false');$('#content').innerHTML=pages[activeView](model);
+  arrange(activeView,core,model);
   updateTimer();
   if(focus)$('#content').focus({preventScroll:true});
 }
@@ -342,9 +353,9 @@ document.addEventListener('submit',async event=>{
   if(record(kind,fields)){render();announce('Study record saved.');}
 });
 render();
+requestAnimationFrame(()=>setTimeout(ready,matchMedia("(prefers-reduced-motion: reduce)").matches||document.body.classList.contains("still")?0:520));
 tick();
 setInterval(tick,500);
 if(storageError)announce('Saved progress could not be loaded. Check Study data for backup options.',true);
 
-$('#more').onclick=()=>$('#more').setAttribute('aria-expanded',String($('#nav').classList.toggle('expanded')));
 addEventListener('pageshow',e=>{if(e.persisted&&['overview','lessons','flashcards'].includes(activeView))render()});

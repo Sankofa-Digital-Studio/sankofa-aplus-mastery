@@ -1,0 +1,23 @@
+<article><h2 id="version"></h2><p id="notes"></p><p>Save your work first. Timed practice continues while you are away.</p><div class="choices"><button id="refresh">Refresh now</button><a href="/">Later</a></div></article>
+<h2>Earlier improvements</h2><p>Core 1 now includes networking activities and 600 flashcards. Guided lessons let you return to a saved stage and practise missed decisions.</p>
+<script>
+let version=window.release,worker
+function show(){
+ document.getElementById('version').textContent='Release '+version.id
+ document.getElementById('notes').textContent=version.notes
+ if(!document.hidden)try{localStorage.setItem('aplus-seen-'+version.id,'yes')}catch{}
+}
+show()
+document.addEventListener('visibilitychange',show)
+if('serviceWorker' in navigator)navigator.serviceWorker.getRegistration().then(reg=>{
+ if(!reg?.waiting)return
+ worker=reg.waiting
+ navigator.serviceWorker.onmessage=e=>{if(e.data.type==='release'){version=e.data;show()}}
+ worker.postMessage('version')
+})
+document.getElementById('refresh').onclick=()=>{
+ if(!worker||worker.state==='activated')return location.replace('/')
+ worker.onstatechange=()=>{if(worker.state==='activated')location.replace('/')}
+ worker.postMessage('activate')
+}
+</script>

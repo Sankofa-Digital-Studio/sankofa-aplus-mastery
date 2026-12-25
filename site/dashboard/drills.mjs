@@ -1,0 +1,26 @@
+// Original transfer situations paired with optional, independent V15 video resources.
+export const drills=[
+ ['A USB camera works directly but fails on a hub. A keyboard works on that hub.','Direct operation shows the camera can work. The keyboard places different demands on the hub.','The hub may lack bandwidth or power for the camera. A bad camera is not the only explanation.','With the same camera and host port, compare a known compatible powered hub. If it works, investigate the original hub path.'],
+ ['A PC is quiet at idle. During video exports its temperature rises sharply and the CPU slows.','The drop in speed coincides with heat under load.','Poor airflow is possible, but fan control or thermal contact could also cause overheating.','Stop the load. After a safe authorised cooling inspection, compare temperatures under a controlled workload within limits.'],
+ ['Two memory modules work in slot A. Both fail in slot B when tested separately.','The failures follow the slot across two modules.','The board may require a specific slot order. The slot itself is not proven faulty.','Check supported configurations in the manual. With power isolated between changes, compare only supported placements.'],
+ ['A drive is visible in firmware. After a reset, the computer always starts from the network.','The firmware detects the drive but selects another boot path.','Boot priority may have changed. The local boot files could also be unavailable.','Select the existing local boot entry once. If it boots, check the saved boot order before considering a repair.'],
+ ['A laptop charges from a dock but its external screen stays blank. The screen works directly.','Power passes through the dock. Direct video works.','The cable may carry power without the required video mode. The dock may also lack support.','Check compatibility, then change only the host cable to one rated for the required video mode. Compare display detection.'],
+ ['A workstation reaches a file server by IP. Its name fails, while another workstation resolves it.','Connectivity to the server works from the affected machine. The failure is specific to using its name.','The client may use a different resolver or search suffix. This does not establish a server outage.','Compare the same fully qualified name on both clients and record their configured DNS servers and replies.'],
+ ['Sign-in is fast for two users and slow for a third on the same PC.','The delay follows one account on shared hardware.','A user startup utility or a mapped network location could delay sign-in.','Time a baseline. Disable just one approved user startup item, repeat sign-in, then restore the setting if it makes no difference.'],
+ ['A payment request uses the director’s real name. The reply address differs from the company directory.','The reply destination conflicts with the expected contact details.','A legitimate external service is possible. The display name alone cannot establish identity.','Hold the payment. Confirm through an independently sourced directory contact and report through the approved channel.'],
+ ['A browser fails on one website in two clean profiles. A second browser opens it.','Both profiles fail in one browser while a different browser works.','A browser version or shared policy could explain this. A damaged individual profile is less likely.','Compare the same site on an approved machine running the same browser version and document policy differences.'],
+ ['A backup completed at 09:00. During a drill at 12:00 the newest recoverable record is from 08:00. The RPO is two hours.','The usable recovery point is four hours old. The backup completion time is not the data timestamp.','A more recent backup may exist but may be missing from the restore catalogue.','Check the inventory and test the newest approved copy in isolation. Verify the latest record is at least as recent as 10:00.']
+]
+export const videos=[
+ "https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/peripheral-cables-220-1201/",
+ "https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/cooling-220-1201/",
+ "https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/troubleshooting-hardware-220-1201/",
+ "https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/bios-settings-220-1201/",
+ "https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/mobile-device-accessories-220-1201/",
+ "https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/troubleshooting-networks-220-1201/",
+ "https://www.professormesser.com/free-a-plus-training/220-1202/220-1202-video/task-manager-220-1202/",
+ "https://www.professormesser.com/free-a-plus-training/220-1202/220-1202-video/social-engineering-220-1202/",
+ "https://www.professormesser.com/free-a-plus-training/220-1202/220-1202-video/troubleshooting-windows-220-1202/",
+ "https://www.professormesser.com/free-a-plus-training/220-1202/220-1202-video/change-management-220-1202/"
+]
+export const videosByName=['Peripheral cables','Cooling','Troubleshooting hardware','BIOS settings','Mobile device accessories','Troubleshooting networks','Task Manager','Social engineering','Troubleshooting Windows','Change management']

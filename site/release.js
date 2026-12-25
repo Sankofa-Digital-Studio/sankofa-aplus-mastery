@@ -1,0 +1,1 @@
+self.release={id:'19-dev',notes:'Open Workbench from the learner dashboard to investigate ten support tickets across both cores. Run tests, diagnose, repair and verify. Your ticket history and unfinished work travel with Move progress.'}
