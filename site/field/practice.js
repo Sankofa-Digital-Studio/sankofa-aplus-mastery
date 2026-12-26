@@ -3,15 +3,27 @@ const notes=['Explain the key term to a friend using your own example.','Record 
 const hints=['Match the job to the term in the opening explanation.','Separate what you observed from what you assumed.','Compare the working path with the failing one. Start with the smallest safe check.','Check the constraints before acting. Eliminate changes that risk data or exceed authority.','Identify which earlier assumption the new evidence contradicts.','State what would make you stop or reverse the plan.']
 const key=id=>'field.v1.'+id
 function warning(){document.querySelector('#status').textContent='Storage unavailable. Print your work before leaving.'}
-function load(id){try{return JSON.parse(localStorage.getItem(key(id)))||fresh()}catch{warning();return fresh()}}
+function load(id){
+ try{
+  const x=JSON.parse(localStorage.getItem(key(id)))
+  if(!x)return fresh()
+  if(!Number.isInteger(x.n)||x.n<0||x.n>6||!Array.isArray(x.w)||!x.w.every(v=>typeof v==='string')||x.w.length<x.n||!Array.isArray(x.settings)||['pass','first'].some(k=>!x[k]||typeof x[k]!=='object'))throw Error()
+  return x
+ }catch{document.querySelector('#status').textContent='This record could not be read. The original has been preserved. Use a different browser for new work.';return {...fresh(),readOnly:true}}
+}
 function fresh(){return {n:0,w:[],first:{},pass:{},settings:[]}}
 const esc=t=>String(t??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 function draw(){
  const d=cases.find(c=>c[0]===location.hash.slice(1))
  if(!d){root.innerHTML='<header><small>FIELD PRACTICE / A+ V15</small><h1>From first clue to handover</h1>Start with 01. Plan 55 minutes per case. Record your prediction, solve the checks and submit a handover. The lecturer judges the evidence. Use 07B–07E as separate networking workshops. Core 1 networking has four parts. W07 and W08 follow the Core 2 workbook.</header><div id=grid>'+cases.map(([id,title,tag])=>'<a href="#'+id+'"><em>'+tag+'</em><h2>'+id+' · '+title+'</h2>'+Math.min(load(id).n,6)+' / 6 stages submitted</a>').join('')+'</div>';return}
  const [id,title,tag]=d,x=load(id)
- const save=()=>{try{localStorage.setItem(key(id),JSON.stringify(x))}catch{warning()}}
+ if(x.readOnly){root.innerHTML='<main><h1>Saved record needs review</h1><a href="review.html">Open ungraded practice</a></main>';return}
+ const save=()=>{if(x.readOnly)return;try{localStorage.setItem(key(id),JSON.stringify(x))}catch{warning()}}
  function refresh(){paint();scrollTo(0,0);root.querySelector('h1').focus()}
+function resources(){
+ const links=topics.map(([route,title],n)=>route===id?'<p><a href="review.html#t'+(n+1)+'">'+esc(title)+'</a></p>':'').join('')
+ return '<details><summary>Need a worked example? Open the skill clinic</summary>'+links+'</details>'
+}
 const station=stations.find(r=>r[0]===id)
  x.proof??={};x.notes??={};x.round??=0;x.misses??={}
  function stationTask(i){
@@ -45,19 +57,20 @@ const station=stations.find(r=>r[0]===id)
  function independent(v,prior){
  const clean=t=>t.toLowerCase().replace(/[^\p{L}\d]+/gu,' ').trim()
  const tok=new Set(clean(v).split(' ').filter(w=>w.length>1))
- return tok.size>=5&&!prior.filter(Boolean).some(t=>t.split('\n').some(l=>{const set=new Set(clean(l).split(' '));return clean(l)===clean(v)||[...tok].filter(w=>set.has(w)).length/Math.max(tok.size,set.size)>.84}))
+ return tok.size>=5&&[...tok].filter(v=>/\p{L}/u.test(v)).length>=4&&!prior.filter(Boolean).some(t=>t.split('\n').some(l=>{const set=new Set(clean(l).split(' '));return clean(l)===clean(v)||[...tok].filter(w=>set.has(w)).length/Math.max(tok.size,set.size)>.84}))
  }
 
 function cards(){
  return '<article><h2>Retrieval cards</h2>Answer aloud before you reveal each explanation.'+[21,23,25].map(k=>'<details><summary>'+esc(d[k])+'</summary><p>'+esc(d[k+1])+'</p></details>').join('')+'</article>'
  }
  function paint(){
- const i=x.n, q=[5,0,9,13,17,0][i], ready=!q||x.pass[i],score=Object.values(x.first).filter(Boolean).length
+ const i=x.n, q=[5,0,9,13,17,0][i], ready=!q||x.pass[i],score=[0,2,3,4].filter(j=>x.first[j]===true&&x.choices?.[j]===d[({0:6,2:10,3:14,4:18})[j]]).length
  root.innerHTML='<header><small>'+tag+'</small><h1 tabindex="-1">'+id+' · '+title+'</h1>'+(i<6?'Step '+(i+1)+' of 6 · '+minutes[i]+' min suggested':'Portfolio · first decisions '+score+'/4')+'</header><progress value="'+i+'" max=6></progress>'
  const history=x.w.slice(0,i).map((v,j)=>levels[j]+'\n'+esc(x.proof[j]||'Earlier version · no practice record')+'\n'+[d[3],d[4]+' '+d[27],d[9],d[13],d[17],d[20]][j]+(x.choices?.[j]?'\nFirst choice · '+esc(x.choices[j]):'')+'\n'+esc(v)+(x.first[j]===false?'\nCorrected after feedback.':'')).join('\n\n')
+ root.insertAdjacentHTML('beforeend',resources())
  if(i===6){
  const gaps=levels.filter((v,j)=>x.first[j]===false)
- root.innerHTML+='<main><h2>Lecturer review pending</h2><aside>'+(Object.keys(x.misses).length?'Review '+esc(station[21])+'. Revisit these responses · '+esc(Object.values(x.misses).join(' / ')):'Explain your solution to a second person.')+' '+(Object.keys(x.proof).length<6?'This record includes earlier work. Repeat for the new checks.':'Six practice records submitted.')+'</aside><p>'+ (gaps.length?'Revisit '+gaps.join(', ')+'. '+hints[levels.indexOf(gaps[0])]:'Try explaining your solution without looking at the notes.')+'</p><p>First decisions earn up to 40 marks. Your lecturer awards up to 60 for evidence, alternatives, safety and verification. Mastery requires 90/100 and a safe plan. A retry does not replace your original score.</p><button class=go id=print>Print or save PDF</button><button id=repeat>Practise again · retain first decisions</button><pre>'+history+'</pre><a href="index.html">Choose another case</a></main>'
+ root.innerHTML+='<main><h2>Lecturer review pending</h2><p>Practice only. Local records can be changed. Your lecturer must observe a fresh case before awarding a verified mark.</p><aside>'+(Object.keys(x.misses).length?'Review '+esc(station[21])+'. Revisit these responses · '+esc(Object.values(x.misses).join(' / ')):'Explain your solution to a second person.')+' '+(Object.keys(x.proof).length<6?'This record includes earlier work. Repeat for the new checks.':'Six practice records submitted.')+'</aside><p>'+ (gaps.length?'Revisit '+gaps.join(', ')+'. '+hints[levels.indexOf(gaps[0])]:'Try explaining your solution without looking at the notes.')+'</p><p>First decisions earn up to 40 marks. Your lecturer awards up to 60 for evidence, alternatives, safety and verification. Mastery requires 90/100 and a safe plan. A retry does not replace your original score.</p><button class=go id=print>Print or save PDF</button><button id=repeat>Practise again · retain first decisions</button><pre>'+history+'</pre><a href="index.html">Choose another case</a></main>'
  root.insertAdjacentHTML('beforeend',cards());document.querySelector('#print').onclick=()=>print()
  document.querySelector('#repeat').onclick=()=>{
  if(!confirm('Save a PDF if needed. Your last portfolio will stay available below the new attempt. First decisions remain scored.'))return

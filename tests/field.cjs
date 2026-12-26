@@ -85,7 +85,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict')
  select(a[10]);document.querySelector('#record').click()
  if(!document.querySelector('#quiz button'))throw Error('Retry blocked')
  },id)
- await p.click('nav a:last-child')
+ await p.click('nav a[href="index.html"]')
  console.log(id,'passed')
  }
  assert.deepEqual(errors,[])
