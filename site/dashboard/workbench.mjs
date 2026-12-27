@@ -27,7 +27,7 @@ export function workbench(view){
   const rows=snapshot(localStorage).bench
   const completed=rows.filter(r=>r.answers.length===4)
   const solved=new Set(completed.filter(r=>markTicket(tickets[r.topic],r.answers).score===4).map(r=>r.topic))
-  view.querySelector('#bench-count').textContent=solved.size+' / 10 verified · '+completed.length+' attempts'
+  view.querySelector('#bench-count').textContent=solved.size+' / 10 verified · '+completed.length+' attempts'+(rows.some(r=>r.topic===index&&r.answers.length<4)?' · Resume':solved.has(index)?' · Verified':'')
   log.replaceChildren()
   if(!completed.length)log.append(node('p','Finish a ticket to see your results here.'))
   for(const r of completed.slice().reverse()){
@@ -43,8 +43,7 @@ export function workbench(view){
    log.append(detail)
   }
   picker.replaceChildren(...tickets.map((t,i)=>{
-   const partial=rows.some(r=>r.topic===i&&r.answers.length<4)
-   return new Option(name(i)+(partial?' · Resume':solved.has(i)?' · Verified':''),i,false,i===index)
+   return new Option(name(i),i,false,i===index)
   }))
   return rows
  }

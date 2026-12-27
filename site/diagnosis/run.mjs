@@ -40,7 +40,7 @@ function action(label,fn,primary=true){
  return b
 }
 function show(tag,title,copy,progress=''){
- context.innerHTML='<small>CORE '+(isCoreTwo?2:1)+' · '+topic+' / '+tag+'</small><h1>'+title+'</h1><p>'+copy+'</p>'+progress
+ context.innerHTML='<small>CORE '+(isCoreTwo?2:1)+' · '+tag+'</small><h1>'+title+'</h1><p>'+copy+'</p>'+progress
  task.replaceChildren()
  task.focus({preventScroll:true})
  window.scrollTo(0,0)

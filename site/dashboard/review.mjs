@@ -50,7 +50,7 @@ export function review(view,topics,requested){
   content.replaceChildren()
   for(const option of picker.options){
    const t=topics[option.value]
-   option.textContent=t.group+' · '+t.name+(pending.some(r=>r.index===Number(option.value))?' · Due':'')
+   option.textContent=t.group+' · '+t.name
   }
   document.querySelector('#adaptive-link').textContent=pending.length?'Review due · '+pending.length:'Adaptive practice'
   const later=el('div')
