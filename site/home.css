@@ -107,3 +107,17 @@ body[data-view=overview] #content{display:flex;flex-direction:column;gap:9px}
 .home-progress[open]{padding-bottom:15px}
 #content .feature .hero-copy{gap:0}
 #content .feature .hero-copy a{display:inline-flex;background:#ffc463;color:#10313a}
+
+.skip:not(:focus){clip-path:inset(50%);pointer-events:none}
+@media(min-width:711px){
+  .top,#sidebar,#update{padding-inline:max(20px,calc((100% - 1360px)/2))}
+  main#content:has(.home-path),.workspace>footer.sk-site-footer{width:min(100% - 40px,1360px);max-width:1360px;margin-inline:auto}
+  .home-path .track>a:first-child{grid-template-columns:40px auto minmax(0,auto);justify-content:start}
+  .home-path .track>a>span:last-child{justify-items:start;text-align:left}
+  .home-path .track small{width:100%}
+  .home-path{display:flex;flex-direction:column;align-self:stretch}
+  .home-path>a[href="/field/index.html"]{order:1;background:#e5f5f1!important;color:#005950!important;margin:0 0 12px!important;padding:12px!important;text-decoration:none}
+  .home-path>:has(.track){flex:1;display:grid;align-content:center}
+}
+
+@media(min-width:1100px){main#content:has(.home-path) h1{max-width:22ch;text-wrap:balance}}
