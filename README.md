@@ -29,7 +29,7 @@ The [learner catalog](site/core-1/index.html) includes the combined mock exam an
 
 Lesson 06 adds the [networking lab](site/core-1/06/index.html) and [formative quiz](site/core-1/06/quiz.html). Learners diagnose a fictional small-office service ticket. The Lessons 01–05 cumulative mock retains its original scope.
 
-Lesson 01's motherboard lab and visual addendum are pending confirmation of the embedded image's publication rights. The authoring library, lecturer scripts, marking tools and memoranda are restricted materials.
+Lesson 01’s Signal Trace Lab uses original text and diagrams. The earlier motherboard image, embedded-image lab and Word addendum are withheld from the served learner package pending publication clearance. Their historical Git revisions are retained. The authoring library, lecturer scripts, marking tools and memoranda are restricted materials.
 ## Core 1 learner catalogue
 
 Open [Lessons](https://sankofa-aplus-mastery.vercel.app/#lessons) or [the full catalogue](https://sankofa-aplus-mastery.vercel.app/core-1/index.html). Lessons 1–5 follow the Sankofa student workbook v2 sequence. The separate networking notes filed under 5 are supplementary. Course numbers are not exam domain numbers.
@@ -70,3 +70,7 @@ Run `node tools/learning.mjs` before serving site/ locally. Vercel runs this ste
 ## Lessons 01–08
 
 [Open the six-level cases](https://sankofa-aplus-mastery.vercel.app/field/index.html) · [Teaching routes and review evidence](docs/field-practice.md)
+
+## Signal Trace publication gate
+
+Run `node tests/signal-trace.cjs http://127.0.0.1:4191/` with Playwright Chromium installed. Verify current learner links, both fault cases, keyboard feedback, narrow reflow and offline availability. Verify cache turnover separately from an older installed release on the same test origin. The legacy lab URL opens a link to the original Signal Trace Lab; saved learner records and their keys are unchanged.
